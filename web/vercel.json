@@ -1,4 +1,5 @@
 {
+  "installCommand": "pnpm --dir ../design-system install --frozen-lockfile && pnpm install --frozen-lockfile",
   "rewrites": [
     { "source": "/api/:path*", "destination": "https://chakri-site.onrender.com/api/:path*" },
     { "source": "/cv/:path*", "destination": "https://chakri-site.onrender.com/cv/:path*" },
