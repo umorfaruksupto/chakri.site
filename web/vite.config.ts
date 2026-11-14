@@ -1,4 +1,5 @@
-import adapter from '@sveltejs/adapter-node';
+import nodeAdapter from '@sveltejs/adapter-node';
+import vercelAdapter from '@sveltejs/adapter-vercel';
 import { defineConfig } from 'vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
@@ -26,7 +27,8 @@ export default defineConfig({
       // The frontend ships as a long-lived Node server (see design D1/D2): nginx
       // fronts it and proxies /api + /health to the Go backend, keeping the SPA
       // and API same-origin for the SameSite=Lax auth cookie.
-      adapter: adapter(),
+      // Vercel sets VERCEL=1 during its build; the Docker/self-hosted build keeps adapter-node.
+      adapter: process.env.VERCEL ? vercelAdapter() : nodeAdapter(),
 
       // Poll _app/version.json so `updated` can tell an open tab that the build it
       // was served has been replaced. Without this Kit never checks, `updated.current`

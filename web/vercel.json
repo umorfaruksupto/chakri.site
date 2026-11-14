@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://REPLACE-WITH-YOUR-RENDER-URL.onrender.com/api/:path*" },
+    { "source": "/cv/:path*", "destination": "https://REPLACE-WITH-YOUR-RENDER-URL.onrender.com/cv/:path*" },
+    { "source": "/health", "destination": "https://REPLACE-WITH-YOUR-RENDER-URL.onrender.com/health" }
+  ]
+}
