@@ -93,45 +93,9 @@
 
   const year = new Date().getFullYear();
 
-  // Keep the badge and store cards visible as placeholders until Chakri.site has
-  // its own destination links.
-  const productHunt = {
-    alt: 'Product Hunt featured badge',
-    light:
-      'https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1196233&theme=light&t=1785605037608',
-    dark: 'https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1196233&theme=dark&t=1785605357228',
-  };
-
-  // Store cards remain visible but have no destination until Chakri.site listings exist.
-  //
-  // Drawn from the design system's own marks and tokens instead of each store's
-  // official badge artwork — the two vendors' badges disagree about height, corner
-  // radius and dark-mode treatment, so side by side they look like two pasted
-  // screenshots. One shape in the site's own colours matches the footer around it
-  // and follows the theme without a second asset per mode; ProviderIcon already
-  // ships both marks, so this needs no image at all.
-  //
-  const stores = [
-    {
-      provider: 'apple',
-      kicker: 'Download on the',
-      name: 'App Store',
-    },
-    {
-      provider: 'chrome',
-      kicker: 'Available in the',
-      name: 'Chrome Web Store',
-    },
-    {
-      provider: 'firefox',
-      kicker: 'Get the add-on for',
-      name: 'Firefox',
-    },
-  ];
-
   // Compact: the account shell (/my/*) is an app-like surface with its own sidebar
-  // nav, so the four link columns, the popular-collections strip and the Product
-  // Hunt badge below are marketing chrome that doesn't belong there — only the
+  // nav, so the four link columns, the popular-collections strip
+  // below are marketing chrome that doesn't belong there — only the
   // bottom bar (copyright, cookie settings, remaining social links, open-source note) still
   // applies. Full-bleed account routes (/my/assistant/*, /tailor/*) render no
   // footer at all, compact or otherwise — see routes/+layout.svelte's hideFooter.
@@ -182,48 +146,6 @@
           {/each}
         </ul>
       </nav>
-
-      <!-- The badge and the store buttons are one size, w-64 h-14 (256x56): the
-           badge is a 250x54 image, so object-contain scales it to the box instead
-           of an arbitrary h-[54px], which check:tokens refuses. A wide viewport wraps
-           them; a narrow one scrolls them sideways as a carousel, bleeding to the
-           screen edge, so no button is squeezed or stacked into a tall column. -->
-      <div
-        class="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
-      >
-        <div class="h-14 w-64 shrink-0 snap-start">
-          <img
-            src={productHunt.light}
-            alt={productHunt.alt}
-            width="250"
-            height="54"
-            loading="lazy"
-            class="size-full object-contain dark:hidden"
-          />
-          <img
-            src={productHunt.dark}
-            alt={productHunt.alt}
-            width="250"
-            height="54"
-            loading="lazy"
-            class="hidden size-full object-contain dark:block"
-          />
-        </div>
-
-        {#each stores as store (store.provider)}
-          <div
-            class="inline-flex h-14 w-64 shrink-0 snap-start items-center gap-3 rounded-lg border border-border px-4 text-foreground"
-          >
-            <ProviderIcon provider={store.provider} class="size-7 shrink-0" />
-            <span class="flex flex-col leading-tight">
-              <span class="text-xs uppercase tracking-wider text-muted-foreground">
-                {store.kicker}
-              </span>
-              <span class="text-sm font-semibold">{store.name}</span>
-            </span>
-          </div>
-        {/each}
-      </div>
     </div>
   {/if}
 
