@@ -1,0 +1,103 @@
+name: crawl-bangladesh
+
+# Free scheduled crawl of the first-party Bangladesh sources: official government portals, BRAC
+# and employers' own sites. Same setup as crawl-bdgovtjob: one repository secret, DATABASE_URL,
+# holding Supabase's SESSION POOLER string. Load the boards once first:
+#   go run ./cmd/seed-career-pages --apply
+#   go run ./cmd/add-board --provider=brac --company=BRAC --apply
+# Scope and the reasons for each source: docs/bangladesh-sources.md and COMPLIANCE.md.
+#
+# GODEBUG=tlssha1=1 is set only on the steps crawling these sites: most Teletalk servers still sign
+# their TLS 1.2 handshake with SHA-1, which Go refuses by default (57 of 98 portals, 2026-11-08).
+# Certificates are still verified; the pages are public and read without a credential.
+on:
+  schedule:
+    - cron: "23 */6 * * *" # portals open and close: every 6 hours
+    - cron: "41 2 * * *" # employers, and the new boards circulars name: daily
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crawl-bangladesh
+  cancel-in-progress: false
+
+jobs:
+  portals:
+    if: github.event.schedule != '41 2 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - name: Crawl government portals
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          INGEST_RUN_TIMEOUT_SECONDS: "4200"
+          GODEBUG: tlssha1=1
+        run: go run ./cmd/ingest teletalk_portal
+      - name: Crawl BRAC
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          INGEST_RUN_TIMEOUT_SECONDS: "600"
+        run: go run ./cmd/ingest brac
+
+  # The public bodies' own <body>.gov.bd sites, on the portals' schedule: their circulars
+  # stay on the list only while they are among its latest ten. A job of its own so the
+  # Teletalk crawl's 90 minutes are not shared. Every site sits on the same national-portal
+  # servers, so the adapter paces them through one limiter and the run is long, not wide.
+  govt-sites:
+    if: github.event.schedule != '41 2 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - name: Crawl government websites
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          INGEST_RUN_TIMEOUT_SECONDS: "3900"
+          GODEBUG: tlssha1=1
+        run: go run ./cmd/ingest bd_gov_portal
+
+  employers:
+    if: github.event.schedule == '41 2 * * *' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - name: Load the boards recent circulars name
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: go run ./cmd/discover-bd-boards --apply
+      - name: Crawl employer sites
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          INGEST_RUN_TIMEOUT_SECONDS: "19800"
+          GODEBUG: tlssha1=1
+        run: go run ./cmd/ingest company_career_page_crawler
+      - name: Crawl employers on an ATS
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          INGEST_RUN_TIMEOUT_SECONDS: "300"
+        run: go run ./cmd/ingest trakstar

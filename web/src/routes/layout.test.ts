@@ -1,0 +1,50 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+// A SOURCE-TEXT AUDIT, not a mounted-component test — web/ has no component-test
+// infrastructure at all (see jobActionStrip.test.ts's own comment: no Svelte
+// plugin, no DOM in vitest.config.ts).
+//
+// The root layout decides which of three footer states a route gets: none (the
+// full-bleed account routes, /onboarding, /signin), compact (the rest of /my/* and /buddies),
+// or full (everywhere else). Pins that `hideFooter` reuses `isFullBleedRoute`
+// (shellLayout.ts) rather than re-listing /my/assistant/* and /tailor/* inline a
+// second time, and that Footer receives `compact` only where that's the intent.
+const SOURCE = readFileSync(join(import.meta.dirname, '+layout.svelte'), 'utf8');
+
+describe('root layout footer state', () => {
+  it('derives hideFooter from isFullBleedRoute plus onboarding/signin, not a re-listed /my or /tailor/ prefix', () => {
+    expect(SOURCE).toContain("import { isAccountArea, isFullBleedRoute } from '#lib/shellLayout.js'");
+    const hideFooterAt = SOURCE.indexOf('const hideFooter');
+    const compactFooterAt = SOURCE.indexOf('const compactFooter', hideFooterAt);
+    expect(compactFooterAt, 'expected compactFooter to be declared after hideFooter').toBeGreaterThan(hideFooterAt);
+    const hideFooterBlock = SOURCE.slice(hideFooterAt, compactFooterAt);
+    expect(hideFooterBlock).toContain('isFullBleedRoute(page.url.pathname)');
+    expect(hideFooterBlock).not.toContain("startsWith('/my/')");
+    expect(hideFooterBlock).not.toContain("startsWith('/tailor/')");
+  });
+
+  it('scopes compactFooter to the account routes that still get a footer at all', () => {
+    // isAccountArea: /my and the buddies space, the one shared answer to "the account area".
+    expect(SOURCE).toMatch(/const isAccountRoute = \$derived\(isAccountArea\(page\.url\.pathname\)\)/);
+    expect(SOURCE).toContain('const compactFooter = $derived(isAccountRoute && !hideFooter)');
+  });
+
+  it('passes compactFooter to Footer as its compact prop', () => {
+    expect(SOURCE).toContain('<Footer compact={compactFooter} />');
+  });
+});
+
+// The onboarding redirect must not fire on /signin. Signing in there flips the session and
+// the sign-in page then navigates to its own returnTo; a redirect fired in between raced
+// that navigation and lost, so the tour opened for an instant — long enough to record
+// itself as shown — and the visitor never saw it (2026-10-27, 18 accounts). The sign-in
+// page lands the visitor first; the gate runs on the page it lands on.
+describe('root layout onboarding gate', () => {
+  it('leaves /signin to finish its own navigation', () => {
+    const gateAt = SOURCE.indexOf('const needsOnboarding');
+    const gate = SOURCE.slice(gateAt, SOURCE.indexOf('});', gateAt));
+    expect(gate).toContain("path !== '/signin'");
+  });
+});

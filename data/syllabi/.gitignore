@@ -1,0 +1,4 @@
+# Generated documents and extraction snapshots are local data, not application source.
+*.json
+*.tmp
+documents/

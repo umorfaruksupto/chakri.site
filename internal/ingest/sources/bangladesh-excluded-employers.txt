@@ -1,0 +1,168 @@
+# Employers excluded from the local Bangladesh catalogue, including local subsidiaries.
+# Employer name | domain (subdomains included)
+A.O. Smith Bangladesh Private Limited | aosmith.com
+ABB Limited | abb.com
+ACI Godrej Agrovet PVT. Ltd. | acigodrejagrovet.com
+APM Global Logistics BD Ltd | maersk.com
+ActionAid Bangladesh | jobs.actionaidbd.org
+Aggreko Bangladesh Energy Solutions Ltd | aggreko.com
+Amann Bangladesh Ltd. | amann.com
+Amazon | amazon.jobs
+American & Efird Bangladesh Ltd. | amefird.com
+Amigo Bangladesh Ltd | crystalgroup.com
+Aramex Dhaka Limited | aramex.com
+Archroma (Bangladesh) Ltd. | archroma.com
+Arla Foods Bangladesh Ltd. | arla.com
+Avery Dennison Trading Company Ltd. | averydennison.com
+BASF Bangladesh Ltd. | basf.com
+Bangladesh Beauty Products Private Ltd. | modibeautyproducts.com
+Bangladesh Edible Oil Ltd. | beol-bd.com
+Banglalink | banglalink.net
+Bank Al-Falah Limited | bankalfalah.com
+Bayer CropScience Ltd. | bayer.com
+Bergen Engines Bangladesh Private Ltd. | bergenengines.com
+Berger Paints Bangladesh | bergerbd.com
+British American Tobacco Bangladesh | batbangladesh.com
+Buhler Bangladesh Private Ltd. | buhlergroup.com
+C. P. Bangladesh Co. Ltd. | cpbangladesh.com
+CARE Bangladesh | carebangladesh.org
+Check Point Systems Bangladesh Ltd. | checkpointsystems.com
+Chevron Bangladesh | chevron.com
+Citibank N.A | citi.com
+Clarke Energy Bangladesh Ltd. | clarke-energy.com
+Coats Bangladesh Ltd. | coats.com
+Coca-Cola Bangladesh Beverages Ltd | coca-cola.com
+Commercial Bank of Ceylon Limited | combank.net.bd
+Concern Worldwide Bangladesh | concern.net
+Cu Certifications Ltd. | petersoncontrolunion.com
+DHL Global Forwarding (Bangladesh) Ltd. | dhl.com
+DSV Air & Sea Ltd. | dsv.com
+Dabur Bangladesh Private Limited | dabur.com
+Dachser (Bangladesh) Ltd. | dachser.com
+Daraz Bangladesh | daraz.com.bd
+Dhakarea Ltd. | yupoong.com
+Dishang Sweater Ltd. | dishang.com
+EFL Global Limited | efl.global
+Edotco Bangladesh Co. Ltd. | edotcogroup.com
+Emami Bangladesh Limited | emamiltd.in
+Epic Garments Manufacturing Co. Ltd. | epicgroup.global
+Ernst & Young Advisory Services Bangladesh Ltd. | ey.com
+Ernst & Young | ey.com
+Excelerate Energy Bangladesh Ltd. | excelerateenergy.com
+Expeditors (Bangladesh) Ltd. | expeditors.com
+FieldCore Service Solutions GmbH | fieldcore.com
+Forever Living Products Bangladesh Ltd. | foreverliving.com
+Fresenius Medical Care Bangladesh Ltd | freseniusmedicalcare.com
+G4S Secure Solutions Bangladesh (P) Ltd. | g4s.com
+GAB Limited | gildancorp.com
+General Electric Global Services GmbH | ge.com
+Gildan Activewear | gildan.com
+Gildan | gildancorp.com
+Global Attire Ltd. | gcheadwear.com
+Godrej Household Products (BD) Pvt. Ltd. | godrejbangladesh.com
+Google | google.com
+Grameenphone | grameenphone.com
+Grey Advertising Bangladesh ltd. | grey.com
+Habib Bank Ltd. | hbl.com
+Haleon Bangladesh Ltd. (Former GSK Bangladesh Pvt. Ltd.) | haleon.com
+Haripur Power Co. Ltd. | edra.energy
+Heidelberg Materials Bangladesh PLC. | heidelbergcementbd.com
+Hemas Consumer Brands (Pvt.) Ltd. | hemas.com
+Himalaya Wellness Bangladesh Ltd. | himalayawellness.com
+International Trimmings & Labels Bangladesh Private Ltd. | itl-group.com
+Intertek Bangladesh Ltd. | intertek.com
+JT International Bangladesh Limited | jti.com
+Jubilant Foodworks Bangladesh Ltd. | jubilantfoodworks.com
+K & A Logistics Ltd. | advantis.world
+Kansai Nerolac Paints Bangladesh Ltd. | nerolacbd.com
+Kantar Research Bangladesh Pvt. Limited | kantar.com
+Kuehne + Nagel Ltd. | kuehne-nagel.com
+L.R. Global Bangladesh AMC Ltd. | lrglobalbd.com
+LSI Industries Ltd. | lsitwn.com
+LafargeHolcim Bangladesh Ltd. | lafargeholcim.com.bd
+Lakdhanavi Bangla Power Ltd. | lbplbd.com
+Linde Bangladesh Limited | linde.com.bd
+Marico Bangladesh Ltd. | marico.com
+Marie Stopes Bangladesh | mariestopes-bd.org
+Mark & Spencer Plc | marksandspencer.com
+Marubeni Corporation | marubeni.com
+MasterCard Singapore Holding PTE Ltd | mastercard.com
+Medlog Bangladesh Private Ltd. | medlog.com
+Medtronic Bangladesh Pvt. Ltd. | medtronic.com
+MetLife Bangladesh | metlife.com.bd
+Meta | metacareers.com
+Microsoft | microsoft.com
+Mitsubishi Corporation | mitsubishicorp.com
+Mitsui & Co.(Asia Pacific) PTE Ltd. | mitsui.com
+Mondelez Bangladesh Private Ltd. | mondelezinternational.com
+Mundipharma (Bangladesh) Pvt. Ltd. | mundipharmabangladesh.org
+Mustafa Mart Pvt. Ltd. | mustafamart.com.bd
+National Bank of Pakistan | nbp.com.pk
+Nestle Bangladesh | nestle.com.bd
+Nestle | nestle.com
+Nilorn Bangladesh Limited | nilorn.com
+Nippon Express Bangladesh Ltd. | nipponexpress.com
+Nokia Solutions and Networks Bangladesh Ltd. | nokia.com
+Novo Nordisk Pharma (Pvt.) Ltd. | novonordisk.com
+Ocean Network Express (Bangladesh) Ltd. | one-line.com
+Oracle Bangladesh | oracle.com
+Orient Energy Systems Ltd. | orient-power.com
+Oxfam in Bangladesh | oxfam.org
+PWC Bangladesh Pvt. Ltd. | pwc.com
+Pan Pacific Sonargaon Hotel | panpacific.com
+Payra Dredging Company Limited | jandenul.com
+Pepsico Bangladesh Ltd. | integratedfoods.com
+Perfetti Van Melle Bangladesh Pvt. Ltd. | perfettivanmelle.com
+Philip Morris Bangladesh Ltd. | pmi.com
+Pidilite Speciality Chemicals Bangladesh Pvt. Ltd. | pidilite.com
+Plan International Bangladesh | plan-international.org
+Practical Action Bangladesh | practicalaction.org
+Premier LP Gas Ltd. | total.com.bd
+Puls Trading Far East Ltd. | hm.com
+R-PAC (Bangladesh) Limited | r-pac.com
+R.A.K. Ceramics (Bangladesh) Limited | rakceramics.com
+RBD Fibers Limited | recoverfiber.com
+RSGT Bangladesh Ltd | rsgt.com.bd
+Reckitt Benckiser(Banangladesh) PLC | rb.com
+RiceCo International Bangladesh Ltd. | uplonline.com
+Robi Axiata | robi.com.bd
+Roche Bangladesh Ltd. | roche.com.bd
+SGS Bangladesh Ltd. | sgs.com
+SIKA Bangladesh Limited | sika.com
+Sarens Bangladesh Private Limited | sarens.com
+Save the Children in Bangladesh | savethechildren.net
+Scanwell Logistics Bangladesh Pvt. Ltd. | scanwell.com
+Schlumberger SEACO Inc. | slb.com
+Seven Circle (Bangladesh) Ltd. | shunshinggroup.com
+Siemens Energy Bangladesh Ltd. | siemens-energy.com
+Soorty Textiles (BD) Ltd. | soorty.com
+Standard Chartered Bank | standardchartered.com
+State Bank of India | bd.statebank
+Stripe | stripe.com
+Sumitomo Corporation Asia & Oceania Pte. Ltd. | sumitomocorp.com
+Sun Pharmaceutical (Bangladesh) Ltd. | sunpharma.com
+Synergies Sourcing Bangladesh Ltd. | synergiesworldwide.com
+Syngenta Bangladesh Ltd. | syngenta.com
+Tex Zippers (BD) Ltd. | texfasteners.com
+Thakral Information Systems Private Ltd. | thakral-bd.com
+# The employer identifies itself as US-based at https://therapbd.com/.
+Therap (BD) | therapbd.com
+Therap (BD) Ltd. | therapservices.net
+Therap Services LLC | therap.hire.trakstar.com
+The Hong Kong and Shanghai Banking Corporation. Ltd. | hsbc.com.bd
+The Lungla (Sylhet) Tea Co. Ltd. | duncanbd.com
+Transparency International Bangladesh | ti-bangladesh.org
+Tullow Bangladesh Ltd (Krisenergy Group) | krisenergy.com
+Tyser Risk Management (Bangladesh) Ltd | tysers.com
+Unilever Consumer Care Ltd. | unilever.com
+Unilever | unilever.com
+United Aygaz LPG Ltd | unitedaygaz.com
+VFS Bangladesh Private Ltd. | vfsglobal.com
+Visa Worldwide Singapore Ltd. | visa.com
+Wagely Bangladesh Ltd | wagely.app
+Wartsila Bangladesh Ltd. | wartsila.com
+WaterAid Bangladesh | wateraid.org
+Woori Bank | wooribank.com
+World Vision Bangladesh | wvi.org
+Xiaomi Technologies Bangladesh Pvt. Ltd. | mi.com
+Youngone (CEPZ) Ltd. | youngonecorporation.com

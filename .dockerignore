@@ -1,0 +1,13 @@
+web/node_modules
+web/dist
+web/.svelte-kit
+web/build
+design-system/node_modules
+design-system/dist
+.git
+.env
+.env.*
+.local
+node_modules
+openspec
+design-system/storybook-static/

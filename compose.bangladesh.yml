@@ -1,0 +1,49 @@
+x-worker: &worker
+  image: chakri-workers:local
+  build:
+    context: .
+    dockerfile: Dockerfile.bangladesh
+  restart: unless-stopped
+  init: true
+  stop_grace_period: 120s
+  env_file: .env
+  healthcheck:
+    test: ["CMD-SHELL", "test -s /tmp/worker-healthy"]
+    start_period: 6h
+    interval: 5m
+    retries: 1
+
+services:
+  employer-crawler:
+    <<: *worker
+    environment:
+      WORKER_ROLE: employer
+      DATABASE_URL: ${DATABASE_URL:?Set the Supabase session pooler URL}
+      INGEST_RUN_TIMEOUT_SECONDS: "19800"
+      SCRAPLING_FETCH_URL: http://scrapling:8098
+    depends_on:
+      - scrapling
+  government-crawler:
+    <<: *worker
+    environment:
+      WORKER_ROLE: government
+      DATABASE_URL: ${DATABASE_URL:?Set the Supabase session pooler URL}
+      INGEST_RUN_TIMEOUT_SECONDS: "4200"
+      GODEBUG: tlssha1=1
+  ai-worker:
+    <<: *worker
+    profiles: ["ai"]
+    environment:
+      WORKER_ROLE: ai
+      DATABASE_URL: ${DATABASE_URL:?Set the Supabase session pooler URL}
+      ENRICH_DAILY_JOB_LIMIT: ${ENRICH_DAILY_JOB_LIMIT:-100}
+  scrapling:
+    build: ./services/scrapling-fetch
+    restart: unless-stopped
+    init: true
+    shm_size: 1gb
+    environment:
+      SCRAPLING_FETCH_ADDR: 0.0.0.0:8098
+      SCRAPLING_FETCH_TOKEN: ${SCRAPLING_FETCH_TOKEN:?Set a private service token}
+      SCRAPLING_SOLVE_CLOUDFLARE: "0"
+      SCRAPLING_MAX_BROWSERS: "2"

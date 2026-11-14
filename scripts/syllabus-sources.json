@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-11-14",
+  "families": [
+    {
+      "id": "bcs",
+      "name": "BCS cadre recruitment",
+      "limitation": "Use the syllabus for the exact examination number; general, special, preliminary and written versions differ."
+    },
+    {
+      "id": "non_cadre",
+      "name": "Government non-cadre recruitment",
+      "limitation": "Technical and non-technical grade-specific syllabi must be tied to the relevant circular."
+    },
+    {
+      "id": "bank",
+      "name": "Bank recruitment",
+      "limitation": "No common official syllabus collected. Bangladesh Bank e-recruitment disallows crawling; use a permitted employer-specific notice."
+    },
+    {
+      "id": "ntrca",
+      "name": "NTRCA teacher registration",
+      "limitation": "Written syllabi differ by school, school-2, college and subject. Historical preliminary material needs a current exam check."
+    },
+    {
+      "id": "primary",
+      "name": "Primary teacher recruitment",
+      "limitation": "Recruitment rules provide marks and exam structure; they are not a detailed topic syllabus."
+    },
+    {
+      "id": "bjs",
+      "name": "Bangladesh Judicial Service",
+      "limitation": "Check the applicable exam notice against the commission syllabus."
+    },
+    {
+      "id": "bar_council",
+      "name": "Bar Council enrolment",
+      "limitation": "Official page identified, but automated access returned HTTP 403."
+    },
+    {
+      "id": "software_it",
+      "name": "Software and IT roles",
+      "limitation": "No employer-specific recruitment syllabus collected. Do not present a generic interview guide as an official syllabus."
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering roles",
+      "limitation": "BCS technical subjects are covered by its written document; private firms and utilities still require employer-specific notices."
+    },
+    {
+      "id": "ngo",
+      "name": "NGO and development roles",
+      "limitation": "Employer-specific selection criteria or test outlines required; no official syllabus collected."
+    },
+    {
+      "id": "pharma",
+      "name": "Pharmaceutical roles",
+      "limitation": "Employer-specific selection criteria or test outlines required; no official syllabus collected."
+    },
+    {
+      "id": "corporate",
+      "name": "Corporate and conglomerate roles",
+      "limitation": "Employer-specific selection criteria or test outlines required; no official syllabus collected."
+    }
+  ],
+  "sources": [
+    {
+      "id": "bpsc-general",
+      "title": "BCS exam structure and general syllabi",
+      "family": "bcs",
+      "publisher": "BPSC",
+      "url": "https://bpsc.gov.bd/pages/static-pages/691997b3933eb65569dde2bf",
+      "version": "General guidance; may retain historical marks",
+      "mode": "collect",
+      "review": "Official public exam material. Page exposes no source-specific terms link; limited collection of the issuing authority's own exam documents, under COMPLIANCE.md. Review applicability before publication.",
+      "selector": ".content-viewer-widget",
+      "max_documents": 8,
+      "allowed_prefixes": [
+        "https://bpsc.gov.bd/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/"
+      ]
+    },
+    {
+      "id": "bpsc-written-2022",
+      "title": "BCS written technical subject supplement (2022 publication)",
+      "family": "bcs",
+      "publisher": "BPSC",
+      "url": "https://bpsc.gov.bd/pages/psc-exams/বি-সি-এস-লিখিত-পরীক্ষার-সিলেবাস-08e202-6919974adbfbab28ceff0121",
+      "version": "Supplement, not the full written syllabus; published 2022-11-20",
+      "mode": "collect",
+      "review": "Official public exam material. Page exposes no source-specific terms link; limited collection of the issuing authority's own exam documents, under COMPLIANCE.md. Review applicability before publication. The linked PDF has six pages and starts with Ceramic Engineering, subject code 491. Visually checked; the scanned text layer contains OCR errors, so marks and subject codes require visual verification.",
+      "selector": ".content-viewer-widget",
+      "max_documents": 8,
+      "allowed_prefixes": [
+        "https://bpsc.gov.bd/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/"
+      ]
+    },
+    {
+      "id": "bpsc-50-preliminary",
+      "title": "50th BCS preliminary syllabus",
+      "family": "bcs",
+      "publisher": "BPSC",
+      "url": "https://bpsc.gov.bd/pages/psc-exams/৫০তম-বি-সি-এস-পরীক্ষা-২০২৫-এর-প্রিলিমিনারি-টেস্টের-mcq-type-সিলেবাস-299ca4-69568a5d35ce18e1c05ad0af",
+      "version": "50th BCS; published 2025-12-09",
+      "mode": "collect",
+      "review": "Official public exam material. Page exposes no source-specific terms link; limited collection of the issuing authority's own exam documents, under COMPLIANCE.md. Review applicability before publication.",
+      "selector": ".content-viewer-widget",
+      "max_documents": 8,
+      "allowed_prefixes": [
+        "https://bpsc.gov.bd/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/"
+      ]
+    },
+    {
+      "id": "bpsc-51-special",
+      "title": "51st BCS special written syllabus",
+      "family": "bcs",
+      "publisher": "BPSC",
+      "url": "https://bpsc.gov.bd/pages/psc-exams/৫১তম-বিসিএস-বিশেষ-পরীক্ষা-২০২৬-এর-লিখিত-পরীক্ষার-সিলেবাস-6k8tfs-6abcb76e05656bf137068882",
+      "version": "51st BCS special; published 2026-09-30",
+      "mode": "collect",
+      "review": "Official public exam material. Page exposes no source-specific terms link; limited collection of the issuing authority's own exam documents, under COMPLIANCE.md. Review applicability before publication.",
+      "selector": ".content-viewer-widget",
+      "max_documents": 8,
+      "allowed_prefixes": [
+        "https://bpsc.gov.bd/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/"
+      ]
+    },
+    {
+      "id": "bpsc-non-cadre-2023",
+      "title": "Non-cadre grades 9 to 13 recruitment examination policy 2023",
+      "family": "non_cadre",
+      "publisher": "BPSC",
+      "url": "https://bpsc.gov.bd/pages/policies/নন-ক্যাডার-৯ম-এবং-১০ম-থেকে-১৩তম-গ্রেড-পদে-নিয়োগ-পরীক্ষা-নীতিমালা-2ebadb-691996ffdbfbab28cefed499",
+      "version": "Policy 2023; published 2024-02-15",
+      "mode": "collect",
+      "review": "Official public exam material. Page exposes no source-specific terms link; limited collection of the issuing authority's own exam documents, under COMPLIANCE.md. Review applicability before publication.",
+      "selector": ".content-viewer-widget",
+      "max_documents": 8,
+      "allowed_prefixes": [
+        "https://bpsc.gov.bd/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/"
+      ]
+    },
+    {
+      "id": "ntrca-college",
+      "title": "NTRCA college written syllabus",
+      "family": "ntrca",
+      "publisher": "NTRCA",
+      "url": "https://ntrca.gov.bd/pages/static-pages/6922dbd0933eb65569e0cb75",
+      "version": "Page updated 2024-04-17",
+      "mode": "collect",
+      "review": "Official public exam material. Page exposes no source-specific terms link; limited collection of the issuing authority's own exam documents, under COMPLIANCE.md. Review applicability before publication.",
+      "selector": ".content-viewer-widget",
+      "max_documents": 8,
+      "allowed_prefixes": [
+        "https://ntrca.gov.bd/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-ntrca/"
+      ]
+    },
+    {
+      "id": "ntrca-school",
+      "title": "NTRCA school written syllabus",
+      "family": "ntrca",
+      "publisher": "NTRCA",
+      "url": "https://ntrca.gov.bd/pages/static-pages/6922dfb5933eb65569e2399c",
+      "version": "Page updated 2024-04-16",
+      "mode": "collect",
+      "review": "Official public exam material. Page exposes no source-specific terms link; limited collection of the issuing authority's own exam documents, under COMPLIANCE.md. Review applicability before publication.",
+      "selector": ".content-viewer-widget",
+      "max_documents": 8,
+      "allowed_prefixes": [
+        "https://ntrca.gov.bd/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-ntrca/"
+      ]
+    },
+    {
+      "id": "ntrca-school-2",
+      "title": "NTRCA school-2 written syllabus",
+      "family": "ntrca",
+      "publisher": "NTRCA",
+      "url": "https://ntrca.gov.bd/pages/static-pages/6922df31933eb65569e207f6",
+      "version": "Page updated 2024-07-02",
+      "mode": "collect",
+      "review": "Official public exam material. Page exposes no source-specific terms link; limited collection of the issuing authority's own exam documents, under COMPLIANCE.md. Review applicability before publication.",
+      "selector": ".content-viewer-widget",
+      "max_documents": 8,
+      "allowed_prefixes": [
+        "https://ntrca.gov.bd/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-ntrca/"
+      ]
+    },
+    {
+      "id": "ntrca-15-preliminary",
+      "title": "15th NTRCA preliminary syllabus",
+      "family": "ntrca",
+      "publisher": "NTRCA",
+      "url": "https://ntrca.gov.bd/pages/static-pages/6922dd7e933eb65569e153ff",
+      "version": "15th registration 2018; historical",
+      "mode": "collect",
+      "review": "Official public exam material. Page exposes no source-specific terms link; limited collection of the issuing authority's own exam documents, under COMPLIANCE.md. Review applicability before publication.",
+      "selector": ".content-viewer-widget",
+      "max_documents": 8,
+      "allowed_prefixes": [
+        "https://ntrca.gov.bd/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-ntrca/"
+      ]
+    },
+    {
+      "id": "bjsc-detailed",
+      "title": "BJS detailed syllabus",
+      "family": "bjs",
+      "publisher": "Bangladesh Judicial Service Commission",
+      "url": "https://bjsc.gov.bd/bjs_syllabus_detailed",
+      "version": "Edition unspecified; verify against exam notice",
+      "mode": "collect",
+      "review": "Official commission documents. Terms reviewed at https://bjsc.gov.bd/terms_and_conditions on 2026-11-14; preserve attribution and source documents, and do not include third-party copyrighted material. No publication approval inferred.",
+      "selector": ".col-md-9",
+      "max_documents": 8,
+      "allowed_prefixes": [
+        "https://bjsc.gov.bd/"
+      ]
+    },
+    {
+      "id": "bjsc-index",
+      "title": "BJS syllabus index",
+      "family": "bjs",
+      "publisher": "Bangladesh Judicial Service Commission",
+      "url": "https://bjsc.gov.bd/bjs_syllabus",
+      "version": "Edition unspecified; verify against exam notice",
+      "mode": "collect",
+      "review": "Official commission documents. Terms reviewed at https://bjsc.gov.bd/terms_and_conditions on 2026-11-14; preserve attribution and source documents, and do not include third-party copyrighted material. No publication approval inferred.",
+      "selector": ".col-md-9",
+      "max_documents": 8,
+      "allowed_prefixes": [
+        "https://bjsc.gov.bd/"
+      ]
+    },
+    {
+      "id": "dpe-rules-2025",
+      "title": "Primary teacher recruitment rules 2025",
+      "family": "primary",
+      "publisher": "Directorate of Primary Education",
+      "url": "https://dpe.gov.bd/pages/policies/সরকারি-প্রাথমিক-বিদ্যালয়-শিক্ষক-নিয়োগ-বিধিমালা-২০২৫-scbqvx-698880d4bcd531d93fd48d20",
+      "version": "Recruitment rules published 2025-08-28; not a detailed topic syllabus",
+      "mode": "collect",
+      "review": "Official public exam material. Page exposes no source-specific terms link; limited collection of the issuing authority's own exam documents, under COMPLIANCE.md. Review applicability before publication.",
+      "selector": ".content-viewer-widget",
+      "max_documents": 8,
+      "allowed_prefixes": [
+        "https://dpe.gov.bd/",
+        "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dpe/"
+      ]
+    },
+    {
+      "id": "bar-council-official",
+      "title": "Bar Council enrolment examination syllabus",
+      "family": "bar_council",
+      "publisher": "Bangladesh Bar Council",
+      "url": "https://www.barcouncil.gov.bd/enrolment-examination-syllabus/",
+      "version": "Edition unspecified",
+      "mode": "reference_only",
+      "review": "Official URL found through search; direct page and robots requests returned 403 on 2026-11-14. No body collected and no bypass attempted."
+    },
+    {
+      "id": "bangladesh-bank",
+      "title": "Bangladesh Bank recruitment portal",
+      "family": "bank",
+      "publisher": "Bangladesh Bank",
+      "url": "https://erecruitment.bb.org.bd/",
+      "version": "Circular-specific",
+      "mode": "reference_only",
+      "review": "COMPLIANCE.md records robots Disallow: /. Retain portal link only; do not crawl."
+    },
+    {
+      "id": "chakribangla-bcs",
+      "title": "Chakri Bangla bcs syllabus reference",
+      "family": "bcs",
+      "publisher": "Chakri Bangla",
+      "url": "https://www.chakribangla.com/bcs-preliminary-preparation/bcs-preliminary-syllabus.html",
+      "version": "Editorial guide; not an official exam version",
+      "mode": "reference_only",
+      "review": "URLs discovered on homepage 2026-11-14. https://www.chakribangla.com/terms-and-conditions.html requires written permission for commercial reuse, explicitly including syllabi. Store reference URL only; no article text or tables."
+    },
+    {
+      "id": "chakribangla-bank",
+      "title": "Chakri Bangla bank syllabus reference",
+      "family": "bank",
+      "publisher": "Chakri Bangla",
+      "url": "https://www.chakribangla.com/bank-job-preparation/bank-job-syllabus.html",
+      "version": "Editorial guide; not an official exam version",
+      "mode": "reference_only",
+      "review": "URLs discovered on homepage 2026-11-14. https://www.chakribangla.com/terms-and-conditions.html requires written permission for commercial reuse, explicitly including syllabi. Store reference URL only; no article text or tables."
+    },
+    {
+      "id": "chakribangla-ntrca",
+      "title": "Chakri Bangla ntrca syllabus reference",
+      "family": "ntrca",
+      "publisher": "Chakri Bangla",
+      "url": "https://www.chakribangla.com/ntrca-job-preparation/ntrca-job-syllabus.html",
+      "version": "Editorial guide; not an official exam version",
+      "mode": "reference_only",
+      "review": "URLs discovered on homepage 2026-11-14. https://www.chakribangla.com/terms-and-conditions.html requires written permission for commercial reuse, explicitly including syllabi. Store reference URL only; no article text or tables."
+    },
+    {
+      "id": "chakribangla-primary",
+      "title": "Chakri Bangla primary syllabus reference",
+      "family": "primary",
+      "publisher": "Chakri Bangla",
+      "url": "https://www.chakribangla.com/primary-teacher-job-preparation/primary-teacher-job-syllabus.html",
+      "version": "Editorial guide; not an official exam version",
+      "mode": "reference_only",
+      "review": "URLs discovered on homepage 2026-11-14. https://www.chakribangla.com/terms-and-conditions.html requires written permission for commercial reuse, explicitly including syllabi. Store reference URL only; no article text or tables."
+    },
+    {
+      "id": "chakribangla-bjs",
+      "title": "Chakri Bangla bjs syllabus reference",
+      "family": "bjs",
+      "publisher": "Chakri Bangla",
+      "url": "https://www.chakribangla.com/bjs-preparation/bjs-preparation-syllabus.html",
+      "version": "Editorial guide; not an official exam version",
+      "mode": "reference_only",
+      "review": "URLs discovered on homepage 2026-11-14. https://www.chakribangla.com/terms-and-conditions.html requires written permission for commercial reuse, explicitly including syllabi. Store reference URL only; no article text or tables."
+    },
+    {
+      "id": "chakribangla-bar_council",
+      "title": "Chakri Bangla bar council syllabus reference",
+      "family": "bar_council",
+      "publisher": "Chakri Bangla",
+      "url": "https://www.chakribangla.com/bar-council-preparation/bar-council-preparation-syllabus.html",
+      "version": "Editorial guide; not an official exam version",
+      "mode": "reference_only",
+      "review": "URLs discovered on homepage 2026-11-14. https://www.chakribangla.com/terms-and-conditions.html requires written permission for commercial reuse, explicitly including syllabi. Store reference URL only; no article text or tables."
+    }
+  ]
+}

@@ -1,0 +1,359 @@
+{
+  "editions": [
+    {
+      "sourceId": "bpsc-50-preliminary",
+      "sha256": "5e57e7c73c8be42a6bbba6c3ae6cc0e7d4934635e19dc07ae10c35febbd0cfd9",
+      "slug": "bcs-50-preliminary",
+      "title": "50th BCS preliminary syllabus",
+      "family": "BCS",
+      "stage": "Preliminary",
+      "edition": "50th BCS, 2025",
+      "kind": "exam",
+      "summary": "The preliminary syllabus published for the 50th BCS. Use this edition for that examination only.",
+      "subjects": [
+        "Bangla",
+        "English",
+        "Bangladesh affairs",
+        "International affairs",
+        "Mathematics",
+        "Science",
+        "ICT",
+        "Mental ability",
+        "Ethics"
+      ],
+      "jobQuery": "50th BCS",
+      "publisher": "BPSC",
+      "sourceUrl": "https://bpsc.gov.bd/pages/psc-exams/৫০তম-বি-সি-এস-পরীক্ষা-২০২৫-এর-প্রিলিমিনারি-টেস্টের-mcq-type-সিলেবাস-299ca4-69568a5d35ce18e1c05ad0af",
+      "originalPdfUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/2024/12/be22c1ddda60414fad98b0a82080ef9a.pdf",
+      "collectedAt": "2026-11-14T09:18:47.730089+00:00",
+      "pageCount": 12,
+      "reviewPages": 0,
+      "pdfPath": "/syllabi/files/bcs-50-preliminary-5e57e7c73c8b.pdf"
+    },
+    {
+      "sourceId": "bpsc-general",
+      "sha256": "84e01416563c5632fc3dde8f29feb88dc3a608678da377036363d22b40cb787b",
+      "slug": "bcs-written",
+      "title": "BCS written syllabus",
+      "family": "BCS",
+      "stage": "Written",
+      "edition": "General and technical cadres",
+      "kind": "reference",
+      "summary": "Compulsory subjects and post-related subjects for professional and technical cadres. Confirm the applicable subject code in the recruitment notice.",
+      "subjects": [
+        "Bangla",
+        "English",
+        "Bangladesh affairs",
+        "International affairs",
+        "Civil engineering",
+        "Electrical engineering",
+        "Mechanical engineering",
+        "Computer science"
+      ],
+      "jobQuery": "BCS",
+      "publisher": "BPSC",
+      "sourceUrl": "https://bpsc.gov.bd/pages/static-pages/691997b3933eb65569dde2bf",
+      "originalPdfUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/2024/12/36342dd1ff6e4c418894b0ae354c9c65.pdf",
+      "collectedAt": "2026-11-14T09:17:48.536975+00:00",
+      "pageCount": 235,
+      "reviewPages": 0,
+      "pdfPath": "/syllabi/files/bcs-written-84e01416563c.pdf"
+    },
+    {
+      "sourceId": "bpsc-51-special",
+      "sha256": "0eb96add25772feb1df4dfe96d58b8401f4ce2ab384d81c075b19121b84b1c6b",
+      "slug": "bcs-51-special",
+      "title": "51st special BCS syllabus",
+      "family": "BCS",
+      "stage": "Special examination",
+      "edition": "51st special BCS, 2026",
+      "kind": "exam",
+      "summary": "The written examination syllabus issued for the 51st special BCS. It is separate from the regular BCS syllabus.",
+      "subjects": [
+        "Special BCS",
+        "Written examination"
+      ],
+      "jobQuery": "51st BCS",
+      "publisher": "BPSC",
+      "sourceUrl": "https://bpsc.gov.bd/pages/psc-exams/৫১তম-বিসিএস-বিশেষ-পরীক্ষা-২০২৬-এর-লিখিত-পরীক্ষার-সিলেবাস-6k8tfs-6abcb76e05656bf137068882",
+      "originalPdfUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/2026/8/1f63d52e-52fa-41fd-afab-f79ff974a551.pdf",
+      "collectedAt": "2026-11-14T09:18:59.359284+00:00",
+      "pageCount": 30,
+      "reviewPages": 0,
+      "pdfPath": "/syllabi/files/bcs-51-special-0eb96add2577.pdf"
+    },
+    {
+      "sourceId": "bpsc-written-2022",
+      "sha256": "49bd28b1b023f2e864eba90807f287357ec4a0845ef13c86a2a828ef321fcec0",
+      "slug": "bcs-technical-supplement",
+      "title": "BCS technical subject supplement",
+      "family": "BCS",
+      "stage": "Written",
+      "edition": "Published November 2022",
+      "kind": "reference",
+      "summary": "Additional written syllabi for ceramic, glass and food engineering. The scanned text contains recognition errors; read the original PDF for marks and subject codes.",
+      "subjects": [
+        "Ceramic engineering",
+        "Glass engineering",
+        "Food engineering"
+      ],
+      "jobQuery": "BCS engineer",
+      "publisher": "BPSC",
+      "sourceUrl": "https://bpsc.gov.bd/pages/psc-exams/বি-সি-এস-লিখিত-পরীক্ষার-সিলেবাস-08e202-6919974adbfbab28ceff0121",
+      "originalPdfUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/2024/12/4c9482a4e26c4b66a464dbbdaf55c65e.pdf",
+      "collectedAt": "2026-11-14T09:22:03.089752+00:00",
+      "pageCount": 6,
+      "reviewPages": 0,
+      "pdfPath": "/syllabi/files/bcs-technical-supplement-49bd28b1b023.pdf"
+    },
+    {
+      "sourceId": "bpsc-non-cadre-2023",
+      "sha256": "9b09c204febc6ac5418f11a2269cf43a539a4563c405e76854686ea253923b26",
+      "slug": "non-cadre-policy-2023",
+      "title": "Non-cadre recruitment examination policy",
+      "family": "Non-cadre",
+      "stage": "Examination policy",
+      "edition": "2023 policy; published February 2024",
+      "kind": "reference",
+      "summary": "Exam structure and syllabus policy for non-cadre grades 9 to 13. The recruitment notice determines which technical or non-technical rules apply.",
+      "subjects": [
+        "Technical posts",
+        "Non-technical posts",
+        "Grades 9 to 13"
+      ],
+      "jobQuery": "non-cadre",
+      "publisher": "BPSC",
+      "sourceUrl": "https://bpsc.gov.bd/pages/policies/নন-ক্যাডার-৯ম-এবং-১০ম-থেকে-১৩তম-গ্রেড-পদে-নিয়োগ-পরীক্ষা-নীতিমালা-2ebadb-691996ffdbfbab28cefed499",
+      "originalPdfUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/2024/12/0f9f595199cc42c3a5807a84365a7ec3.pdf",
+      "collectedAt": "2026-11-14T09:22:33.660819+00:00",
+      "pageCount": 8,
+      "reviewPages": 0,
+      "pdfPath": "/syllabi/files/non-cadre-policy-2023-9b09c204febc.pdf"
+    },
+    {
+      "sourceId": "ntrca-college",
+      "sha256": "b28c4d3beb2282f3a3ec0bcf1863715195f27984275cb993c5a51f0975afc84e",
+      "slug": "ntrca-college-written",
+      "title": "NTRCA college written syllabus",
+      "family": "NTRCA",
+      "stage": "Written",
+      "edition": "College level; page updated April 2024",
+      "kind": "reference",
+      "summary": "Subject-specific written syllabi for college-level teacher registration. Select the subject relevant to the post.",
+      "subjects": [
+        "College",
+        "Lecturer",
+        "Teacher registration"
+      ],
+      "jobQuery": "NTRCA lecturer",
+      "publisher": "NTRCA",
+      "sourceUrl": "https://ntrca.gov.bd/pages/static-pages/6922dbd0933eb65569e0cb75",
+      "originalPdfUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-ntrca/2024/12/e86c4a7a60c148ccb65174332a48c86e.pdf",
+      "collectedAt": "2026-11-14T09:19:14.522413+00:00",
+      "pageCount": 142,
+      "reviewPages": 18,
+      "pdfPath": "/syllabi/files/ntrca-college-written-b28c4d3beb22.pdf"
+    },
+    {
+      "sourceId": "ntrca-school",
+      "sha256": "3f9e0995fd9dfbe7750f3300b0c9d8cee2829294350412206c5a0b70f96d85b9",
+      "slug": "ntrca-school-written",
+      "title": "NTRCA school written syllabus",
+      "family": "NTRCA",
+      "stage": "Written",
+      "edition": "School level; page updated April 2024",
+      "kind": "reference",
+      "summary": "Subject-specific written syllabi for school-level teacher registration. This is distinct from School-2.",
+      "subjects": [
+        "School",
+        "Teacher registration"
+      ],
+      "jobQuery": "NTRCA teacher",
+      "publisher": "NTRCA",
+      "sourceUrl": "https://ntrca.gov.bd/pages/static-pages/6922dfb5933eb65569e2399c",
+      "originalPdfUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-ntrca/2024/12/bf9a4470fdf94404bc0f4409865dc5bf.pdf",
+      "collectedAt": "2026-11-14T09:20:23.923466+00:00",
+      "pageCount": 62,
+      "reviewPages": 26,
+      "pdfPath": "/syllabi/files/ntrca-school-written-3f9e0995fd9d.pdf"
+    },
+    {
+      "sourceId": "ntrca-school-2",
+      "sha256": "db70b241129768d9fc5daae2787e09debc2749e7cea501169ae97a217426d610",
+      "slug": "ntrca-school-2-written",
+      "title": "NTRCA School-2 written syllabus",
+      "family": "NTRCA",
+      "stage": "Written",
+      "edition": "School-2 level; page updated July 2024",
+      "kind": "reference",
+      "summary": "Written syllabi for School-2 teacher registration. Check the level and subject in your examination notice.",
+      "subjects": [
+        "School-2",
+        "Teacher registration"
+      ],
+      "jobQuery": "NTRCA school 2",
+      "publisher": "NTRCA",
+      "sourceUrl": "https://ntrca.gov.bd/pages/static-pages/6922df31933eb65569e207f6",
+      "originalPdfUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-ntrca/2024/12/b80f8e8d51694cbc81f4b1cf03dfd6fe.pdf",
+      "collectedAt": "2026-11-14T09:21:04.381627+00:00",
+      "pageCount": 68,
+      "reviewPages": 22,
+      "pdfPath": "/syllabi/files/ntrca-school-2-written-db70b2411297.pdf"
+    },
+    {
+      "sourceId": "dpe-rules-2025",
+      "sha256": "00d57b3fc76bb44d7f5806481471476bab2a200129e3b4cd01c59b68f0309f4b",
+      "slug": "primary-teacher-rules-2025",
+      "title": "Primary teacher recruitment rules",
+      "family": "Primary teaching",
+      "stage": "Recruitment rules",
+      "edition": "2025 recruitment rules",
+      "kind": "reference",
+      "summary": "The official rules describe recruitment and examination structure. They are not a complete list of study topics.",
+      "subjects": [
+        "Primary school",
+        "Assistant teacher",
+        "Recruitment rules"
+      ],
+      "jobQuery": "primary teacher",
+      "publisher": "Directorate of Primary Education",
+      "sourceUrl": "https://dpe.gov.bd/pages/policies/সরকারি-প্রাথমিক-বিদ্যালয়-শিক্ষক-নিয়োগ-বিধিমালা-২০২৫-scbqvx-698880d4bcd531d93fd48d20",
+      "originalPdfUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-dpe/2026/1/c346a1c8-02f9-4290-9ca6-0b5b5dad08ba.pdf",
+      "collectedAt": "2026-11-14T09:21:26.923632+00:00",
+      "pageCount": 8,
+      "reviewPages": 1,
+      "pdfPath": "/syllabi/files/primary-teacher-rules-2025-00d57b3fc76b.pdf"
+    },
+    {
+      "sourceId": "bjsc-detailed",
+      "sha256": "1e34902c9c06ae30bf02ad747f94ec3d78c207e4531e6e79f52238c15ce334f4",
+      "slug": "bjs-detailed",
+      "title": "Bangladesh Judicial Service syllabus",
+      "family": "Judicial service",
+      "stage": "Preliminary and written",
+      "edition": "Commission syllabus; edition not specified",
+      "kind": "reference",
+      "summary": "The Judicial Service Commission detailed syllabus. Confirm its applicability against the notice for your BJS examination.",
+      "subjects": [
+        "Assistant judge",
+        "Civil judge",
+        "Law",
+        "Judicial service"
+      ],
+      "jobQuery": "BJS",
+      "publisher": "Bangladesh Judicial Service Commission",
+      "sourceUrl": "https://bjsc.gov.bd/bjs_syllabus_detailed",
+      "originalPdfUrl": "https://bjsc.gov.bd/public/uploads/page/1782979498_6c0d2872357392ba07eb.pdf",
+      "collectedAt": "2026-11-14T09:22:48.632045+00:00",
+      "pageCount": 25,
+      "reviewPages": 13,
+      "pdfPath": "/syllabi/files/bjs-detailed-1e34902c9c06.pdf"
+    },
+    {
+      "sourceId": "bpsc-general",
+      "sha256": "ba39f9f9d3187fe46a58eedcf0be9500cb51e2e23cb7f3d5e19de380888f319c",
+      "slug": "bcs-preliminary-archive",
+      "title": "BCS preliminary syllabus — archive",
+      "family": "BCS",
+      "stage": "Preliminary",
+      "edition": "General page; predates the 50th BCS revision",
+      "kind": "historical",
+      "summary": "An older preliminary syllabus retained for reference. Its marks distribution differs from the 50th BCS edition.",
+      "subjects": [
+        "Bangla",
+        "English",
+        "Mathematics",
+        "General knowledge"
+      ],
+      "jobQuery": "BCS",
+      "publisher": "BPSC",
+      "sourceUrl": "https://bpsc.gov.bd/pages/static-pages/691997b3933eb65569dde2bf",
+      "originalPdfUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-bpsc/2024/12/f3385505e6c844f59d74c226a4b4a95e.pdf",
+      "collectedAt": "2026-11-14T09:17:28.145629+00:00",
+      "pageCount": 12,
+      "reviewPages": 0,
+      "pdfPath": "/syllabi/files/bcs-preliminary-archive-ba39f9f9d318.pdf"
+    },
+    {
+      "sourceId": "ntrca-15-preliminary",
+      "sha256": "de886ce0f61291ff556c91b83812cba07d3df722fc81fed1bf530d6b90eba7e3",
+      "slug": "ntrca-15-preliminary",
+      "title": "15th NTRCA preliminary syllabus — archive",
+      "family": "NTRCA",
+      "stage": "Preliminary",
+      "edition": "15th registration examination, 2018",
+      "kind": "historical",
+      "summary": "Historical preliminary material for the 15th registration examination. Do not assume it applies to a later registration examination.",
+      "subjects": [
+        "Teacher registration",
+        "Preliminary"
+      ],
+      "jobQuery": "15th NTRCA",
+      "publisher": "NTRCA",
+      "sourceUrl": "https://ntrca.gov.bd/pages/static-pages/6922dd7e933eb65569e153ff",
+      "originalPdfUrl": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-ntrca/2024/12/c525949e985946eeb4505e218dd37a83.pdf",
+      "collectedAt": "2026-11-14T09:21:17.493933+00:00",
+      "pageCount": 4,
+      "reviewPages": 3,
+      "pdfPath": "/syllabi/files/ntrca-15-preliminary-de886ce0f612.pdf"
+    }
+  ],
+  "references": [
+    {
+      "id": "bar-council-official",
+      "title": "Bar Council enrolment examination syllabus",
+      "family": "bar_council",
+      "publisher": "Bangladesh Bar Council",
+      "url": "https://www.barcouncil.gov.bd/enrolment-examination-syllabus/"
+    },
+    {
+      "id": "bangladesh-bank",
+      "title": "Bangladesh Bank recruitment portal",
+      "family": "bank",
+      "publisher": "Bangladesh Bank",
+      "url": "https://erecruitment.bb.org.bd/"
+    },
+    {
+      "id": "chakribangla-bcs",
+      "title": "Chakri Bangla bcs syllabus reference",
+      "family": "bcs",
+      "publisher": "Chakri Bangla",
+      "url": "https://www.chakribangla.com/bcs-preliminary-preparation/bcs-preliminary-syllabus.html"
+    },
+    {
+      "id": "chakribangla-bank",
+      "title": "Chakri Bangla bank syllabus reference",
+      "family": "bank",
+      "publisher": "Chakri Bangla",
+      "url": "https://www.chakribangla.com/bank-job-preparation/bank-job-syllabus.html"
+    },
+    {
+      "id": "chakribangla-ntrca",
+      "title": "Chakri Bangla ntrca syllabus reference",
+      "family": "ntrca",
+      "publisher": "Chakri Bangla",
+      "url": "https://www.chakribangla.com/ntrca-job-preparation/ntrca-job-syllabus.html"
+    },
+    {
+      "id": "chakribangla-primary",
+      "title": "Chakri Bangla primary syllabus reference",
+      "family": "primary",
+      "publisher": "Chakri Bangla",
+      "url": "https://www.chakribangla.com/primary-teacher-job-preparation/primary-teacher-job-syllabus.html"
+    },
+    {
+      "id": "chakribangla-bjs",
+      "title": "Chakri Bangla bjs syllabus reference",
+      "family": "bjs",
+      "publisher": "Chakri Bangla",
+      "url": "https://www.chakribangla.com/bjs-preparation/bjs-preparation-syllabus.html"
+    },
+    {
+      "id": "chakribangla-bar_council",
+      "title": "Chakri Bangla bar council syllabus reference",
+      "family": "bar_council",
+      "publisher": "Chakri Bangla",
+      "url": "https://www.chakribangla.com/bar-council-preparation/bar-council-preparation-syllabus.html"
+    }
+  ]
+}
