@@ -1,0 +1,19 @@
+# Crawler-only image: the run-once ingest worker plus the migration runner, nothing else.
+# Small enough for a free CI runner or a free container host; it needs only DATABASE_URL
+# (ingest queues search pushes in Postgres, so Meilisearch is not required here).
+#
+#   docker build -f Dockerfile.crawler -t chakri-crawler .
+#   docker run --rm -e DATABASE_URL=... chakri-crawler bdgovtjob
+FROM golang:1.27-alpine AS build
+WORKDIR /src
+COPY go.mod go.sum* ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/ ./cmd/ingest ./cmd/migrate ./cmd/add-board
+
+FROM gcr.io/distroless/static-debian12:nonroot
+WORKDIR /app
+COPY --from=build /out/ingest /out/migrate /out/add-board /app/
+COPY --from=build /src/migrations /app/migrations
+# The argument is a PROVIDER KEY (e.g. bdgovtjob), not a path.
+ENTRYPOINT ["/app/ingest"]

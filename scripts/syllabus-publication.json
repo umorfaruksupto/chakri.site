@@ -1,0 +1,215 @@
+[
+  {
+    "sourceId": "bpsc-50-preliminary",
+    "sha256": "5e57e7c73c8be42a6bbba6c3ae6cc0e7d4934635e19dc07ae10c35febbd0cfd9",
+    "slug": "bcs-50-preliminary",
+    "title": "50th BCS preliminary syllabus",
+    "family": "BCS",
+    "stage": "Preliminary",
+    "edition": "50th BCS, 2025",
+    "kind": "exam",
+    "summary": "The preliminary syllabus published for the 50th BCS. Use this edition for that examination only.",
+    "subjects": [
+      "Bangla",
+      "English",
+      "Bangladesh affairs",
+      "International affairs",
+      "Mathematics",
+      "Science",
+      "ICT",
+      "Mental ability",
+      "Ethics"
+    ],
+    "jobQuery": "50th BCS"
+  },
+  {
+    "sourceId": "bpsc-general",
+    "sha256": "84e01416563c5632fc3dde8f29feb88dc3a608678da377036363d22b40cb787b",
+    "slug": "bcs-written",
+    "title": "BCS written syllabus",
+    "family": "BCS",
+    "stage": "Written",
+    "edition": "General and technical cadres",
+    "kind": "reference",
+    "summary": "Compulsory subjects and post-related subjects for professional and technical cadres. Confirm the applicable subject code in the recruitment notice.",
+    "subjects": [
+      "Bangla",
+      "English",
+      "Bangladesh affairs",
+      "International affairs",
+      "Civil engineering",
+      "Electrical engineering",
+      "Mechanical engineering",
+      "Computer science"
+    ],
+    "jobQuery": "BCS"
+  },
+  {
+    "sourceId": "bpsc-51-special",
+    "sha256": "0eb96add25772feb1df4dfe96d58b8401f4ce2ab384d81c075b19121b84b1c6b",
+    "slug": "bcs-51-special",
+    "title": "51st special BCS syllabus",
+    "family": "BCS",
+    "stage": "Special examination",
+    "edition": "51st special BCS, 2026",
+    "kind": "exam",
+    "summary": "The written examination syllabus issued for the 51st special BCS. It is separate from the regular BCS syllabus.",
+    "subjects": [
+      "Special BCS",
+      "Written examination"
+    ],
+    "jobQuery": "51st BCS"
+  },
+  {
+    "sourceId": "bpsc-written-2022",
+    "sha256": "49bd28b1b023f2e864eba90807f287357ec4a0845ef13c86a2a828ef321fcec0",
+    "slug": "bcs-technical-supplement",
+    "title": "BCS technical subject supplement",
+    "family": "BCS",
+    "stage": "Written",
+    "edition": "Published November 2022",
+    "kind": "reference",
+    "summary": "Additional written syllabi for ceramic, glass and food engineering. The scanned text contains recognition errors; read the original PDF for marks and subject codes.",
+    "subjects": [
+      "Ceramic engineering",
+      "Glass engineering",
+      "Food engineering"
+    ],
+    "jobQuery": "BCS engineer"
+  },
+  {
+    "sourceId": "bpsc-non-cadre-2023",
+    "sha256": "9b09c204febc6ac5418f11a2269cf43a539a4563c405e76854686ea253923b26",
+    "slug": "non-cadre-policy-2023",
+    "title": "Non-cadre recruitment examination policy",
+    "family": "Non-cadre",
+    "stage": "Examination policy",
+    "edition": "2023 policy; published February 2024",
+    "kind": "reference",
+    "summary": "Exam structure and syllabus policy for non-cadre grades 9 to 13. The recruitment notice determines which technical or non-technical rules apply.",
+    "subjects": [
+      "Technical posts",
+      "Non-technical posts",
+      "Grades 9 to 13"
+    ],
+    "jobQuery": "non-cadre"
+  },
+  {
+    "sourceId": "ntrca-college",
+    "sha256": "b28c4d3beb2282f3a3ec0bcf1863715195f27984275cb993c5a51f0975afc84e",
+    "slug": "ntrca-college-written",
+    "title": "NTRCA college written syllabus",
+    "family": "NTRCA",
+    "stage": "Written",
+    "edition": "College level; page updated April 2024",
+    "kind": "reference",
+    "summary": "Subject-specific written syllabi for college-level teacher registration. Select the subject relevant to the post.",
+    "subjects": [
+      "College",
+      "Lecturer",
+      "Teacher registration"
+    ],
+    "jobQuery": "NTRCA lecturer"
+  },
+  {
+    "sourceId": "ntrca-school",
+    "sha256": "3f9e0995fd9dfbe7750f3300b0c9d8cee2829294350412206c5a0b70f96d85b9",
+    "slug": "ntrca-school-written",
+    "title": "NTRCA school written syllabus",
+    "family": "NTRCA",
+    "stage": "Written",
+    "edition": "School level; page updated April 2024",
+    "kind": "reference",
+    "summary": "Subject-specific written syllabi for school-level teacher registration. This is distinct from School-2.",
+    "subjects": [
+      "School",
+      "Teacher registration"
+    ],
+    "jobQuery": "NTRCA teacher"
+  },
+  {
+    "sourceId": "ntrca-school-2",
+    "sha256": "db70b241129768d9fc5daae2787e09debc2749e7cea501169ae97a217426d610",
+    "slug": "ntrca-school-2-written",
+    "title": "NTRCA School-2 written syllabus",
+    "family": "NTRCA",
+    "stage": "Written",
+    "edition": "School-2 level; page updated July 2024",
+    "kind": "reference",
+    "summary": "Written syllabi for School-2 teacher registration. Check the level and subject in your examination notice.",
+    "subjects": [
+      "School-2",
+      "Teacher registration"
+    ],
+    "jobQuery": "NTRCA school 2"
+  },
+  {
+    "sourceId": "dpe-rules-2025",
+    "sha256": "00d57b3fc76bb44d7f5806481471476bab2a200129e3b4cd01c59b68f0309f4b",
+    "slug": "primary-teacher-rules-2025",
+    "title": "Primary teacher recruitment rules",
+    "family": "Primary teaching",
+    "stage": "Recruitment rules",
+    "edition": "2025 recruitment rules",
+    "kind": "reference",
+    "summary": "The official rules describe recruitment and examination structure. They are not a complete list of study topics.",
+    "subjects": [
+      "Primary school",
+      "Assistant teacher",
+      "Recruitment rules"
+    ],
+    "jobQuery": "primary teacher"
+  },
+  {
+    "sourceId": "bjsc-detailed",
+    "sha256": "1e34902c9c06ae30bf02ad747f94ec3d78c207e4531e6e79f52238c15ce334f4",
+    "slug": "bjs-detailed",
+    "title": "Bangladesh Judicial Service syllabus",
+    "family": "Judicial service",
+    "stage": "Preliminary and written",
+    "edition": "Commission syllabus; edition not specified",
+    "kind": "reference",
+    "summary": "The Judicial Service Commission detailed syllabus. Confirm its applicability against the notice for your BJS examination.",
+    "subjects": [
+      "Assistant judge",
+      "Civil judge",
+      "Law",
+      "Judicial service"
+    ],
+    "jobQuery": "BJS"
+  },
+  {
+    "sourceId": "bpsc-general",
+    "sha256": "ba39f9f9d3187fe46a58eedcf0be9500cb51e2e23cb7f3d5e19de380888f319c",
+    "slug": "bcs-preliminary-archive",
+    "title": "BCS preliminary syllabus \u2014 archive",
+    "family": "BCS",
+    "stage": "Preliminary",
+    "edition": "General page; predates the 50th BCS revision",
+    "kind": "historical",
+    "summary": "An older preliminary syllabus retained for reference. Its marks distribution differs from the 50th BCS edition.",
+    "subjects": [
+      "Bangla",
+      "English",
+      "Mathematics",
+      "General knowledge"
+    ],
+    "jobQuery": "BCS"
+  },
+  {
+    "sourceId": "ntrca-15-preliminary",
+    "sha256": "de886ce0f61291ff556c91b83812cba07d3df722fc81fed1bf530d6b90eba7e3",
+    "slug": "ntrca-15-preliminary",
+    "title": "15th NTRCA preliminary syllabus \u2014 archive",
+    "family": "NTRCA",
+    "stage": "Preliminary",
+    "edition": "15th registration examination, 2018",
+    "kind": "historical",
+    "summary": "Historical preliminary material for the 15th registration examination. Do not assume it applies to a later registration examination.",
+    "subjects": [
+      "Teacher registration",
+      "Preliminary"
+    ],
+    "jobQuery": "15th NTRCA"
+  }
+]

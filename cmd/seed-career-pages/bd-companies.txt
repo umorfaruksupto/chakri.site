@@ -1,0 +1,1301 @@
+# category | company | website-or-career-page-url
+# Company, financial-sector and NGO identities/URLs checked on 2026-11-14.
+# Evidence and duplicate review: bd-seed-evidence.json. The 500 companies exclude software.
+# A verified source is not proof of a live vacancy. All boards load as pending.
+# Finance companies, insurers and capital-market firms have separate categories.
+
+# bank
+bank | AB Bank PLC | http://www.abbl.com
+bank | Agrani Bank PLC | http://www.agranibank.org
+bank | Al-Arafah Islami Bank PLC | https://career.aibl.com.bd/
+bank | Ansar VDP Unnayan Bank | http://www.ansarvdpbank.gov.bd/
+bank | Bangladesh Commerce Bank Limited | http://bcblbd.com/
+bank | Bangladesh Development Bank PLC | http://www.bdbl.com.bd
+bank | Bangladesh Krishi Bank | https://www.krishibank.gov.bd/
+bank | Bank Al-Falah Limited | http://www.bankalfalah.com
+bank | Bank Asia PLC. | http://www.bankasia-bd.com
+bank | BASIC Bank PLC. (Bangladesh Small Industries and Commerce Bank PLC.) | https://basicbankplc.com/en
+bank | Bengal Commercial Bank PLC. | https://bgcb.com.bd
+bank | BRAC Bank PLC | http://www.bracbank.com
+bank | Citibank N.A | http://www.citi.com/domain/index.htm
+bank | Citizens Bank PLC | https://www.citizensbankbd.com/
+bank | City Bank PLC | http://www.thecitybank.com
+bank | Commercial Bank of Ceylon Limited | https://www.combank.net.bd/
+bank | Community Bank Bangladesh PLC. | http://www.communitybankbd.com
+bank | Dhaka Bank PLC | https://dhakabank.com.bd/
+bank | Dutch-Bangla Bank PLC | https://app.dutchbanglabank.com/
+bank | Eastern Bank PLC | http://www.ebl.com.bd
+bank | Grameen Bank | https://www.grameenbank.org.bd
+bank | Habib Bank Ltd. | https://www.hbl.com/bangladesh
+bank | ICB Islamic Bank Ltd. | http://www.icbislamic-bd.com/
+bank | IFIC Bank PLC | http://www.ificbank.com.bd/
+bank | Islami Bank Bangladesh PLC | http://www.islamibankbd.com
+bank | Jamuna Bank PLC | http://www.jamunabankbd.com
+bank | Janata Bank PLC | https://jb.com.bd/
+bank | Karmashangosthan Bank | http://www.karmasangsthanbank.gov.bd/
+bank | Meghna Bank PLC | http://www.meghnabank.com.bd
+bank | Mercantile Bank PLC | http://www.mblbd.com
+bank | Midland Bank Limited | http://www.midlandbankbd.net/
+bank | Modhumoti Bank PLC | https://career.modhumotibank.net/
+bank | Mutual Trust Bank PLC | http://www.mutualtrustbank.com
+bank | National Bank of Pakistan | http://www.nbp.com.pk
+bank | National Bank PLC | https://www.nblbd.com/career
+bank | National Credit & Commerce Bank PLC | https://www.nccbank.com.bd/Career
+bank | NRB Bank PLC | http://www.nrbbankbd.com
+bank | NRBC Bank PLC | http://www.nrbcommercialbank.com/
+bank | One Bank PLC | http://www.onebankbd.com
+bank | Padma Bank PLC | http://www.padmabankbd.com/
+bank | Palli Sanchay Bank | http://www.pallisanchaybank.gov.bd/
+bank | Prime Bank PLC | https://career.primebank.com.bd/career/joblist.html
+bank | Probashi Kollyan Bank | http://www.pkb.gov.bd/
+bank | Pubali Bank PLC | https://pubalibangla.com/career.asp
+bank | Rajshahi Krishi Unnayan Bank | http://www.rakub.org.bd
+bank | Rupali Bank PLC | https://rupalibank.com.bd/
+bank | Sammilito Islami Bank PLC | https://www.siblbd.com
+bank | SBAC Bank PLC | http://www.sbacbank.com/
+bank | Shahjalal Islami Bank PLC | http://www.sjiblbd.com/
+bank | Shimanto Bank PLC | https://www.shimantobank.com/
+bank | Sonali Bank PLC | http://www.sonalibank.com.bd
+bank | Southeast Bank PLC | https://www.southeastbank.com.bd
+bank | Standard Chartered Bank | http://www.standardchartered.com/bd
+bank | Standard Islami Bank PLC | https://career.standardbankbd.com/
+bank | State Bank of India | https://bd.statebank/
+bank | The Hong Kong and Shanghai Banking Corporation. Ltd. | http://www.hsbc.com.bd
+bank | The Premier Bank PLC | https://recruitment.thepremierbankplc.com/
+bank | Trust Bank PLC | https://career.tblbd.com/Home/Index
+bank | United Commercial Bank  PLC | http://www.ucb.com.bd/
+bank | Uttara Bank PLC | http://www.uttarabank-bd.com
+bank | Woori Bank | http://www.wooribank.com
+
+# capital-market
+capital-market | Central Depository Bangladesh | https://www.cdbl.com.bd
+capital-market | Chittagong Stock Exchange | https://www.cse.com.bd
+capital-market | Dhaka Stock Exchange | https://www.dsebd.org
+capital-market | Investment Corporation of Bangladesh | https://icb.org.bd/
+
+# company
+company | 3A Fashions Ltd. | https://www.3afl.com
+company | 9 Star Apparels Inds. Ltd. | https://www.9starbd.com
+company | A J Fashions Ltd. | https://www.ajgroupbd.com
+company | A.O. Smith Bangladesh Private Limited | https://www.aosmith.com
+company | ABB Limited | https://www.bd.abb.com
+company | ACI Godrej Agrovet PVT. Ltd. | https://acigodrejagrovet.com/
+company | ACME Pesticides Ltd. | https://www.acmepesticides.com
+company | ACS Textiles (Bangladesh) Ltd. | https://www.acstextiles.com
+company | ADN Telecom Ltd. | https://www.adntel.com.bd
+company | AFC Agro Biotech Ltd. | https://www.afcagrobiotech.com
+company | Aftab Automobiles Ltd. | https://www.aftabautomobiles.com
+company | Aggreko Bangladesh Energy Solutions Ltd | https://www.aggreko.com
+company | Agni Systems PLC. | https://www.agni.com
+company | Agricultural Marketing Co. Ltd. | https://www.amclpran.com
+company | Alhaj Textile Mills Limited | https://www.alhajtextilemills.com
+company | Alltex Industries Ltd. | https://www.alltexbd.com
+company | Alvin Fashion Ltd. | https://www.eastwestindpark.com
+company | Aman Cotton Fibrous PLC. | https://www.amancotton.com
+company | Aman Fashions & Designs Ltd. | https://www.unifillgroupbd.com
+company | Aman Feed PLC. | https://www.amanfeed.com
+company | Amanah Fashion Ltd. | https://www.amanahfashionbd.com
+company | Amann Bangladesh Ltd. | https://www.amann.com
+company | Amantex Ltd. | http://www.amangroupbd.com
+company | Ambee Pharmaceuticals PLC | https://www.ambeepharma.com
+company | AMC Knit Composite Ltd. | https://www.spgroup.com
+company | American & Efird Bangladesh Ltd. | https://www.amefird.com
+company | Amigo Bangladesh Ltd | https://www.crystalgroup.com
+company | Anlima Yarn Dyeing Ltd. | https://www.anlima.com
+company | Anwar Galvanizing Ltd. | https://www.anwargalvanizing.com
+company | Apex Foods Limited | https://www.apexfoods.com
+company | Apex Spinning & Knitting Mills Limited | https://www.apexknitting.com
+company | APM Global Logistics BD Ltd | https://www.maersk.com/
+company | Aramex Dhaka Limited | https://www.aramex.com/bd/en
+company | Aramit Cement PLC | https://www.aramitcement.com
+company | Aramit PLC. | https://www.aramitlimited.com
+company | Archroma (Bangladesh) Ltd. | https://www.archroma.com
+company | Argon Denims Ltd. | https://www.argondenims.com
+company | Arla Foods Bangladesh Ltd. | https://www.arla.com
+company | Associated Oxygen Ltd. | https://www.associatedoxygenltd.com
+company | Avery Dennison Trading Company Ltd. | https://www.averydennison.com
+company | Aziz Pipes Ltd. | https://www.azizpipes.com
+company | Bangas Ltd. | http://www.bangas.com.bd
+company | Bangladesh Autocars Ltd. | https://www.bdautocars.com
+company | Bangladesh Beauty Products Private Ltd. | https://www.modibeautyproducts.com
+company | Bangladesh Building System PLC. | https://www.bbspeb.com/
+company | Bangladesh Edible Oil Ltd. | https://beol-bd.com/
+company | Bangladesh Services Limited | https://www.bsl.gov.bd
+company | Bangladesh Shipping Corporation | https://www.bsc.gov.bd
+company | Bangladesh Submarine Cables PLC. | https://www.bsccl.com.bd
+company | Bangladesh Thai Aluminium Ltd. | https://www.btaalu.com
+company | Baraka Patenga Power Ltd. | https://www.bpplbd.com
+company | Baraka Power Ltd. | https://www.barakapower.com
+company | BASF Bangladesh Ltd. | https://www.basf.com/global/en/careers
+company | Bayer CropScience Ltd. | https://www.bayer.com
+company | BBS Cables PLC. | https://bbscables.com.bd/
+company | BDCOM Online Ltd. | https://www.bdcom.com
+company | Bengal Biscuits Limited | https://www.bengalbiscuits.com
+company | Bergen Engines Bangladesh Private Ltd. | https://www.bergenengines.com/
+company | Brac EPL Stock Brokerage Ltd. | https://www.bracepl.com/brokerage
+company | Buhler Bangladesh Private Ltd. | https://www.buhlergroup.com
+company | C. P. Bangladesh Co. Ltd. | https://www.cpbangladesh.com
+company | Check Point Systems Bangladesh Ltd. | https://www.checkpointsystems.com
+company | Chevron Bangladesh | https://bangladesh.chevron.com/work-with-us
+company | Chung Hua Aluminium Industry Ltd. | https://www.chunghuagroup.com/
+company | Clarke Energy Bangladesh Ltd. | https://www.clarke-energy.com
+company | Coast To Coast Group | https://coast2coastbd.com/
+company | Coats Bangladesh Ltd. | https://careers.coats.com/
+company | Coca-Cola Bangladesh Beverages Ltd | https://www.coca-cola.com/bd/en
+company | Confidence Cement PLC. | https://confidencecement.com.bd/
+company | Cu Certifications Ltd. | https://www.petersoncontrolunion.com
+company | CVO Petrochemical Refinery PLC. | https://www.cvopetro.com
+company | Dabur Bangladesh Private Limited | https://www.dabur.com
+company | Dachser (Bangladesh) Ltd. | https://www.dachser.com
+company | Daeyu Bangladesh Ltd. | https://www.uniongroup.com
+company | Daffodil Computers Ltd. | https://www.daffodil-bd.com
+company | Delta Spinners Ltd. | https://www.delta-spinners.com
+company | Desh Garments Limited | https://www.deshgroup.com
+company | Dhaka Electric Supply Company Ltd. | https://desco.gov.bd/
+company | Dhakarea Ltd. | http://www.yupoong.com
+company | DHL Global Forwarding (Bangladesh) Ltd. | https://www.dhl.com/bd-en/home.html?locale=true
+company | Dinatex Int'l Limited | https://www.landmarkgrpbd.com/
+company | Dip Knitwear Limited | http://www.dipknitwear.com
+company | Diplomat Garments (Pvt) Ltd. | https://www.diplomat-bd.com
+company | DIRD Group | https://www.dirdgroup.org/careers/
+company | Dishang Sweater Ltd. | https://www.dishang.com
+company | Divine Design Ltd. | https://www.fourhgroup.com
+company | Dominage Steel Building Systems Ltd. | https://www.dominage.net
+company | Doreen Power Generations & Systems Ltd. | https://www.doreenpower.com
+company | DSV Air & Sea Ltd. | https://www.dsv.com/en/countries/bangladesh
+company | Dulamia Cotton Spinning Mills Limited | https://www.multimodebd.com
+company | Eastern Cables Ltd. | https://www.easterncables.gov.bd
+company | Eastern Housing Ltd. | https://www.easternhousing.com
+company | Eastern Lubricants Blenders PLC. | https://www.pocl.gov.bd
+company | Edotco Bangladesh Co. Ltd. | https://www.edotcogroup.com
+company | EFL Global Limited | https://www.efl.global
+company | eGeneration PLC. | https://www.egeneration.co
+company | Emami Bangladesh Limited | https://www.emamiltd.in
+company | Emerald Oil Industries Ltd. | https://www.spondonoil.com
+company | Energypac Power Generation Ltd. | https://www.energypac.com
+company | Epic Garments Manufacturing Co. Ltd. | https://www.epicgroup.global
+company | Ernst & Young Advisory Services Bangladesh Ltd. | https://www.ey.com
+company | Everlast Minerals Limited | https://www.everlastminerals.com
+company | Evince Dress Shirts Ltd. | https://www.evincegroup.com
+company | Evince Garments Ltd. | https://www.evincegroupbd.com
+company | Evince Textiles Ltd. | https://www.evincetextiles.com
+company | Excelerate Energy Bangladesh Ltd. | https://excelerateenergy.com
+company | Excellent Sweater Ltd. | https://www.esl-bd.com
+company | Excelsior Garments Ltd. | https://www.excelsiorbd.net
+company | Excelsior Shoes Ltd. | https://www.etclbd.com
+company | Excom Fashions Ltd. | https://www.excomfashionsltd.com/
+company | Executive Hi-Fashions Ltd. | https://www.meghna-executive.com
+company | Expeditors (Bangladesh) Ltd. | https://www.expeditors.com
+company | FAR Chemical Ind. Ltd. | https://www.farchemicaltextile.com
+company | Far East Knitting & Dyeing Industries Ltd. | https://www.fareastknit.com
+company | Fiber Optic Network Solutions (BD) Ltd. | https://www.fonsbd.com
+company | FieldCore Service Solutions GmbH | https://www.fieldcore.com
+company | Fine Foods Ltd. | https://www.finefoodslimited.com
+company | Forever Living Products Bangladesh Ltd. | https://www.foreverliving.com
+company | Fortune Shoes Ltd. | https://www.fortuneshoesbd.com
+company | Fountain Garments Manufacturing Ltd. | https://www.rababgroup.com
+company | Four Brothers Fashion | https://www.shinestgroup.com
+company | Fresenius Medical Care Bangladesh Ltd | https://freseniusmedicalcare.com/
+company | Fresh Fashion Wear Ltd. | http://www.freshfashion-bd.com
+company | Friends Knittings Ltd. | https://www.debonairgroupbd.com
+company | Fu Wang Ceramic Ind. Ltd. | https://www.fuwangceramic.com
+company | Fu-Wang Foods Ltd. | https://www.fuwangfoodsltd.com
+company | G4S Secure Solutions Bangladesh (P) Ltd. | https://www.g4s.com
+company | GAB Limited | https://www.gildancorp.com
+company | GBB Power Limited | https://www.gbb.com.bd
+company | Gemini Sea Food PLC. | https://www.geminiseafood.com
+company | General Electric Global Services GmbH | https://www.ge.com
+company | Generation Next Fashion Limited | https://www.gnf-bd.com
+company | Global Attire Ltd. | https://www.gcheadwear.com
+company | Global Heavy Chemicals Ltd. | https://www.opsoglobal.com
+company | Godrej Household Products (BD) Pvt. Ltd. | https://www.godrejbangladesh.com
+company | Golden Son Ltd. | https://www.goldensonbd.com
+company | GQ Ball Pen Industries Ltd. | https://www.gq-group.com
+company | Grey Advertising Bangladesh ltd. | https://www.grey.com/locations/bangladesh
+company | H.R.Textile Mills Limited | https://www.pride-grp.com
+company | Hakkani Pulp & Paper Mills Ltd. | https://www.hakkanigroup.com
+company | Haleon Bangladesh Ltd. (Former GSK Bangladesh Pvt. Ltd.) | https://www.haleon.com
+company | Hami Industries PLC. | https://www.imambutton.com
+company | Hamid Fabrics Ltd. | https://www.mahingroup.com
+company | Hannan Fashions Ltd. | http://www.fancybd.com
+company | Hardy Associates Ltd. | https://www.hardyfashion.com
+company | Haripur Power Co. Ltd. | https://www.edra.energy
+company | Hasan Tanvir Fashion Wears Ltd. | http://www.nigroupbd.com
+company | Haseen Apparels Ltd. | https://www.kayabagroup.com
+company | Haychem (Bangladesh) Limited | https://www.haychembd.com
+company | Heidelberg Materials Bangladesh PLC. | https://www.heidelbergcementbd.com
+company | Hemas Consumer Brands (Pvt.) Ltd. | https://www.hemas.com
+company | Himadri Ltd. | https://www.ejabgroup.com
+company | Himalaya Wellness Bangladesh Ltd. | https://www.himalayawellness.com
+company | Hwa Well Textiles (BD) PLC. | https://www.hwawelltex.com
+company | Index Agro Industries Ltd. | https://www.index-agro.com
+company | Indo-Bangla Pharmaceuticals Ltd. | https://www.indo-banglapharma.com
+company | Information Services Network Ltd. | https://www.bangla.net
+company | Innovision Consulting | https://www.innovision-bd.com
+company | Intech Limited | https://www.intech.com.bd
+company | International Trimmings & Labels Bangladesh Private Ltd. | https://www.itl-group.com
+company | Intertek Bangladesh Ltd. | https://www.intertek.com
+company | IT Consultants PLC. | https://www.itcbd.com
+company | Jalal Ahmed Knit Composite Ltd. | http://www.fpg.com.bd
+company | Jalalshah Fabrics Ltd. | https://www.jalalshahgroup.com
+company | Jams Design Ltd. | https://www.amsgroupbd.com
+company | Jams Fashion Ltd. | https://www.jamsgroupbd.com
+company | Jamuna Apparels Ltd. | https://www.jamunaapparels.com
+company | Jamuna Oil Company Ltd. | https://www.jamunaoil.gov.bd
+company | JMI Hospital Requisite Manufacturing Ltd. | https://www.jhrml-bd.com
+company | JMI Syringes & Medical Devices Ltd. | https://www.jmisyringe.com
+company | JT International Bangladesh Limited | https://www.jti.com
+company | Jubilant Foodworks Bangladesh Ltd. | https://www.jubilantfoodworks.com
+company | K & A Logistics Ltd. | https://www.advantis.world
+company | Kansai Nerolac Paints Bangladesh Ltd. | https://www.nerolacbd.com
+company | Kantar Research Bangladesh Pvt. Limited | https://www.kantar.com
+company | Kattali Textile Ltd. | https://www.ktlbd.com
+company | KDS Accessories Ltd. | https://www.kdsaccessories.com
+company | Keya Cosmetics Ltd. | https://www.keyagroupbd.com
+company | Khulna Power Co. Ltd. | https://www.khulnapower.com
+company | Khulna Printing & Packaging Ltd. | https://www.lockpurgroup.org
+company | KL Fashion Ltd. | https://www.kifashionbd.com
+company | KM Apparels Knit (Pvt.) Ltd. | http://www.palmalgarments.com
+company | Knit & Knitwears Ltd. | https://www.bangladesh-business.com
+company | Knit Concern Ltd. | https://www.knitconcern.com
+company | Knit Export (BD) Ltd. | https://www.knitexportbd.com
+company | Kohinoor Chemical Co.(bd) Ltd. | https://www.kohinoor-bd.com
+company | Krishibid Feed Ltd. | https://www.krishibidfeed.com
+company | Kuehne + Nagel Ltd. | https://www.kuehne-nagel.com
+company | L.R. Global Bangladesh AMC Ltd. | https://www.lrglobalbd.com
+company | LafargeHolcim Bangladesh Ltd. | https://www.lafargeholcim.com.bd
+company | Lakdhanavi Bangla Power Ltd. | https://www.lbplbd.com
+company | Lal Teer Seed Ltd. | https://www.lalteer.com
+company | Libra Infusions Limited | http://www.libragroupbd.com
+company | Linde Bangladesh Limited | https://www.linde.com.bd
+company | LSI Industries Ltd. | https://www.lsitwn.com
+company | Lub-rref (Bangladesh) Ltd. | https://www.lub-rref.com
+company | M. L. Dyeing & Textile Ind. PLC. | https://www.mldyeing.com
+company | M.T. Sweaters Ltd. | https://www.mtsweatersbd.com
+company | Mahdeen Group | https://mahdeengroup.com/
+company | Maksons Spinning Mills PLC. | https://www.maksonsgroup.com.bd
+company | Marico Bangladesh Ltd. | https://www.marico.com/bangladesh
+company | Mark & Spencer Plc | https://www.marksandspencer.com
+company | Marubeni Corporation | https://www.marubeni.com
+company | MasterCard Singapore Holding PTE Ltd | https://www.mastercard.com
+company | Matin Spinning Mills PLC | https://www.matinspinning.com
+company | Medlog Bangladesh Private Ltd. | https://www.medlog.com
+company | Medtronic Bangladesh Pvt. Ltd. | https://www.medtronic.com
+company | Meghna Condensed Milk Ind. Ltd. | https://www.mgoldbd.com
+company | Meghna Petroleum Limited | https://www.mpl.gov.bd
+company | Mid Line Sweater Ltd. | https://www.midlinegroup.com
+company | Millennium Sweater Ltd. | https://www.dynastygroupbd.com
+company | Millennium Textiles (Southern) Ltd. | https://www.renaissance.com.bd
+company | Mir Akhter Hossain Ltd. | https://www.mirakhter.net
+company | Mitsubishi Corporation | https://www.mitsubishicorp.com
+company | Mitsui & Co.(Asia Pacific) PTE Ltd. | https://www.mitsui.com
+company | MJL Bangladesh PLC. | https://www.mobilbd.com
+company | Mondelez Bangladesh Private Ltd. | https://www.mondelezinternational.com
+company | Monno Agro & General Machinery Ltd. | http://www.monno-group.com
+company | Monospool Bangladesh PLC | https://monospool.com.bd/
+company | Mozaffar Hossain Spinning Mills Ltd | https://www.simgroup-bd.com
+company | Mundipharma (Bangladesh) Pvt. Ltd. | https://www.mundipharmabangladesh.org
+company | Mustafa Mart Pvt. Ltd. | https://www.mustafamart.com.bd/
+company | Nahee Aluminum Composite Panel PLC. | https://www.nahee.com.bd
+company | Nassa Apparels Ltd. | https://www.nassagroupbd.com
+company | National Feed Mill Ltd. | https://www.nationalgroup-bd.com
+company | National Polymer Industries PLC. | https://www.nationalpolymer.net
+company | National Tea Company Ltd. | https://www.natcobd.com
+company | Natural Apparels Ltd. | https://www.naturalgroup.org
+company | Navana CNG Ltd. | https://www.navanacng.com
+company | New Asia Group | https://newasiabd.com/
+company | New Line Clothings Ltd. | https://www.newline.com.bd
+company | Nilorn Bangladesh Limited | https://www.nilorn.com
+company | Nippon Express Bangladesh Ltd. | https://www.nipponexpress.com
+company | Nokia Solutions and Networks Bangladesh Ltd. | https://www.nokia.com
+company | Novo Nordisk Pharma (Pvt.) Ltd. | https://www.novonordisk.com
+company | Ocean Network Express (Bangladesh) Ltd. | https://www.one-line.com/en/local-information/bd
+company | Oimex Electrode Ltd. | https://www.oimexelectrodes.com
+company | Olympic Accessories Ltd. | https://www.olympicaccessoriesbd.com
+company | Omera Petroleum Limited | https://www.omeralpg.com
+company | Oracle Bangladesh | https://www.oracle.com/bd
+company | Orient Dresses Ltd. | https://www.orient-bd.com
+company | Orient Energy Systems Ltd. | https://www.orient-power.com
+company | Orion Infusion Ltd. | https://www.orioninfusion.com
+company | Outfit Apparels Ltd. | https://www.outfitapparels.com
+company | Pacific Denims Limited | https://www.pacificdenims.com
+company | Pan Pacific Sonargaon Hotel | https://www.panpacific.com/dhaka
+company | Paper Processing & Packaging Ltd. | https://www.pppl.com.bd
+company | Paramount Textile PLC | https://www.paramountgroupbd.com
+company | Payra Dredging Company Limited | https://www.jandenul.com
+company | Pepsico Bangladesh Ltd. | https://www.integratedfoods.com
+company | Perfetti Van Melle Bangladesh Pvt. Ltd. | https://www.perfettivanmelle.com
+company | Petromax LPG Limited | https://petromaxlpg.com
+company | Pharma Aids Ltd. | https://www.pharmaaids.com
+company | Philip Morris Bangladesh Ltd. | https://www.pmi.com
+company | Phoenix Leather Complex Limited | https://www.phoneixbd.com
+company | Pidilite Speciality Chemicals Bangladesh Pvt. Ltd. | https://www.pidilite.com
+company | Premier LP Gas Ltd. | https://www.total.com.bd
+company | Prime Textile Spinning Mills Ltd. | https://www.primegroup.com.bd
+company | Prostar Industrial Co. Ltd. | https://www.prostarcap.com
+company | Provatex Apparels Ltd. | https://www.provatex.com
+company | Puls Trading Far East Ltd. | https://www2.hm.com
+company | Purbani Fashion Ltd. | http://www.purbanigroup.com
+company | PWC Bangladesh Pvt. Ltd. | https://www.pwc.com/bd
+company | Quasem Industries Ltd. | https://www.quasemindustries.com
+company | Queen South Textile Mills Ltd. | http://www.qstmills.com
+company | R-PAC (Bangladesh) Limited | https://www.r-pac.com
+company | R.A.K. Ceramics (Bangladesh) Limited | https://corporate-bd.rakceramics.com/
+company | Rahima Food Corporation Ltd. | https://www.rahimafood.com
+company | Rangamati Food Products Ltd. | https://www.expogroupbd.com
+company | Rangpur Dairy & Food Products Ltd. | https://www.rdmilk.org
+company | Rangpur Foundry Ltd | https://www.rangpurfoundry.com
+company | Ratanpur Steel Re-Rolling Mills Ltd. | https://www.rsrmbd.com
+company | RBD Fibers Limited | https://www.recoverfiber.com
+company | Reckitt Benckiser(Banangladesh) PLC | https://www.rb.com
+company | Regent Textile Mills Ltd. | http://www.regenttex.com
+company | RiceCo International Bangladesh Ltd. | https://www.uplonline.com
+company | Roche Bangladesh Ltd. | https://www.roche.com.bd
+company | Romo Fashion Today Ltd. | https://www.romofashion.com
+company | Ronson Knitting Ltd. | https://www.akhtergroup.com
+company | Root Apparels Ltd. | http://www.rootgroupbd.com
+company | Rose Sweater Ltd. | https://www.rosesweater.com
+company | RSGT Bangladesh Ltd | https://rsgt.com.bd/
+company | S Alam Cold Rolled Steels Ltd. | https://www.s.alamgroupbd.com
+company | S. P. M. Design Ltd. | https://www.spmbd.com
+company | S. S. Steel Ltd. | https://www.steel.biz
+company | Safko Spinning Mills Ltd. | https://www.saihamgroup.com
+company | Saiham Cotton Mills Ltd. | https://www.saihamcotton.com
+company | Saiham Textile Mills Ltd. | https://www.saiham.com
+company | Salvo Chemical Industry Ltd. | https://www.salvochemical.com
+company | Samorita Hospital Limited | https://www.samoritahospital.org
+company | Sandra Foods International Ltd. | https://www.sandrafoods.com.bd
+company | Sarens Bangladesh Private Limited | https://www.sarens.com
+company | Scanwell Logistics Bangladesh Pvt. Ltd. | https://www.scanwell.com
+company | Schlumberger SEACO Inc. | https://www.slb.com
+company | Sea Pearl Beach Resort & Spa Ltd. | https://seapearlcoxsbazar.com/
+company | Seha Apparels Int'l Ltd. | https://www.sehaapparels.com
+company | Seibu Fashions Ltd. | https://www.akbarbd.com
+company | Selection Fashion Wear Ltd. | https://www.leagroupbd.com
+company | Selina Apparels Ltd. | http://www.nipagroup.net
+company | Sepal Garments Ltd. | https://www.sepalgroupbd.com
+company | Serajsons Garments Ltd. | https://www.serajsons-garments.com
+company | Seven Circle (Bangladesh) Ltd. | https://www.shunshinggroup.com
+company | SGS Bangladesh Ltd. | https://www.sgs.com/en-bd
+company | Shahjibazar Power Co. Ltd. | https://www.youthbd.com
+company | Shasha Denims Ltd. | https://www.shashadenims.com
+company | Shepherd Industries Ltd. | https://www.shepherdbd.com
+company | Shinepukur Ceramics Ltd. | https://www.shinepukur.com
+company | Siemens Energy Bangladesh Ltd. | https://www.siemens-energy.com/bd/en/home.html
+company | SIKA Bangladesh Limited | https://www.sika.com
+company | Silco Pharmaceuticals Ltd. | https://www.silcopharma.com
+company | Silva Pharmaceuticals Ltd. | https://www.silvapharma.com
+company | Simtex Industries PLC. | https://www.simtexgroup.com
+company | Sinobangla Industries Ltd. | https://www.sinobangla.com
+company | SK Trims & Industries Ltd. | https://www.sktrimsin.com
+company | SM Knitwear Limited | https://www.smknitwear.com
+company | Sonali Aansh Industries Limited | https://www.sonaliaansh.com
+company | Sonali Paper and Board Mills Ltd | https://www.younusgroup.com
+company | Sonargaon Textiles Limited | https://www.khansonsgroupbd.com
+company | Soorty Textiles (BD) Ltd. | https://www.soorty.com
+company | Splash Works Water Park Ltd. | https://www.manabay.com
+company | Standard Ceramic Industries Ltd. | https://www.standardceramic.net
+company | Star Ceramics Ltd. | https://www.starceramicsbd.com
+company | Star Porcelain Ltd. | https://www.arianeporcelain.com
+company | STS Holdings Limited | https://www.stsgroupbd.com
+company | Stylecraft Limited | https://www.stylecraftltd.com
+company | Sumitomo Corporation Asia & Oceania Pte. Ltd. | https://www.sumitomocorp.com/en/asia-oceania
+company | Summit Alliance Port Limited | https://www.saplbd.com
+company | Sun Pharmaceutical (Bangladesh) Ltd. | https://www.sunpharma.com
+company | Swiss Bio Hygienic Equipments Limited | https://www.sbe-systems.com
+company | Synergies Sourcing Bangladesh Ltd. | https://www.synergiesworldwide.com
+company | Syngenta Bangladesh Ltd. | https://www.syngenta.com
+company | Talisman Limited | https://www.fcibd.com
+company | Tamijuddin Textile Mills PLC. | https://www.tamijuddintextile.com
+company | Tamishna Group | https://www.tamishna.com/
+company | Taufika Foods and Lovello Ice-Cream PLC. | https://www.lovello.club
+company | Team Group | https://teambd.com/
+company | Techno Drugs Ltd. | https://www.technodrugsltd.com
+company | Tex Zippers (BD) Ltd. | https://www.texfasteners.com
+company | Thakral Information Systems Private Ltd. | https://www.thakral-bd.com
+company | The Lungla (Sylhet) Tea Co. Ltd. | https://www.duncanbd.com
+company | The Peninsula Chittagong Ltd. | https://www.peninsulactg.com
+company | Tigerco Limited | https://www.tigercoltd.com
+company | Tosrifa Industries Ltd. | https://www.til.com.bd
+company | Tullow Bangladesh Ltd (Krisenergy Group) | https://www.krisenergy.com
+company | Tyser Risk Management (Bangladesh) Ltd | https://www.tysers.com/tyser-bangladesh-trmbl/
+company | Unilever Consumer Care Ltd. | https://www.unilever.com/ucl-bd.html
+company | Unique Hotel & Resorts PLC | https://www.uhrlbd.com
+company | United Aygaz LPG Ltd | https://unitedaygaz.com
+company | United Power Generation & Distribution Co. Ltd. | https://www.united.com.bd
+company | Usmania Glass Sheet Factory Ltd. | https://www.ugsflbd.com
+company | VFS Bangladesh Private Ltd. | https://visa.vfsglobal.com
+company | Visa Worldwide Singapore Ltd. | https://bd.visa.com
+company | Wagely Bangladesh Ltd | https://www.wagely.app
+company | Wartsila Bangladesh Ltd. | https://www.wartsila.com
+company | Wata Chemicals Ltd | https://watachemical.com/
+company | Xiaomi Technologies Bangladesh Pvt. Ltd. | https://www.mi.com/bd
+company | Yeakin Polymer Ltd. | https://www.yeakinpolymerbd.com
+company | Youngone (CEPZ) Ltd. | https://www.youngonecorporation.com
+company | Zaheen Spinning PLC. | https://www.zaheenspinningltd.com
+company | Zahintex Industries Ltd. | https://www.zahintex.com
+
+# conglomerate
+conglomerate | Aarong | https://www.aarong.com
+conglomerate | Abul Khair Group | https://www.abulkhairgroup.com/
+conglomerate | ACI Limited | https://www.aci-bd.com
+conglomerate | ACI Motors Limited | https://acimotors-bd.com/
+conglomerate | Akij Biri Factory Limited | https://akijbiri.com/
+conglomerate | Akij Group | https://akij.net
+conglomerate | Alloy Aluminium Furniture Limited | https://alloy-bd.com/
+conglomerate | Amin Mohammad Foundation Limited | https://www.amfl.ltd/
+conglomerate | Ananta Group | https://www.ananta.com.bd
+conglomerate | Anwar Group | https://www.anwargroup.com
+conglomerate | Apex Footwear | https://www.apexfootwearltd.com
+conglomerate | Asian Paints Bangladesh | https://www.asianpaints.com.bd
+conglomerate | Bangladesh Steel Re-Rolling Mills (BSRM) | https://bsrm.com/
+conglomerate | Bashundhara Group | https://www.bashundharagroup.com
+conglomerate | Bata Bangladesh | https://www.batabd.com
+conglomerate | Bengal Group | https://www.bengalgroup.com
+conglomerate | Berger Paints Bangladesh | https://www.bergerbd.com
+conglomerate | Beximco | https://www.beximco.com
+conglomerate | Biman Bangladesh Airlines | https://www.biman-airlines.com
+conglomerate | British American Tobacco Bangladesh | https://www.batbangladesh.com
+conglomerate | City Group | https://www.citygroup.com.bd
+conglomerate | Crown Cement | https://www.crowncement.com
+conglomerate | DBL Group | https://www.dbl-group.com
+conglomerate | Elite Paint | https://www.elitepaint.com.bd
+conglomerate | Envoy Textiles | https://www.envoytextiles.com
+conglomerate | Epyllion Group | https://www.epylliongroup.com
+conglomerate | Golden Harvest | https://www.goldenharvestbd.com
+conglomerate | GPH Ispat | https://www.gphispat.com.bd
+conglomerate | Ha-Meem Group | https://jobs.hameemgroup.com/jobs
+conglomerate | Hatil | https://www.hatil.com
+conglomerate | Ifad Group | https://www.ifadgroup.com
+conglomerate | Jamuna Group | https://jamunagroup.com.bd/
+conglomerate | Karnaphuli Fertilizer Company (KAFCO) | https://www.kafcobd.com/
+conglomerate | Kazi Farms | https://www.kazifarms.com
+conglomerate | KSRM | https://www.ksrm.com.bd
+conglomerate | Meghna Group (Bicycles and Mobility) | https://www.meghna.com.bd/
+conglomerate | Meghna Group of Industries | https://www.mgi.org/
+conglomerate | Mir Group | https://www.mirgroupbd.com
+conglomerate | Navana Group | https://www.navana.com
+conglomerate | Nestle Bangladesh | https://www.nestle.com.bd
+conglomerate | Nitol Niloy Group | https://www.nitolniloy.com.bd/
+conglomerate | NOVOAIR | https://www.flynovoair.com
+conglomerate | Olympic Industries | https://www.olympicbd.com
+conglomerate | Orion Group | https://www.orion-group.net
+conglomerate | Otobi | https://www.otobi.com
+conglomerate | Partex Group | http://www.partex.net/
+conglomerate | PRAN-RFL Group | https://www.pranrflgroup.com
+conglomerate | Premier Cement | https://www.premiercement.com
+conglomerate | Prothom Alo | https://www.prothomalo.com
+conglomerate | Rahimafrooz | https://www.rahimafrooz.com
+conglomerate | Runner Group | https://www.runnerbd.com
+conglomerate | Sena Kalyan Sangstha | https://www.senakalyan.org
+conglomerate | Shanta Holdings | https://www.shantaholdings.com
+conglomerate | Sheltech | https://www.sheltech-bd.com
+conglomerate | Square Group | https://www.squaregroup.com/
+conglomerate | Summit Group | https://www.summitpowerinternational.com
+conglomerate | T.K. Group | https://www.tkgroupbd.com
+conglomerate | The Daily Star | https://www.thedailystar.net
+conglomerate | Transcom Group | https://www.transcombd.com
+conglomerate | Unilever Bangladesh | https://www.unilever.com.bd
+conglomerate | US-Bangla Airlines | https://usbair.com
+
+# ecommerce
+ecommerce | Chaldal | https://chaldal.com
+ecommerce | Daraz Bangladesh | https://daraz.com.bd
+ecommerce | Foodpanda Bangladesh | https://www.foodpanda.com.bd
+ecommerce | Pathao | https://careers.pathao.com/
+ecommerce | Rokomari | https://rokomari.com
+ecommerce | Shohoz | https://shohoz.com
+ecommerce | ShopUp | https://shopup.com.bd
+
+# energy
+energy | AB Power Engineering Limited | https://www.abpowerbd.com/
+energy | Bangladesh-China Power Company Limited | https://career.bcpcl.org.bd/
+energy | Bangladesh-China Renewable Energy Company | https://www.bcrecl.com.bd/
+energy | Bangladesh-India Friendship Power Company | https://www.bifpcl.com/hrCareer.aspx
+energy | BAPEX | http://www.bapex.com.bd
+energy | Confidence Group | https://www.confidencegroup.com.bd
+energy | Petrobangla | http://www.petrobangla.org.bd
+energy | Saif Powertec Limited | https://www.saifpowertecltd.com/
+energy | Titas Gas | https://titasgas.gov.bd/
+energy | United Power Generation | https://www.unitedpowerbd.com
+
+# finance
+finance | Agrani SME Financing Company Limited | http://www.agranisme.gov.bd
+finance | Alliance Finance PLC. | https://www.lankanalliance.com
+finance | Bangladesh Finance Limited | http://www.bd.finance
+finance | Bangladesh Infrastructure Finance Fund Limited | http://www.biffl.org.bd/
+finance | Bay Leasing & Investment Limited | http://www.blilbd.com
+finance | CVC Finance PLC. | http://www.cvcflbd.com
+finance | DBH Finance PLC | https://dbhfinance.com/careers
+finance | First Finance Limited | http://www.first-finance.com.bd
+finance | Hajj Finance Company Limited | http://www.hajjfinance.net
+finance | IDLC Finance PLC | http://www.idlc.com
+finance | IIDFC PLC. | http://www.iidfc.com
+finance | Infrastructure Development Company Limited (IDCOL) | http://www.idcol.org
+finance | IPDC Finance Ltd | http://www.ipdcbd.com
+finance | Islamic Finance and Investment Limited | http://www.ifilbd.com
+finance | LankaBangla Finance PLC. | http://www.lankabangla.com
+finance | Meridian Finance and Investment Ltd. | http://www.meridianfinancebd.com
+finance | MIDAS Financing PLC. | http://www.mfl.com.bd
+finance | National Finance PLC | http://www.nfl.com.bd
+finance | National Housing Finance PLC. | http://www.nationalhousingbd.com/
+finance | Phoenix Finance and Investments Limited | http://phoenixfinance.com.bd
+finance | Saudi-Bangladesh Industrial & Agricultural Investment Company Limited (SABINCO) | http://www.sabinco.com.bd
+finance | SFIL Finance PLC. | http://www.sfilbd.com
+finance | The UAE-Bangladesh Investment Co. Ltd | https://ubinco.com
+finance | Union Capital Limited | http://www.unicap-bd.com
+finance | United Finance PLC | https://www.ufplc.com/en/Home/JobOpenings
+finance | Uttara Finance and Investments Limited | http://www.uttarafinance.biz
+
+# fintech
+fintech | bKash | https://www.bkash.com
+fintech | iPay Systems | https://www.ipay.com.bd
+fintech | Nagad | https://nagad.com.bd
+fintech | shurjoPay | https://shurjopay.com.bd
+fintech | SSLCOMMERZ | https://www.sslcommerz.com
+fintech | SureCash | https://surecash.net
+fintech | Tap (Trust Axiata Pay) | http://www.trustaxiatapay.com
+fintech | Upay | https://upaybd.com
+
+# hardware
+hardware | Data Edge Limited | https://www.data-edge.com/
+hardware | Minister Hi-Tech Park Limited | https://ministerbd.com/
+hardware | Rangs Electronics | https://shop.rangs.com.bd/
+hardware | Ryans Computers | https://ryans.com
+hardware | Singer Bangladesh | https://singerbd.com
+hardware | Star Tech | https://startech.com.bd
+hardware | Transcom Electronics | https://www.transcomdigital.com/
+hardware | Walton Hi-Tech Industries | https://waltonbd.com
+
+# health
+health | Bangladesh Specialized Hospital | https://bdspecializedhospital.com/
+health | Evercare Hospital Dhaka | https://www.evercarebd.com/
+health | Ibn Sina Trust | https://www.ibnsinatrust.com/
+health | Labaid Group | https://www.labaidgroup.com
+health | Popular Diagnostic Centre | https://www.populardiagnostic.com
+health | Praava Health | https://praavahealth.com
+health | Square Hospitals | https://www.squarehospital.com
+
+# insurance
+insurance | Chartered Life Insurance PLC | https://www.charteredlifebd.com/
+insurance | Delta Life Insurance | https://www.deltalife.org
+insurance | Green Delta Insurance | https://www.green-delta.com
+insurance | Guardian Life Insurance | https://www.guardianlife.com.bd
+insurance | Islami Insurance Bangladesh Limited | https://www.islamiinsurance.com/
+insurance | Meghna Life Insurance PLC | https://meghnalife.com/
+insurance | MetLife Bangladesh | https://www.metlife.com.bd
+insurance | Pragati Insurance | https://www.pragatiinsurance.com
+insurance | Pragati Life Insurance | https://www.pragatilife.com
+
+# ngo
+ngo | ActionAid Bangladesh | http://jobs.actionaidbd.org/
+ngo | Ad-din Foundation | https://www.ad-din.org
+ngo | Ain o Salish Kendra | https://www.askbd.org
+ngo | Alternative Development Initiative | https://adi-bd.org/
+ngo | Ambala Foundation | https://www.ambalafoundation.org
+ngo | Anjuman Mufidul Islam | https://www.anjumanmibd.org/
+ngo | ANTAR Society for Development | https://www.antarsd.org
+ngo | ASA | https://asa.org.bd/
+ngo | Assistance for the Livelihood of the Origins (ALO) | https://alochtbd.org/
+ngo | Association for Rural Advancement in Bangladesh (ARAB) | https://arab.org.bd/
+ngo | Bandhu Social Welfare Society | https://www.bandhu-bd.org
+ngo | Bangla-German Sampreeti (BGS) | https://bgsbd.org
+ngo | Bangladesh Extension Education Services (BEES) | https://beesbd.org/
+ngo | Bangladesh Red Crescent Society | https://bdrcs.org
+ngo | BASA Foundation | https://www.basango.org
+ngo | BASTOB – Initiative for People’s Self Development | https://www.bastob.org
+ngo | BEDO | https://www.bedobd.org
+ngo | BLAST | https://www.blast.org.bd
+ngo | Blind Education and Rehabilitation Development Organization (BERDO) | https://www.berdo-bd.org
+ngo | BRAC | https://careers.brac.net
+ngo | BURO Bangladesh | https://www.burobd.org/
+ngo | CARE Bangladesh | https://www.carebangladesh.org
+ngo | Caritas Bangladesh | https://www.caritasbd.org
+ngo | Centre for Development Innovation and Practices | https://cdipbd.org/
+ngo | Centre for Policy Dialogue | https://cpd.org.bd
+ngo | Centre for Rehabilitation Education Earning | https://www.creedbd.org/
+ngo | COAST Foundation | https://www.coastbd.net
+ngo | Community Development Centre (CODEC) | https://codec.org.bd/
+ngo | Concern Worldwide Bangladesh | https://www.concern.net
+ngo | Development Initiative for Social Advancement | https://www.disabd.org/
+ngo | Development Organisation of the Rural Poor (DORP) | https://www.dorpbd.org
+ngo | Dhaka Ahsania Mission | https://www.ahsaniamission.org.bd
+ngo | Dushtha Shasthya Kendra (DSK) | https://www.dskbangladesh.org
+ngo | DWIP Unnayan Sangstha | https://www.dusbangladesh.org
+ngo | Eco-Social Development Organization | https://esdo.net.bd/career
+ngo | Friendship | https://friendship.ngo
+ngo | Gana Unnayan Kendra | https://www.gukbd.net
+ngo | Ghashful | https://www.ghashful-bd.org/
+ngo | Gonoshasthaya Kendra | https://www.gonoshasthayakendra.com
+ngo | Grameen Jano Unnayan Sangstha | https://gjus-bd.org/
+ngo | Grameen Shakti | https://www.gshakti.org
+ngo | HEED Bangladesh | https://www.heed-bangladesh.com
+ngo | icddr,b | https://career.icddrb.org/get-current-opportunities
+ngo | Integrated Development Foundation | https://idfbd.org/
+ngo | Islami Bank Foundation | https://www.ibfbd.org/career
+ngo | JAAGO Foundation | https://jaago.com.bd
+ngo | Jagorani Chakra Foundation | https://www.jcf.org.bd
+ngo | Light House | https://www.lighthousebd.org
+ngo | Mamata | https://mamatabd.org/
+ngo | Manabik Sahajya Sangstha (MSS) | https://www.mssbd.org
+ngo | Manusher Jonno Foundation | https://www.manusherjonno.org
+ngo | Marie Stopes Bangladesh | https://www.mariestopes-bd.org
+ngo | NGO Forum for Public Health | https://www.ngof.org
+ngo | Nijera Kori | https://nijerakori.org
+ngo | OPCA (Organisation for the Poor Community Advancement) | https://www.opcabd.org
+ngo | Oxfam in Bangladesh | https://asia.oxfam.org/countries/oxfam-bangladesh
+ngo | Padakhep Manabik Unnayan Kendra | https://www.padakhep.org
+ngo | Palli Mongal Karmasuchi | https://www.pmk-bd.org/
+ngo | Palli Pragati Sahayak Samity | https://www.ppssbd.org
+ngo | Palli Shishu Foundation of Bangladesh | https://www.pallishishu.org
+ngo | Pally Bikash Kendra | https://pbk-bd.org/
+ngo | Peoples Oriented Program Implementation (POPI) | https://popibd.org/career
+ngo | Plan International Bangladesh | https://plan-international.org/bangladesh
+ngo | Practical Action Bangladesh | https://practicalaction.org/bangladesh
+ngo | Prism Bangladesh Foundation | https://www.pbf.org.bd
+ngo | Program for Community Development | https://pcdbd.org/
+ngo | Proshika | https://proshika.org
+ngo | Prottyashi | https://prottyashi.org/
+ngo | PSTC | https://www.pstc-bgd.org
+ngo | RDRS Bangladesh | https://www.rdrsbangladesh.org
+ngo | Resource Integration Centre | https://www.ric-bd.org/
+ngo | Rural Reconstruction Foundation | https://www.rrf-bd.org/
+ngo | Sagarika Samaj Unnayan Sangstha | https://www.sagarika-bd.org
+ngo | SAJIDA Foundation | https://www.sajidafoundation.org
+ngo | Sangkalpa Trust | https://www.sangkalpa.org
+ngo | Save the Children in Bangladesh | https://bangladesh.savethechildren.net
+ngo | SDS (Shariatpur Development Society) | https://www.sdsbd.org
+ngo | SETU | https://setu.ngo/
+ngo | Shakti Foundation | https://www.shakti.org.bd
+ngo | Shushilan | https://www.shushilan.org
+ngo | SKS Foundation | https://www.sks-bd.org/
+ngo | Social Advancement Through Unity-SATU | https://www.satu-bd.org
+ngo | Social and Economic Enhancement | https://www.seep.org.bd
+ngo | Social Assistance and Rehabilitation for the Physically Vulnerable | https://www.sarpv.org
+ngo | Social Upliftment Society (SUS) | https://www.sus-bd.org
+ngo | Society Development Committee (SDC) | https://www.sdcbd.org
+ngo | Society for Development Initiatives (SDI) | https://www.sdi-bd.org/
+ngo | Society for Social Service | https://www.sss-bangladesh.org/careers
+ngo | South Asia Partnership Bangladesh | https://www.sapbd.org
+ngo | TARANGO | https://tarango.org/
+ngo | TMSS | https://www.tmss-bd.org
+ngo | Transparency International Bangladesh | https://career.ti-bangladesh.org/
+ngo | UCEP Bangladesh | https://jobs.ucepbd.org/
+ngo | UDDIPAN | https://uddipan.org/career
+ngo | Uttaran | https://www.uttaran.net
+ngo | Village Education Resource Centre (VERC) | https://www.vercbd.org
+ngo | WaterAid Bangladesh | https://www.wateraid.org/bd
+ngo | WAVE Foundation | https://wavefoundationbd.org/
+ngo | World Vision Bangladesh | https://www.wvi.org/bangladesh
+ngo | YPSA | https://www.ypsa.org
+
+# pharma
+pharma | ACME Laboratories | https://www.acmeglobal.com
+pharma | Ad-din Pharmaceuticals Limited | https://addinpharma.com/
+pharma | Aristopharma Limited | https://aristopharma.com/
+pharma | Beacon Pharmaceuticals | https://www.beaconpharma.com.bd
+pharma | Beximco Pharmaceuticals | https://www.beximcopharma.com/
+pharma | Bexter Pharmaceuticals | https://bexterlab.com/
+pharma | Delta Pharma | https://www.deltapharmabd.com
+pharma | Drug International Limited | https://drug-international.com/
+pharma | Eskayef (SK+F) | https://www.skfbd.com
+pharma | Everest Pharmaceuticals Limited | https://www.everestpharmabd.com/
+pharma | General Pharmaceuticals | https://www.generalpharma.com
+pharma | Globe Pharmaceuticals | https://www.globepharma.com.bd
+pharma | Healthcare Pharmaceuticals | http://www.hplbd.com
+pharma | Ibn Sina Pharmaceutical Industry | https://www.ibnsinapharma.com/
+pharma | Incepta Pharmaceuticals | https://www.inceptapharma.com
+pharma | Navana Pharmaceuticals | https://www.navanapharma.com
+pharma | Nevian Lifescience PLC | https://www.nevian.com.bd/
+pharma | Nuvista Pharma PLC | https://www.nuvistapharma.com/
+pharma | Opsonin Pharma Limited | https://www.opsonin-pharma.com/
+pharma | Orion Pharma Limited | https://www.orionpharmabd.com/
+pharma | OSL Pharma Limited | https://oslpharma.com/
+pharma | Pharmasia Limited | https://www.pharmasia.com.bd/
+pharma | Popular Pharmaceuticals | https://www.popular-pharma.com/
+pharma | Radiant Pharmaceuticals | https://www.radiant.com.bd
+pharma | Renata | https://www.renata-ltd.com
+pharma | Sharif Pharmaceuticals | https://www.sharifpharma.com
+pharma | Square Pharmaceuticals | http://career.squarepharma.com.bd/
+pharma | Synovia Pharma PLC | https://synoviapharma.com/
+pharma | Unimed Unihealth Pharmaceuticals | https://unimedunihealth.com/
+pharma | Ziska Pharmaceuticals | https://www.ziskapharma.com
+
+# telecom
+telecom | Amber IT | https://amberit.com.bd
+telecom | Banglalink | https://www.banglalink.net/en/careers
+telecom | Carnival Internet | https://carnival.com.bd
+telecom | Fiber@Home | https://www.fiberathome.net
+telecom | Grameenphone | https://www.grameenphone.com
+telecom | Link3 Technologies | https://link3.net
+telecom | Robi Axiata | https://www.robi.com.bd
+telecom | Summit Communications | https://www.summitcommunications.net/index.php/career
+telecom | Teletalk Bangladesh | https://www.teletalk.com.bd
+
+# Other seed groups (retained from the existing catalogue)
+software | Brain Station 23 | https://brainstation-23.com
+software | BJIT Group | https://bjitgroup.com
+software | Kaz Software | https://kaz.com.bd
+software | REVE Systems | https://revesystems.com
+software | DataSoft Systems Bangladesh | https://datasoft-bd.com
+ats:pinpoint | Enosis Solutions | enosisbd
+software | Southtech Group | https://southtechgroup.com
+software | BRAC IT Services | https://bracits.com
+software | Dynamic Solution Innovators | https://dsinnovators.com
+software | Cefalo Bangladesh | https://cefalo.com
+software | Vivasoft | https://vivasoftltd.com
+software | Selise | https://selisegroup.com
+software | Tiger IT Bangladesh | https://tigerit.com
+software | Genex Infosys | https://genexinfosys.com
+software | Bdtask | https://bdtask.com
+software | XpeedStudio | https://xpeedstudio.com
+software | Riseup Labs | https://riseuplabs.com
+software | Craftsmen Ltd | https://craftsmenltd.com
+software | Bondstein Technologies | https://bondstein.com
+software | Ollyo | https://ollyo.com
+software | Aamra Technologies | https://aamra.com.bd
+software | Aamra Networks | https://aamranetworks.com
+software | SSL Wireless | https://sslwireless.com
+software | Mediasoft Data Systems | https://mediasoftbd.com
+software | Nascenia | https://nascenia.com
+software | Poridhi | https://poridhi.io
+govt | Bangladesh Bank | https://www.bb.org.bd
+university | BRAC University | https://career.bracu.ac.bd/
+software | Akij iBOS | https://ibos.io
+govt-portal | AIS | ais
+govt-portal | APSCL | apscl
+govt-portal | ARMY | army
+govt-portal | BARI | bari
+govt-portal | BASB | basb
+govt-portal | BBA | bba
+govt-portal | BBAL | bbal
+govt-portal | BCIC | bcic
+govt-portal | BCSL | bcsl
+govt-portal | BFIDC | bfidc
+govt-portal | BHTPA | bhtpa
+govt-portal | BJRI | bjri
+govt-portal | BNDCP | bndcp
+govt-portal | BOF | bof
+govt-portal | BOGMC | bogmc
+govt-portal | BPATC | bpatc
+govt-portal | BPDBSTAF | bpdbstaf
+govt-portal | BSRB | bsrb
+govt-portal | CAAB | caab
+govt-portal | CAG | cag
+govt-portal | CEVMYM | cevmym
+govt-portal | CGA | cga
+govt-portal | CID | cid
+govt-portal | CPGCBL | cpgcbl
+govt-portal | CSNARSINGDI | csnarsingdi
+govt-portal | CSRAJSHAHI | csrajshahi
+govt-portal | CTAX1 | ctax1
+govt-portal | CTAX2 | ctax2
+govt-portal | DCBAGERHAT | dcbagerhat
+govt-portal | DCBOGURA | dcbogura
+govt-portal | DCCHANDPUR | dcchandpur
+govt-portal | DCCHUADANGA | dcchuadanga
+govt-portal | DCD | dcd
+govt-portal | DCJAMALPUR | dcjamalpur
+govt-portal | DCJHENAIDAH | dcjhenaidah
+govt-portal | DCMAGURA | dcmagura
+govt-portal | DCNARAIL | dcnarail
+govt-portal | DCNETROKONA | dcnetrokona
+govt-portal | DCNOAKHALI | dcnoakhali
+govt-portal | DCPATUAKHALI | dcpatuakhali
+govt-portal | DCRAJBARI | dcrajbari
+govt-portal | DCSHERPUR | dcsherpur
+govt-portal | DGMS | dgms
+govt-portal | DHAKADIV | dhakadiv
+govt-portal | DIVCTG | divctg
+govt-portal | DLS | dls
+govt-portal | DMP | dmp
+govt-portal | DNC | dnc
+govt-portal | DOTR | dotr
+govt-portal | DS | ds
+govt-portal | DSCC | dscc
+govt-portal | DTER | dter
+govt-portal | ELBL | elbl
+govt-portal | FRI | fri
+govt-portal | HBRI | hbri
+govt-portal | ITIIU | itiiu
+govt-portal | JOBS | jobs
+govt-portal | LRB | lrb
+govt-portal | MOLE | mole
+govt-portal | MOS | mos
+govt-portal | MOWCA | mowca
+govt-portal | MPL | mpl
+govt-portal | MRA | mra
+govt-portal | MYMENSINGHDIV | mymensinghdiv
+govt-portal | NSD | nsd
+govt-portal | PARJATAN | parjatan
+govt-portal | POLICE | police
+govt-portal | PWD | pwd
+govt-portal | RDARAJSHAHI | rdarajshahi
+govt-portal | SAINIK | sainik
+govt-portal | SPDINAJPUR | spdinajpur
+govt-portal | SPSHERPUR | spsherpur
+govt-portal | SUPREMECOURT | supremecourt
+govt-portal | TAX1 | tax1
+govt-portal | TAX13 | tax13
+govt-portal | TAX16 | tax16
+govt-portal | TAX17 | tax17
+govt-portal | TAX19 | tax19
+govt-portal | TAX2 | tax2
+govt-portal | TAX20 | tax20
+govt-portal | TAX21 | tax21
+govt-portal | TAX22 | tax22
+govt-portal | TAX25 | tax25
+govt-portal | TAX3 | tax3
+govt-portal | TAX4 | tax4
+govt-portal | TAX6 | tax6
+govt-portal | TAX9 | tax9
+govt-portal | TAXDIN | taxdin
+govt-portal | TAXNAR | taxnar
+govt-portal | TAXRAN | taxran
+govt-portal | TAZRAJ | tazraj
+govt-portal | TGTDPLC | tgtdplc
+govt-portal | TMED | tmed
+govt-portal | TPHQ | tphq
+govt-portal | TZ3CTG | tz3ctg
+govt-portal | TZC | tzc
+govt-portal | TZG | tzg
+govt-portal | WARPO | warpo
+govt-portal | WTMU | wtmu
+research | Bangladesh Institute of Bank Management | https://www.bibm.org.bd/
+college | gonosvmc.edu.bd | https://gonosvmc.edu.bd/
+college | বাংলাদেশ মেডিকেল কলেজ | https://bmc-bd.edu.bd/
+college | বিএএফ শাহীন কলেজ Bangladesh Air Force BAF Shaheen College. | https://bafsk.edu.bd/
+college | spscsavarcantt.edu.bd | https://spscsavarcantt.edu.bd/
+college | সকল স্কুল ও কলেজ All School and College. | https://casc.edu.bd/
+govt | ইনফ্রাস্ট্রাকচার ইনভেস্টমেন্ট ফ্যাসিলিটেশন কোম্পানি | https://iifc.gov.bd/
+govt-site | এসএমই ফাউন্ডেশন | smef.gov.bd
+govt-site | খাগড়াছড়ি পার্বত্য জেলা পরিষদ | khdc.gov.bd
+govt | খুলনা শিপইয়ার্ড লিমিটেড (বাংলাদেশ নৌবাহিনী) | https://www.khulnashipyard.gov.bd/
+govt | চট্টগ্রাম বন্দর কর্তৃপক্ষ | https://cpadigital.gov.bd/jobs
+govt | চিটাগাং ড্রাই ডক লিমিটেড (সিডিডিএল) | https://www.cddl.gov.bd/
+govt-site | জাতীয় শিক্ষাক্রম ও পাঠ্যপুস্তক বোর্ড | nctb.gov.bd
+govt-site | জাতীয় যুব উন্নয়ন ইনস্টিটিউট (NIYD) | niyd.gov.bd
+govt-site | ট্রেডিং কর্পোরেশন অব বাংলাদেশ | tcb.gov.bd
+govt | ডকইয়ার্ড অ্যান্ড ইঞ্জিনিয়ারিং ওয়ার্কস লিমিটেড | https://www.dewbn.gov.bd/
+govt-site | ঢাকা পাওয়ার ডিস্ট্রিবিউশন কোম্পানি লিমিটেড | dpdc.gov.bd
+govt | career.nwpgcl.gov.bd | http://career.nwpgcl.gov.bd/
+govt | নর্দান ইলেকট্রিসিটি সাপ্লাই পিএলসি (NESCO) | https://career.nesco.gov.bd/
+govt-site | নিপোর্ট | niport.gov.bd
+govt-site | ন্যাশনাল ইনস্টিটিউট অব বায়োটেকনোলজি | nib.gov.bd
+govt-site | ন্যাশনাল মেরিটাইম ইনস্টিটিউট | nmi.gov.bd
+govt-site | পল্লী বিদ্যুৎ সমিতি (পিবিএস) Palli Bidyut Samity PBS. | reb.gov.bd
+govt-site | পায়রা বন্দর কর্তৃপক্ষ | ppa.gov.bd
+govt | বগুড়া সিটি কর্পোরেশন | https://bogcc.gov.bd/
+govt | বর্ডার গার্ড বাংলাদেশ (বিজিবি) | https://joinborderguard.bgb.gov.bd/
+govt-site | বাংলাদেশ আনসার ও গ্রাম প্রতিরক্ষা বাহিনী | ansarvdp.gov.bd
+govt | বাংলাদেশ কম্পিউটার কাউন্সিল | https://erecruitment.bcc.gov.bd/
+govt | বাংলাদেশ কোস্ট গার্ড | https://jobs.coastguard.gov.bd/
+govt | বাংলাদেশ ক্রিকেট বোর্ড | https://www.tigercricket.com.bd/
+govt-site | বাংলাদেশ ক্রীড়া শিক্ষা প্রতিষ্ঠান | bksp.gov.bd
+govt | বাংলাদেশ জুডিসিয়াল সার্ভিস কমিশন (BJSC) | https://bjsc.gov.bd/
+govt-site | বাংলাদেশ তাঁত বোর্ড | bhb.gov.bd
+govt-site | বাংলাদেশ ধান গবেষণা ইনস্টিটিউট (ব্রি) | brri.gov.bd
+govt | joinnavy.navy.mil.bd | https://joinnavy.navy.mil.bd/
+govt-site | বাংলাদেশ পল্লী উন্নয়ন বোর্ড | brdb.gov.bd
+govt | বাংলাদেশ বিমান বাহিনী (বেসামরিক পদ) | https://joinairforce-civ.baf.mil.bd/
+govt | joinairforce.baf.mil.bd | https://joinairforce.baf.mil.bd/
+govt | বাংলাদেশ রিসার্চ অ্যান্ড এডুকেশন নেটওয়ার্ক (বিডিরেন) | https://erecruitment.bdren.net.bd/
+govt-site | বাংলাদেশ রেলওয়ে | railway.gov.bd
+govt | বাংলাদেশ সাবমেরিন ক্যাবলস পিএলসি (বিএসসিপিএলসি) | https://bscplc.com.bd/
+govt | বাংলাদেশ সুইমিং ফেডারেশন | https://www.bdswimming.org/
+govt | বাংলাদেশ সেনাবাহিনী | https://www.army.mil.bd/
+govt-site | বাংলাদেশ স্থলবন্দর কর্তৃপক্ষ | blpa.gov.bd
+govt-site | বাখরাবাদ গ্যাস ডিস্ট্রিবিউশন কোম্পানী লিমিটেড | bgdcl.gov.bd
+govt | বান্দরবান পার্বত্য জেলা পরিষদ (BHDC) | https://recruiting.esheba-bhdc.org/
+govt-site | বিদ্যুৎ বিভাগ | powerdivision.gov.bd
+govt | বীমা উন্নয়ন ও নিয়ন্ত্রণ কর্তৃপক্ষ | http://www.idra.org.bd/
+govt | বেপজা | https://bepza.gov.bd/
+govt-site | রাজধানী উন্নয়ন কর্তৃপক্ষ | rajuk.gov.bd
+govt-site | রুরাল পাওয়ার কোম্পানী লিমিটেড | rpcl.gov.bd
+govt-site | সংস্কৃতি বিষয়ক মন্ত্রণালয় | moca.gov.bd
+govt | সিসিপ | https://sicip.gov.bd/
+govt | স্টার্টআপ বাংলাদেশ লিমিটেড | https://cms.startupbangladesh.gov.bd/
+govt-site | সড়ক ও জনপথ অধিদপ্তর | rhd.portal.gov.bd
+govt | সড়ক পরিবহন ও মহাসড়ক বিভাগ | https://eservices.rthd.gov.bd/
+govt | হজ অফিস | https://hajj.gov.bd/
+govt-site | বাংলাদেশ শিশু হাসপাতাল ও ইনস্টিটিউট | bshi.gov.bd
+govt | Palli Karma-Sahayak Foundation | https://recruitment.pksf.org.bd/
+govt | Social Development Foundation | https://sdf.org.bd/
+govt-site | এসেনশিয়াল ড্রাগস কোম্পানি লিমিটেড | edcl.gov.bd
+university | আমেরিকান ইন্টারন্যাশনাল ইউনিভার্সিটি-বাংলাদেশ | https://career.aiub.edu/
+university | uap-bd.edu | https://uap-bd.edu/
+university | ইউনিভার্সিটি অব ফ্রন্টিয়ার টেকনোলজি বাংলাদেশ | https://jobs.uftb.ac.bd/
+university | ইন্ডিপেন্ডেন্ট ইউনিভার্সিটি বাংলাদেশ | https://iems.iub.edu.bd/
+university | ইসলামি আরবি বিশ্ববিদ্যালয় | https://iau.edu.bd/
+university | ইস্ট ওয়েস্ট ইউনিভার্সিটি | https://www.ewubd.edu/
+university | কুমিল্লা বিশ্ববিদ্যালয় | https://www.cou.ac.bd/
+university | খুলনা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় | https://careers.kuet.ac.bd/
+university | গণ বিশ্ববিদ্যালয় | https://gonouniversity.edu.bd/
+university | গাজীপুর কৃষি বিশ্ববিদ্যালয় | https://gau.edu.bd/
+university | গোপালগঞ্জ বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় | https://gstu.edu.bd/
+university | চট্টগ্রাম বিশ্ববিদ্যালয় | https://cu.ac.bd/
+university | cvasu.ac.bd | http://cvasu.ac.bd/
+university | চাঁদপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় | https://jobs.cstu.ac.bd/
+university | জগন্নাথ বিশ্ববিদ্যালয় Jagannath University. | https://job.jnu.ac.bd/
+university | জাতীয় কবি কাজী নজরুল ইসলাম বিশ্ববিদ্যালয় | https://jkkniu.edu.bd/
+university | জাতীয় বিশ্ববিদ্যালয় | https://jobs.nu.ac.bd/
+university | জামালপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় | https://jstu.ac.bd/jobs
+university | জাহাঙ্গীরনগর বিশ্ববিদ্যালয় | https://jobs.juniv.edu/
+university | daffodilvarsity.edu.bd | https://daffodilvarsity.edu.bd/
+university | ঢাকা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় | https://career.duetbd.org/
+university | ঢাকা বিশ্ববিদ্যালয় Dhaka University. | https://jobs.du.ac.bd/
+university | নওগাঁ বিশ্ববিদ্যালয় Naogaon University. | https://nau.ac.bd/
+university | নর্থ সাউথ ইউনিভার্সিটি | https://jobs.northsouth.edu/
+university | নোয়াখালী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় | https://www.nstu.edu.bd/
+university | pust.ac.bd | http://www.pust.ac.bd/
+university | পিরোজপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় | https://recruitment.prstu.ac.bd/
+university | বরিশাল বিশ্ববিদ্যালয় | https://bu.ac.bd/career
+university | bup.edu.bd | https://bup.edu.bd/career
+university | বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয় | https://www.bou.ac.bd/
+university | বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয় | https://www.butex.edu.bd/
+university | বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয় | https://recruitment.buet.ac.bd/
+university | Bangladesh Medical University | https://www.bmu.ac.bd/
+university | বাংলাদেশ মেরিটাইম ইউনিভার্সিটি | https://bmu.edu.bd/
+university | বেগম রোকেয়া বিশ্ববিদ্যালয়, রংপুর | https://brur.ac.bd/
+university | মাওলানা ভাসানী বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় | https://mbstu.ac.bd/
+university | মিলিটারি ইনস্টিটিউট অফ সায়েন্স অ্যান্ড টেকনোলজি | https://mist.ac.bd/
+university | মেহেরপুর বিশ্ববিদ্যালয় | https://www.mum.ac.bd/
+university | রাজশাহী বিশ্ববিদ্যালয় | https://job.ru.ac.bd/
+university | রাজশাহী মেডিকেল বিশ্ববিদ্যালয় | https://rmu.edu.bd/
+university | শান্ত-মারিয়াম ইউনিভার্সিটি অব ক্রিয়েটিভ টেকনোলজি | https://smuct.ac.bd/
+university | শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় | https://career.sust.edu/
+govt-site | Power Grid Bangladesh | pgcb.gov.bd
+govt-site | Bangladesh Power Development Board | bpdb.gov.bd
+govt-site | EGCB | egcb.gov.bd
+govt-site | Jalalabad Gas | jgtdsl.gov.bd
+govt-site | Sadharan Bima Corporation | sbc.gov.bd
+govt-site | Jiban Bima Corporation | jbc.gov.bd
+govt-site | Bangladesh Public Service Commission | bpsc.gov.bd
+govt-site | NTRCA | ntrca.gov.bd
+research | BRAC Institute of Governance and Development | https://bigd.bracu.ac.bd
+software | Synesis IT | https://synesisit.com.bd
+software | Technohaven | https://www.technohaven.com
+software | Relisource Technologies | https://www.relisource.com
+software | Bit Mascot | https://www.bitmascot.com
+software | WellDev | https://welldev.io
+software | Hishab | http://hishab.co
+software | Pridesys IT | https://www.pridesys.com
+software | Divine IT | https://divineit.net
+software | ERA InfoTech | https://www.erainfotechbd.com
+software | SSD-TECH | https://ssd-tech.io
+software | weDevs | https://wedevs.com
+software | Themeum | https://www.themeum.com
+software | AppsCode | https://appscode.com
+software | W3 Engineers | https://w3engineers.com
+software | Sazim Tech | https://sazim.io
+software | Shikho | https://shikho.com
+software | 10 Minute School | https://10minuteschool.com
+software | Sheba Platform | https://www.sheba.xyz
+software | Bongo | https://bongobd.com
+software | Truck Lagbe | https://trucklagbe.com
+software | Smart Technologies (BD) | http://www.smart-bd.com
+software | LightCastle Partners | https://www.lightcastlebd.com
+software | Spectrum Software and Consulting | https://www.spectrum-bd.com
+software | Inflexion Point Technologies | https://inflexionpoint.com
+software | Kona Software Lab | https://www.konasl.com
+software | Exabyting | https://exabyting.com
+software | Infolytx | https://infolytx.com
+software | Annanovas IT | https://annanovas.com
+software | Dcastalia | https://dcastalia.com
+software | Wafi Solutions | https://wafisolutions.com
+govt-site | BTCL | btcl.gov.bd
+university | United International University | https://www.uiu.ac.bd
+university | Ahsanullah University of Science and Technology | https://aust.edu
+university | University of Liberal Arts Bangladesh | https://ulab.edu.bd
+university | Southeast University | https://seu.edu.bd
+university | Stamford University Bangladesh | https://www.stamforduniversity.edu.bd
+university | Green University of Bangladesh | https://green.edu.bd
+university | BUBT | https://www.bubt.edu.bd
+university | Asian University of Bangladesh | https://www.aub.ac.bd
+university | Manarat International University | https://www.manarat.ac.bd
+university | Northern University Bangladesh | https://nub.ac.bd
+university | Primeasia University | https://www.primeasia.edu.bd
+university | State University of Bangladesh | https://www.sub.ac.bd
+university | Uttara University | https://www.uttarauniversity.edu.bd
+university | World University of Bangladesh | https://wub.edu.bd
+university | Eastern University | https://www.easternuni.edu.bd
+university | Premier University Chittagong | https://www.puc.ac.bd
+university | International Islamic University Chittagong | https://www.iiuc.ac.bd
+university | East Delta University | http://eastdelta.edu.bd
+university | University of Science and Technology Chittagong | https://www.ustc.edu.bd
+university | Leading University | https://www.lus.ac.bd
+university | Metropolitan University | https://www.metrouni.edu.bd
+university | North East University Bangladesh | https://neub.edu.bd
+university | Varendra University | https://vu.edu.bd
+university | Bangladesh University | https://www.bu.edu.bd
+university | Prime University | https://www.primeuniversity.edu.bd
+university | City University | https://www.cityuniversity.ac.bd
+university | Southern University Bangladesh | https://www.southern.edu.bd
+university | Port City International University | https://portcity.edu.bd
+university | Canadian University of Bangladesh | https://cub.edu.bd
+university | Central Womens University | https://www.cwu.edu.bd
+university | IUBAT | https://iubat.edu
+university | Presidency University | https://www.presidency.edu.bd
+university | Victoria University of Bangladesh | https://www.vub.edu.bd
+university | Royal University of Dhaka | https://www.royal.edu.bd
+university | Fareast International University | https://www.fiu.edu.bd
+university | Z. H. Sikder University of Science and Technology | https://www.zhsust.edu.bd
+university | Sonargaon University | https://su.edu.bd
+university | European University of Bangladesh | https://eub.edu.bd
+university | Notre Dame University Bangladesh | https://www.ndub.edu.bd
+university | BAUST | https://www.baust.edu.bd
+university | Khwaja Yunus Ali University | https://kyau.edu.bd
+university | Feni University | https://www.feniuniversity.ac.bd
+university | Exim Bank Agricultural University | https://www.ebaub.edu.bd
+university | North Western University | https://www.nwu.ac.bd
+university | Northern University of Business and Technology Khulna | https://nubtkhulna.ac.bd
+university | Rajshahi Science and Technology University | https://www.rstu.edu.bd
+university | Atish Dipankar University of Science and Technology | https://www.adust.edu.bd
+university | German University Bangladesh | https://gub.edu.bd
+university | Bangladesh University of Health Sciences | https://www.buhs.ac.bd
+university | Hamdard University Bangladesh | https://hamdarduniversity.edu.bd
+university | Sylhet International University | https://www.siu.edu.bd
+university | Anwer Khan Modern University | https://akmu.edu.bd
+university | University of Creative Technology Chittagong | https://www.uctc.edu.bd
+university | Islamic University of Technology | https://www.iutoic-dhaka.edu
+university | Asian University for Women | https://asian-university.org
+university | University of Development Alternative | https://www.uoda.edu.bd
+university | Pundra University of Science and Technology | https://www.pundrauniversity.ac.bd
+university | Chittagong Independent University | https://ciu.edu.bd
+university | North Bengal International University | https://nbiu.edu.bd
+university | Bangladesh Army International University of Science and Technology | https://www.baiust.ac.bd
+university | Khulna University | https://ku.ac.bd
+university | Bangladesh Agricultural University | https://www.bau.edu.bd
+university | Islamic University Kushtia | https://iu.ac.bd
+university | Sher-e-Bangla Agricultural University | https://www.sau.edu.bd
+university | Hajee Mohammad Danesh Science and Technology University | https://www.hstu.ac.bd
+university | Rajshahi University of Engineering and Technology | https://www.ruet.ac.bd
+university | Chittagong University of Engineering and Technology | https://www.cuet.ac.bd
+university | Jashore University of Science and Technology | https://just.edu.bd
+university | Patuakhali Science and Technology University | https://www.pstu.ac.bd
+university | Sylhet Agricultural University | https://www.sau.ac.bd
+govt-site | Aspire to Innovate (a2i) | a2i.gov.bd
+govt-site | Bagerhat District | bagerhat.gov.bd
+govt-site | Bandarban District | bandarban.gov.bd
+govt-site | Bangladesh Academy for Rural Development | bard.gov.bd
+govt-site | Bangladesh Agricultural Development Corporation | badc.gov.bd
+govt-site | Bangladesh Agricultural Research Council | barc.gov.bd
+govt-site | Bangladesh Agricultural Research Institute | bari.gov.bd
+govt-site | Bangladesh Atomic Energy Commission | baec.gov.bd
+govt-site | Bangladesh Bureau of Educational Information and Statistics | banbeis.gov.bd
+govt-site | Bangladesh Bureau of Statistics | bbs.gov.bd
+govt-site | Bangladesh Chemical Industries Corporation | bcic.gov.bd
+govt-site | Bangladesh Council of Scientific and Industrial Research | bcsir.gov.bd
+govt-site | Bangladesh Forest Department | bforest.gov.bd
+govt-site | Bangladesh Forest Research Institute | bfri.gov.bd
+govt-site | Bangladesh Inland Water Transport Authority | biwta.gov.bd
+govt-site | Bangladesh Inland Water Transport Corporation | biwtc.gov.bd
+govt-site | Bangladesh Institute of Nuclear Agriculture | bina.gov.bd
+govt-site | Bangladesh Jute Mills Corporation | bjmc.gov.bd
+govt-site | Bangladesh Jute Research Institute | bjri.gov.bd
+govt-site | Bangladesh Madrasah Education Board | bmeb.gov.bd
+govt-site | Bangladesh Petroleum Corporation | bpc.gov.bd
+govt-site | Bangladesh Post Office | bdpost.gov.bd
+govt-site | Bangladesh Public Administration Training Centre | bpatc.gov.bd
+govt-site | Bangladesh Road Transport Authority | brta.gov.bd
+govt-site | Bangladesh Road Transport Corporation | brtc.gov.bd
+govt-site | Bangladesh Rural Development Academy | rda.gov.bd
+govt-site | Bangladesh Small and Cottage Industries Corporation | bscic.gov.bd
+govt-site | Bangladesh Standards and Testing Institution | bsti.gov.bd
+govt-site | Bangladesh Steel and Engineering Corporation | bsec.gov.bd
+govt-site | Bangladesh Sugar and Food Industries Corporation | bsfic.gov.bd
+govt-site | Bangladesh Sugarcrop Research Institute | bsri.gov.bd
+govt-site | Bangladesh Technical Education Board | bteb.gov.bd
+govt-site | Bangladesh Telecommunication Regulatory Commission | btrc.gov.bd
+govt-site | Bangladesh Textile Mills Corporation | btmc.gov.bd
+govt-site | Barguna District | barguna.gov.bd
+govt-site | Barishal District | barisal.gov.bd
+govt-site | Barishal Division | barisaldiv.gov.bd
+govt-site | Bhola District | bhola.gov.bd
+govt-site | Bogura District | bogra.gov.bd
+govt-site | Brahmanbaria District | brahmanbaria.gov.bd
+govt-site | Bridges Division | bridgesdivision.gov.bd
+govt-site | Bureau of Manpower, Employment and Training | bmet.gov.bd
+govt-site | Cabinet Division | cabinet.gov.bd
+govt-site | Chandpur District | chandpur.gov.bd
+govt-site | Chapai Nawabganj District | chapainawabganj.gov.bd
+govt-site | Chattogram District | chittagong.gov.bd
+govt-site | Chattogram Division | chittagongdiv.gov.bd
+govt-site | Chuadanga District | chuadanga.gov.bd
+govt-site | Civil Aviation Authority of Bangladesh | caab.gov.bd
+govt-site | Controller General of Accounts | cga.gov.bd
+govt-site | Cox's Bazar District | coxsbazar.gov.bd
+govt-site | Cumilla District | comilla.gov.bd
+govt-site | Department of Agricultural Extension | dae.gov.bd
+govt-site | Department of Cooperatives | coop.gov.bd
+govt-site | Department of Environment | doe.gov.bd
+govt-site | Department of Fisheries | fisheries.gov.bd
+govt-site | Department of ICT | doict.gov.bd
+govt-site | Department of Immigration and Passports | dip.gov.bd
+govt-site | Department of Inspection for Factories and Establishments | dife.gov.bd
+govt-site | Department of Labour | dol.gov.bd
+govt-site | Department of Livestock Services | dls.gov.bd
+govt-site | Department of Narcotics Control | dnc.gov.bd
+govt-site | Department of Prisons | prison.gov.bd
+govt-site | Department of Public Health Engineering | dphe.gov.bd
+govt-site | Department of Social Services | dss.gov.bd
+govt-site | Department of Women Affairs | dwa.gov.bd
+govt-site | Department of Youth Development | dyd.gov.bd
+govt-site | Dhaka District | dhaka.gov.bd
+govt-site | Dhaka Division | dhakadiv.gov.bd
+govt-site | Dinajpur District | dinajpur.gov.bd
+govt-site | Directorate General of Family Planning | dgfp.gov.bd
+govt-site | Directorate General of Food | dgfood.gov.bd
+govt-site | Directorate General of Health Services | dghs.gov.bd
+govt-site | Directorate General of Medical Education | dgme.gov.bd
+govt-site | Directorate General of Nursing and Midwifery | dgnm.gov.bd
+govt-site | Directorate of Archives and Libraries | nanl.gov.bd
+govt-site | Directorate of Madrasah Education | dme.gov.bd
+govt-site | Directorate of Primary Education | dpe.gov.bd
+govt-site | Directorate of Secondary and Higher Education | dshe.gov.bd
+govt-site | Directorate of Technical Education | techedu.gov.bd
+govt-site | Economic Relations Division | erd.gov.bd
+govt-site | Energy and Mineral Resources Division | emrd.gov.bd
+govt-site | Export Promotion Bureau | epb.gov.bd
+govt-site | Faridpur District | faridpur.gov.bd
+govt-site | Feni District | feni.gov.bd
+govt-site | Financial Institutions Division | fid.gov.bd
+govt-site | Fire Service and Civil Defence | fireservice.gov.bd
+govt-site | Gaibandha District | gaibandha.gov.bd
+govt-site | Gazipur District | gazipur.gov.bd
+govt-site | Gopalganj District | gopalganj.gov.bd
+govt-site | Habiganj District | habiganj.gov.bd
+govt-site | Health Services Division | hsd.gov.bd
+govt-site | Implementation Monitoring and Evaluation Division | imed.gov.bd
+govt-site | Information and Communication Technology Division | ictd.gov.bd
+govt-site | Internal Resources Division | ird.gov.bd
+govt-site | Jamalpur District | jamalpur.gov.bd
+govt-site | Jashore District | jessore.gov.bd
+govt-site | Jhalokathi District | jhalakathi.gov.bd
+govt-site | Jhenaidah District | jhenaidah.gov.bd
+govt-site | Joypurhat District | joypurhat.gov.bd
+govt-site | Khulna District | khulna.gov.bd
+govt-site | Khulna Division | khulnadiv.gov.bd
+govt-site | Kishoreganj District | kishoreganj.gov.bd
+govt-site | Kurigram District | kurigram.gov.bd
+govt-site | Kushtia District | kushtia.gov.bd
+govt-site | Lakshmipur District | lakshmipur.gov.bd
+govt-site | Lalmonirhat District | lalmonirhat.gov.bd
+govt-site | Law and Justice Division | lawjusticediv.gov.bd
+govt-site | Legislative and Parliamentary Affairs Division | legislativediv.gov.bd
+govt-site | Local Government Division | lgd.gov.bd
+govt-site | Local Government Engineering Department | lged.gov.bd
+govt-site | Madaripur District | madaripur.gov.bd
+govt-site | Magura District | magura.gov.bd
+govt-site | Manikganj District | manikganj.gov.bd
+govt-site | Meherpur District | meherpur.gov.bd
+govt-site | Ministry of Agriculture | moa.gov.bd
+govt-site | Ministry of Chittagong Hill Tracts Affairs | mochta.gov.bd
+govt-site | Ministry of Civil Aviation and Tourism | mocat.gov.bd
+govt-site | Ministry of Commerce | mincom.gov.bd
+govt-site | Ministry of Defence | mod.gov.bd
+govt-site | Ministry of Disaster Management and Relief | modmr.gov.bd
+govt-site | Ministry of Education (Secondary and Higher Education Division) | shed.gov.bd
+govt-site | Ministry of Environment, Forest and Climate Change | moef.gov.bd
+govt-site | Ministry of Expatriates' Welfare | probashi.gov.bd
+govt-site | Ministry of Fisheries and Livestock | mofl.gov.bd
+govt-site | Ministry of Food | mofood.gov.bd
+govt-site | Ministry of Foreign Affairs | mofa.gov.bd
+govt-site | Ministry of Housing and Public Works | mohpw.gov.bd
+govt-site | Ministry of Industries | moind.gov.bd
+govt-site | Ministry of Information and Broadcasting | moi.gov.bd
+govt-site | Ministry of Labour and Employment | mole.gov.bd
+govt-site | Ministry of Land | minland.gov.bd
+govt-site | Ministry of Liberation War Affairs | molwa.gov.bd
+govt-site | Ministry of Primary and Mass Education | mopme.gov.bd
+govt-site | Ministry of Public Administration | mopa.gov.bd
+govt-site | Ministry of Railways | mor.gov.bd
+govt-site | Ministry of Religious Affairs | mora.gov.bd
+govt-site | Ministry of Science and Technology | most.gov.bd
+govt-site | Ministry of Shipping | mos.gov.bd
+govt-site | Ministry of Social Welfare | msw.gov.bd
+govt-site | Ministry of Textiles and Jute | motj.gov.bd
+govt-site | Ministry of Water Resources | mowr.gov.bd
+govt-site | Ministry of Women and Children Affairs | mowca.gov.bd
+govt-site | Ministry of Youth and Sports | moysports.gov.bd
+govt-site | Mongla Port Authority | mpa.gov.bd
+govt-site | Moulvibazar District | moulvibazar.gov.bd
+govt-site | Munshiganj District | munshiganj.gov.bd
+govt-site | Mymensingh District | mymensingh.gov.bd
+govt-site | Mymensingh Division | mymensinghdiv.gov.bd
+govt-site | Naogaon District | naogaon.gov.bd
+govt-site | Narail District | narail.gov.bd
+govt-site | Narayanganj District | narayanganj.gov.bd
+govt-site | Narsingdi District | narsingdi.gov.bd
+govt-site | National Academy for Educational Management | naem.gov.bd
+govt-site | National Skills Development Authority | nsda.gov.bd
+govt-site | Natore District | natore.gov.bd
+govt-site | Netrokona District | netrokona.gov.bd
+govt-site | Nilphamari District | nilphamari.gov.bd
+govt-site | Noakhali District | noakhali.gov.bd
+govt-site | Pabna District | pabna.gov.bd
+govt-site | Panchagarh District | panchagarh.gov.bd
+govt-site | Patuakhali District | patuakhali.gov.bd
+govt-site | Pirojpur District | pirojpur.gov.bd
+govt-site | Planning Division | plandiv.gov.bd
+govt-site | Posts and Telecommunications Division | ptd.gov.bd
+govt-site | Public Works Department | pwd.gov.bd
+govt-site | Rajbari District | rajbari.gov.bd
+govt-site | Rajshahi District | rajshahi.gov.bd
+govt-site | Rajshahi Division | rajshahidiv.gov.bd
+govt-site | Rangamati District | rangamati.gov.bd
+govt-site | Rangpur District | rangpur.gov.bd
+govt-site | Rangpur Division | rangpurdiv.gov.bd
+govt-site | Rural Development and Co-operatives Division | rdcd.gov.bd
+govt-site | Satkhira District | satkhira.gov.bd
+govt-site | Security Services Division | ssd.gov.bd
+govt-site | Shariatpur District | shariatpur.gov.bd
+govt-site | Sherpur District | sherpur.gov.bd
+govt-site | Sirajganj District | sirajganj.gov.bd
+govt-site | Statistics and Informatics Division | sid.gov.bd
+govt-site | Sunamganj District | sunamganj.gov.bd
+govt-site | Sustainable and Renewable Energy Development Authority | sreda.gov.bd
+govt-site | Sylhet District | sylhet.gov.bd
+govt-site | Sylhet Division | sylhetdiv.gov.bd
+govt-site | Tangail District | tangail.gov.bd
+govt-site | Technical and Madrasah Education Division | tmed.gov.bd
+govt-site | Thakurgaon District | thakurgaon.gov.bd
+university | The People's University of Bangladesh | https://www.pub.ac.bd
+university | Dhaka International University | https://www.diu.ac
+university | BGC Trust University Bangladesh | https://www.bgctub.ac.bd
+university | The Millennium University | https://www.themillenniumuniversity.edu.bd
+university | University of South Asia | https://www.southasiauni.ac.bd
+university | University of Information Technology & Sciences | https://www.uits.edu.bd
+university | Bangladesh Islami University | https://www.biu.ac.bd
+university | ASA University Bangladesh | https://www.asaub.edu.bd
+university | BGMEA University of Fashion & Technology(BUFT) | https://www.buft.edu.bd
+university | First Capital University of  Bangladesh | https://www.fcub.edu.bd
+university | Ishakha International University, Bangladesh | https://www.ishakha.edu.bd
+university | Britannia University | https://www.britannia.edu.bd
+university | Times University, Bangladesh | http://www.timesuniversitybd.com
+university | Brahmaputra International University | https://www.sfmu.ac.bd
+university | Cox's Bazar International University | https://www.cbiu.ac.bd
+university | R. P. Shaha University | https://www.rpsu.edu.bd
+university | Global University Bangladesh | https://www.globaluniversity.edu.bd
+university | CCN University of Science & Technology | https://www.ccnust.ac.bd
+university | Bangladesh Army University of Engineering and Technology (BAUET), Qadirabad | https://www.bauet.ac.bd
+university | University of Scholars | https://www.ius.edu.bd
+university | N.P.I University of Bangladesh | https://www.npiub.edu.bd
+university | Central  University of Science and Technology | https://www.cust.edu.bd
+university | Tagore University of Creative Arts, Uttara, Dhaka, Bangladesh | https://www.tuca.edu.bd
+university | University of Global Village | https://www.ugv.edu.bd
+university | ZNRF University of Management Sciences | https://www.zums.edu.bd
+university | Ahsania Mission University of Science and Technology | https://www.amust.ac.bd
+university | Khulna Khan Bahadur Ahsanullah University | https://www.kkbau.ac.bd
+university | Bandarban University | https://www.bubban.ac.bd
+university | Trust University, Barishal | https://www.trustuniversity.edu.bd
+university | International Standard University | https://www.isu.ac.bd
+university | University of Brahmanbaria | https://www.uob.edu.bd
+university | University of Skill Enrichment and Technology | https://www.uset.ac.bd
+university | R.T.M Al-Kabir Technical University | https://www.rtm-aktu.edu.bd
+university | Dr. Momtaz Begum University of Science and Technology (MUST) | https://www.must.ac.bd
+university | Chattogram BGMEA University of Fashion and Technology | https://www.cbuft.edu.bd
+university | Bangladesh Army University of Science and Technology, Khulna | https://www.baustkhulna.ac.bd
+university | Teesta University, Rangpur | https://www.teestauniversity.ac.bd
+university | International Islami University of Science and Technology Bangladesh (IIUSTB) | https://www.iiustb.ac.bd
+university | Lalon University of Science and Arts | https://lusa.ac.bd

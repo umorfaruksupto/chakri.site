@@ -1,0 +1,41 @@
+# Render blueprint for the chakri.site backend (Go API). The SvelteKit frontend in web/
+# is deployed separately (Vercel or a Render static/web service).
+# Secrets use `sync: false`: Render asks for them in the dashboard; nothing secret lives here.
+services:
+  - type: web
+    name: chakri-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENV
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: PORT
+        value: "8080"
+      - key: FRONTEND_ORIGIN
+        sync: false # https://chakri.site
+      - key: DATABASE_URL
+        sync: false # Supabase session pooler string
+      - key: JWT_SECRET
+        sync: false # 32+ bytes
+      - key: STATS_SALT
+        sync: false
+      - key: TRACER_LINK_SALT
+        sync: false
+      - key: OAUTH_GOOGLE_CLIENT_ID
+        sync: false
+      - key: OAUTH_GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: MEILI_URL
+        sync: false # hosted Meilisearch, not localhost
+      - key: MEILI_MASTER_KEY
+        sync: false
