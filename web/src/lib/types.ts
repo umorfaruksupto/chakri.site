@@ -2298,7 +2298,7 @@ export interface AdInput {
   ends_at: string | null;
 }
 
-export interface AdStats {
+interface AdStats {
   impressions: number;
   unique_impressions: number;
   clicks: number;
@@ -2314,7 +2314,7 @@ export interface AdminAd extends AdInput {
   stats: AdStats;
 }
 
-export interface TrafficDay {
+interface TrafficDay {
   day: string;
   unique_visitors: number;
   job_page_views: number;
