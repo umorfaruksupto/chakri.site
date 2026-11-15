@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"regexp"
 	"strings"
 	"time"
 
@@ -57,7 +58,16 @@ func bdCategory(title, bangla string) string {
 // It inspects the title only: a circular can mention an excluded role in its body.
 func ExcludedBangladeshTitle(title string) bool { return bdLowSkillTitle(title, "") }
 
-// bdLowSkillTitle reports a post section 1.1 of docs/bangladesh-sources.md leaves out.
+// bdNotJobTitle matches the titles of university and portal pages that are not vacancies:
+// admission and course-registration circulars, scholarships, exam and holiday notices, and
+// the generic page labels a career page's link list carries ("Details", "Online Apply"). A
+// crawler that takes every circular link on a university site stored them as jobs, and they
+// were most of the catalogue's "administration" category. A recruitment notice ("নিয়োগ
+// বিজ্ঞপ্তি") is a vacancy and is not matched; neither is an Admission Officer.
+var bdNotJobTitle = regexp.MustCompile(`(?i)admission\s+(?:circular|notice|test|result|schedule|form)|circular.*admission|(?:evening|executive)\s+mba|(?:phd|master'?s|m\.?phil)\s+admission|course\s+registration|registration\s+(?:notice|circular|schedule)|notice\s+for\s+new|scholarship|stipend|exam(?:ination)?\s+(?:routine|schedule|notice|result)|\bresults?\b.*(?:semester|session)|ভর্তি(?:\s|$|-|ও|র|\p{M})|রেজিস্ট্রেশন|রেজিষ্ট্রেশন|বৃত্তি|অনুদান|পরীক্ষা সংক্রান্ত|ফলাফল|শিক্ষাবর্ষ|বিশ্ববিদ্যালয় বন্ধ|ছুটি|^\s*\|\s*\w+\s*$|^\s*(?:career opportunities|details|online apply|further information|career portal|join the world.s biggest family|[a-z]+ career portal)\s*$|^\d{1,2}\s?[A-Za-z]{3}\s*বিজ্ঞপ্তি|^বিজ্ঞপ্তি\s*\(?\d*\)?\s*$`)
+
+// bdLowSkillTitle reports a posting that section 1.1 of docs/bangladesh-sources.md leaves out,
+// or whose title shows it is a notice and not a vacancy (bdNotJobTitle).
 func bdLowSkillTitle(title, bangla string) bool {
-	return bdgovtjobLowSkillTitle(strings.TrimSpace(title + " " + bangla))
+	return bdgovtjobLowSkillTitle(strings.TrimSpace(title+" "+bangla)) || bdNotJobTitle.MatchString(strings.TrimSpace(title))
 }

@@ -18,8 +18,8 @@ export type RailSection = 'SAVED' | 'ROLE' | 'PAY & BENEFITS' | 'REQUIREMENTS & 
 
 /** Display order of the specialization section headings. Shaped for the Bangladesh job
  *  market (administration, education, engineering, banking, NGO, sales, IT), not for a
- *  software-only board. 'Other' is the holding group for categories this site does not
- *  offer in the picker — they still exist in the data and in the URL, just not as chips. */
+ *  software-only board. 'Other' holds the postings no category describes, so every posting
+ *  stays reachable from the picker. */
 const CATEGORY_GROUP_ORDER = [
   'IT & Software',
   'Engineering & Technical',
@@ -76,20 +76,22 @@ const CATEGORY_GROUP: Record<Category, CategoryGroup> = {
   hospitality: 'Services & Retail',
   retail: 'Services & Retail',
   personal_services: 'Services & Retail',
-  // Not offered in the picker (see CATEGORY_GROUP_ORDER). Move one up to bring it back.
-  security: 'Other',
-  sre: 'Other',
-  hardware: 'Other',
-  embedded: 'Other',
-  blockchain: 'Other',
-  data_engineering: 'Other',
-  data_science: 'Other',
-  ml_ai: 'Other',
-  ai_engineering: 'Other',
-  product: 'Other',
-  technical_writing: 'Other',
-  solutions_engineering: 'Other',
-  developer_relations: 'Other',
+  // Every category has a home, so a posting is never findable only by editing the URL. The
+  // pane lists a category only when it has Bangladesh listings (CategoryPane), so a wide
+  // vocabulary costs the visitor nothing.
+  security: 'IT & Software',
+  sre: 'IT & Software',
+  data_engineering: 'IT & Software',
+  data_science: 'IT & Software',
+  ml_ai: 'IT & Software',
+  ai_engineering: 'IT & Software',
+  blockchain: 'IT & Software',
+  solutions_engineering: 'IT & Software',
+  hardware: 'Engineering & Technical',
+  embedded: 'Engineering & Technical',
+  product: 'Business & Finance',
+  technical_writing: 'Design & Media',
+  developer_relations: 'Sales & Marketing',
   other: 'Other',
 };
 
@@ -104,14 +106,14 @@ export interface CategorySection {
 }
 
 /** The category options grouped into ordered, non-empty sections — the source the
- *  Specialization pane renders. The 'Other' holding group is left out. Order within a section follows CATEGORY_VALUES. */
+ *  Specialization pane renders. Order within a section follows CATEGORY_VALUES. */
 export const CATEGORY_GROUPS: CategorySection[] = CATEGORY_GROUP_ORDER.map((name) => ({
   name,
   options: CATEGORY_VALUES.filter((v) => CATEGORY_GROUP[v] === name).map((value) => ({
     value,
     label: categoryLabel(value),
   })),
-})).filter((s) => s.name !== 'Other' && s.options.length > 0);
+})).filter((s) => s.options.length > 0);
 
 /** CATEGORY_GROUPS narrowed to the specializations a search matches — by label with
  *  typo tolerance, or by any curated alias ("react developer", "фронтенд"), the same

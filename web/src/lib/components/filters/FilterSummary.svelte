@@ -58,8 +58,9 @@
 
     facetGroup('category', 'Specialization');
     facetGroup('ai_archetype', 'AI Specialization');
-    // Location: regions + countries + metros + cities under one heading.
-    push('Location', [...facetChips('regions'), ...facetChips('countries'), ...facetChips('metros'), ...facetChips('cities')]);
+    // Location: cities only. The market is Bangladesh and every search is pinned to it
+    // (bangladeshParams), so a country chip would only repeat what the whole site already says.
+    push('Location', facetChips('cities'));
 
     if (!exclude.includes('seniority')) {
       const seniority = facetChips('seniority');
