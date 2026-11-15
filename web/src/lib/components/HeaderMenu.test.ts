@@ -55,14 +55,4 @@ describe('HeaderMenu desktop/mobile split', () => {
     const mobileBar = SOURCE.slice(SOURCE.indexOf('Mobile-only: GitHub + theme + auth'));
     expect(mobileBar).toContain('{@render authButton()}');
   });
-
-  it('renders Open immediately after About in the nav links', () => {
-    const aboutAt = SOURCE.indexOf('NAV.about.href');
-    const openAt = SOURCE.indexOf('NAV.open.href', aboutAt);
-    expect(openAt, 'expected an Open link after the About link').toBeGreaterThan(aboutAt);
-    const between = SOURCE.slice(SOURCE.indexOf('</a>', aboutAt), openAt);
-    // Nothing but whitespace/comments/attributes between the two menuitems — no
-    // other nav link sits between them.
-    expect(between).not.toContain('role="menuitem"');
-  });
 });

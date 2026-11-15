@@ -19,15 +19,12 @@ describe('sitemap static paths', () => {
   // would lead a crawler to them.
   it('includes the data and API surfaces', () => {
     for (const path of [
-      '/open',
-      '/trends',
       '/docs/api',
       '/jobs-api',
       '/agents',
       '/cli',
       '/mcp',
       '/chatgpt',
-      '/roast',
       '/contribute',
       '/status',
       '/privacy',

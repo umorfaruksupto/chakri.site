@@ -166,9 +166,26 @@ func (s *Searcher) Search(ctx context.Context, p search.SearchParams) (search.Se
 		if err != nil {
 			return search.SearchResult{}, fmt.Errorf("pgsearch: project job %d: %w", id, err)
 		}
+		// A list row never shows the whole posting; the detail endpoint serves it in full.
+		// Shipping it here made the homepage payload ~800 KB.
+		view.Description = truncateRunes(view.Description, listDescriptionRunes)
 		hits = append(hits, search.JobDocument{ID: id, Job: view})
 	}
 	return search.SearchResult{Hits: hits, Total: total}, nil
+}
+
+// listDescriptionRunes caps the description carried by a search hit.
+const listDescriptionRunes = 600
+
+func truncateRunes(s string, n int) string {
+	if len(s) <= n {
+		return s
+	}
+	r := []rune(s)
+	if len(r) <= n {
+		return s
+	}
+	return string(r[:n])
 }
 
 // queryErr keeps a cancelled request recognisable to its callers.

@@ -16,14 +16,10 @@ import {
   BookOpen,
   Briefcase,
   Building2,
-  ChartColumn,
   Compass,
   Info,
   Layers,
-  MessagesSquare,
   Radar,
-  TrendingUp,
-  Unlock,
   Wand,
 } from '@lucide/svelte';
 import type { LucideIcon } from '@lucide/svelte';
@@ -51,18 +47,10 @@ export const NAV = {
   // What this is and how it works — what a first-time visitor reads.
   howItWorks: { href: '/how-it-works', label: 'যেভাবে কাজ করে', icon: Compass },
   about: { href: '/about', label: 'আমাদের সম্পর্কে', icon: Info },
-  // The open-startup transparency page — already linked from the footer, but until
-  // now unreachable from the header menu at all.
-  open: { href: '/open', label: 'Open', icon: Unlock },
 
   // What the product does beyond listing jobs.
   cvTailoring: { href: '/features/tailor', label: 'CV tailoring', icon: Wand },
   jobNotifications: { href: '/features/notifications', label: 'Job notifications', icon: Bell },
-
-  // What the catalogue says about the market.
-  analytics: { href: '/analytics', label: 'Analytics', icon: ChartColumn },
-  trends: { href: '/trends', label: 'Trends', icon: TrendingUp },
-  discussions: { href: '/discussions', label: 'Discussions', icon: MessagesSquare },
 } as const satisfies Record<string, SiteNavItem>;
 
 /** What the homepage header shows where every other page shows the search box.

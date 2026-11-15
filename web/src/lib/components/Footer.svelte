@@ -14,7 +14,6 @@
       links: [
         { label: 'চাকরি', href: resolve('/jobs') },
         { label: 'প্রতিষ্ঠান', href: resolve('/companies') },
-        { label: 'পেশা অনুযায়ী চাকরি', href: resolve('/roles') },
         { label: 'Exam syllabi', href: resolve('/syllabi') },
         { label: 'Collections', href: resolve('/collections') },
       ],
@@ -23,9 +22,6 @@
       title: 'Resources',
       links: [
         { label: 'How it works', href: resolve('/how-it-works') },
-        { label: 'Blog', href: resolve('/blog') },
-        { label: 'Insights', href: resolve('/insights') },
-        { label: 'API docs', href: resolve('/docs/api') },
       ],
     },
     {

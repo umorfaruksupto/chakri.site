@@ -62,7 +62,6 @@
   // About and Open are rendered on their own at the foot of the list, so their
   // glyphs are lifted out of NAV here rather than spelled a second time.
   const AboutIcon = NAV.about.icon;
-  const OpenIcon = NAV.open.icon;
 
   // The rest of the site. The two feature pages here are what the product DOES beyond
   // listing jobs, and until now nothing in this menu led to either of them — the
@@ -79,13 +78,9 @@
   // too, but only there and only above 640px — this is where it is always reachable.
   const navLinks = [
     NAV.collections,
-    NAV.talent,
     NAV.howItWorks,
     // NAV.cvTailoring, // PRO FEATURE DISABLED
     NAV.jobNotifications,
-    NAV.analytics,
-    NAV.trends,
-    NAV.discussions,
   ];
 
   // What the setup dot reads. The signed-in check is inside the call, shared with the
@@ -334,15 +329,6 @@
         >
           <AboutIcon class="size-4 shrink-0" />
           About
-        </a>
-        <a
-          href={resolve(NAV.open.href)}
-          role="menuitem"
-          onclick={() => (open = false)}
-          class={linkClass(NAV.open.href)}
-        >
-          <OpenIcon class="size-4 shrink-0" />
-          Open
         </a>
 
         <!-- Desktop-only: theme toggle inline at the end of the dropdown. Auth is

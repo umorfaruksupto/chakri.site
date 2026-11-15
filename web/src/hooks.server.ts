@@ -67,14 +67,22 @@ const cacheControl: Handle = async ({ event, resolve }) => {
   // otherwise handed the same shared-cache lifetime as the page it replaced — see
   // NO_CACHE in #lib/httpCache for what that cost in production.
   const authenticated = hasSessionCookie(event.request.headers.get('cookie'));
-  response.headers.set(
-    'cache-control',
-    cachePolicy({
-      pathname: event.url.pathname,
-      authenticated,
-      status: response.status,
-    }),
-  );
+  const policy = cachePolicy({
+    pathname: event.url.pathname,
+    authenticated,
+    status: response.status,
+  });
+  response.headers.set('cache-control', policy);
+  // Vercel's edge honours its own header for shared-cache lifetime and was measured MISSing
+  // every request on `s-maxage` alone, so each visit re-ran the SSR and the API calls behind
+  // it. Mirror the shared-cache directives there; browsers keep reading Cache-Control.
+  const shared = /s-maxage=(\d+)(?:, *stale-while-revalidate=(\d+))?/.exec(policy);
+  if (shared) {
+    response.headers.set(
+      'vercel-cdn-cache-control',
+      `max-age=${shared[1]}${shared[2] ? `, stale-while-revalidate=${shared[2]}` : ''}`,
+    );
+  }
   // Labelled only where the body really does differ by cookie — see variesOnCookie in
   // #lib/httpCache for why an unconditional Vary emptied the edge cache instead of
   // making it safer, and for what carries the safety in its place.
