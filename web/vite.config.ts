@@ -126,6 +126,10 @@ export default defineConfig({
             'self',
             'data:',
             'https://logo.freehire.me',
+            // Company and source logos (lib/logo.ts) come from Google's favicon service, which
+            // answers 404 for an unknown domain instead of a generic globe. Without this host the
+            // browser blocks every one of them and each company falls back to its monogram.
+            'https://t1.gstatic.com',
             'https://api.producthunt.com',
             'https://avatars.githubusercontent.com',
             'https://www.googletagmanager.com',
