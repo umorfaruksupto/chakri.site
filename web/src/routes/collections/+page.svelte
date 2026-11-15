@@ -4,6 +4,7 @@
   import { ArrowRight, Search } from '@lucide/svelte';
   import Seo from '#lib/components/Seo.svelte';
   import CollectionRowMark from '#lib/components/CollectionRowMark.svelte';
+  import BangladeshMap from '#lib/components/BangladeshMap.svelte';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();
@@ -25,6 +26,11 @@
   // beside a stack start at different places in one card.
   const hasStack = (rows: PageData['sections'][number]['rows']) =>
     rows.some((row) => row.companies.length > 0 || row.flags.length > 1);
+  const divisionCounts = $derived(
+    Object.fromEntries(
+      (data.sections.find((section) => section.key === 'division')?.rows ?? []).map((row) => [row.slug, row.count]),
+    ),
+  );
   const visibleSections = $derived(
     data.sections.filter((section) => section.rows.some(matches)),
   );
@@ -57,6 +63,10 @@
 
   {#if visibleSections.length === 0}
     <p class="py-8 text-center text-sm text-muted-foreground">No collection matches “{query.trim()}”.</p>
+  {/if}
+
+  {#if needle === ''}
+    <BangladeshMap counts={divisionCounts} />
   {/if}
 
   <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
