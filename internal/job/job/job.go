@@ -12,6 +12,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgtype"
 
+	"github.com/strelov1/freehire/internal/ai/descstructure"
 	"github.com/strelov1/freehire/internal/ai/enrich"
 	"github.com/strelov1/freehire/internal/dict/normalize"
 	"github.com/strelov1/freehire/internal/job/jobderive"
@@ -170,9 +171,13 @@ type Fields struct {
 	// surface: the write path derives its own copy in UpsertParams, from the same
 	// description, so a caller cannot persist a list that disagrees with the text.
 	RequirementsDerived []enrich.Requirement
-	EnrichedAt          *time.Time
-	CreatedAt           *time.Time
-	UpdatedAt           *time.Time
+	// DescriptionStructured is the LLM-restructured copy of Description (internal/ai/descstructure),
+	// nil until one exists and whenever the description has changed since. Read-only like
+	// Enrichment: only cmd/structure-descriptions writes it, never the write surface.
+	DescriptionStructured *descstructure.Structured
+	EnrichedAt            *time.Time
+	CreatedAt             *time.Time
+	UpdatedAt             *time.Time
 	// LastSeenAt is when a re-crawl last confirmed this posting still live (see
 	// docs/agents/job-lifecycle.md) — the freshest "still open" evidence available
 	// for an open job, used to estimate a rolling JobPosting.validThrough.

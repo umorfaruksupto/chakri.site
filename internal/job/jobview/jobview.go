@@ -11,6 +11,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgtype"
 
+	"github.com/strelov1/freehire/internal/ai/descstructure"
 	"github.com/strelov1/freehire/internal/ai/enrich"
 	"github.com/strelov1/freehire/internal/dict/location"
 	"github.com/strelov1/freehire/internal/job/job"
@@ -42,6 +43,11 @@ type Job struct {
 	CompanySlug   string `json:"company_slug"`
 	Location      string `json:"location"`
 	Description   string `json:"description"`
+	// DescriptionStructured is Description laid out as headed sections by an LLM that was only
+	// allowed to restructure (internal/ai/descstructure). Omitted until one exists, and again
+	// when the description changes; the page then renders Description as before. Detail
+	// responses only: list projections drop it, as they truncate Description.
+	DescriptionStructured *descstructure.Structured `json:"description_structured,omitempty"`
 	// DirectApply marks an employer vacancy that takes applications on freehire instead
 	// of linking out (job.IsDirectApply); its URL is empty. Omitted for every other
 	// posting rather than served false, so the flag adds nothing to the search index
@@ -296,46 +302,47 @@ func FromDomain(j job.Job, x job.Extras) (Job, error) {
 	e.Cities = nil
 
 	return Job{
-		PublicSlug:          f.PublicSlug,
-		Source:              f.Source,
-		ManuallyAdded:       f.ManuallyAdded,
-		ExternalID:          f.ExternalID,
-		URL:                 outboundurl.Tag(f.URL),
-		DirectApply:         job.IsDirectApply(f.Source, f.ExternalID),
-		Title:               f.Title,
-		Company:             f.Company,
-		CompanySlug:         f.CompanySlug,
-		Location:            f.Location,
-		Description:         f.Description,
-		Countries:           countries,
-		Regions:             regions,
-		WorkMode:            workMode,
-		Skills:              skills,
-		Cities:              cities,
-		Metros:              metros,
-		Collections:         collections,
-		Perks:               perks,
-		Engagement:          engagement,
-		Equity:              f.Equity,
-		ClearanceLevels:     f.ClearanceLevels,
-		AIInterviewReports:  x.AIInterviewReports,
-		IsTech:              isTechFacet(f.IsTech),
-		RequiresClearance:   f.RequiresClearance != nil && *f.RequiresClearance,
-		ViaRecruiter:        f.ViaRecruiter != nil && *f.ViaRecruiter,
-		AutoApplyAvailable:  AutoApplyProviders[f.Source],
-		PostedAt:            rfc3339Ptr(effectivePosted(f.PostedAt, f.CreatedAt, now)),
-		CreatedAt:           rfc3339Ptr(f.CreatedAt),
-		UpdatedAt:           rfc3339Ptr(f.UpdatedAt),
-		LastSeenAt:          rfc3339Ptr(f.LastSeenAt),
-		ClosedAt:            rfc3339Ptr(f.ClosedAt),
-		ApplicationDeadline: dateString(f.ApplicationDeadline),
-		Enrichment:          e,
-		EnrichedAt:          rfc3339Ptr(f.EnrichedAt),
-		EnrichmentVersion:   f.EnrichmentVersion,
-		ViewCount:           x.ViewCount,
-		AppliedCount:        x.AppliedCount,
-		UpvoteCount:         x.UpvoteCount,
-		DownvoteCount:       x.DownvoteCount,
+		PublicSlug:            f.PublicSlug,
+		Source:                f.Source,
+		ManuallyAdded:         f.ManuallyAdded,
+		ExternalID:            f.ExternalID,
+		URL:                   outboundurl.Tag(f.URL),
+		DirectApply:           job.IsDirectApply(f.Source, f.ExternalID),
+		Title:                 f.Title,
+		Company:               f.Company,
+		CompanySlug:           f.CompanySlug,
+		Location:              f.Location,
+		Description:           f.Description,
+		DescriptionStructured: f.DescriptionStructured,
+		Countries:             countries,
+		Regions:               regions,
+		WorkMode:              workMode,
+		Skills:                skills,
+		Cities:                cities,
+		Metros:                metros,
+		Collections:           collections,
+		Perks:                 perks,
+		Engagement:            engagement,
+		Equity:                f.Equity,
+		ClearanceLevels:       f.ClearanceLevels,
+		AIInterviewReports:    x.AIInterviewReports,
+		IsTech:                isTechFacet(f.IsTech),
+		RequiresClearance:     f.RequiresClearance != nil && *f.RequiresClearance,
+		ViaRecruiter:          f.ViaRecruiter != nil && *f.ViaRecruiter,
+		AutoApplyAvailable:    AutoApplyProviders[f.Source],
+		PostedAt:              rfc3339Ptr(effectivePosted(f.PostedAt, f.CreatedAt, now)),
+		CreatedAt:             rfc3339Ptr(f.CreatedAt),
+		UpdatedAt:             rfc3339Ptr(f.UpdatedAt),
+		LastSeenAt:            rfc3339Ptr(f.LastSeenAt),
+		ClosedAt:              rfc3339Ptr(f.ClosedAt),
+		ApplicationDeadline:   dateString(f.ApplicationDeadline),
+		Enrichment:            e,
+		EnrichedAt:            rfc3339Ptr(f.EnrichedAt),
+		EnrichmentVersion:     f.EnrichmentVersion,
+		ViewCount:             x.ViewCount,
+		AppliedCount:          x.AppliedCount,
+		UpvoteCount:           x.UpvoteCount,
+		DownvoteCount:         x.DownvoteCount,
 	}, nil
 }
 
@@ -496,6 +503,8 @@ func FromRows(jobs []db.Job) ([]Job, error) {
 		if err != nil {
 			return nil, err
 		}
+		// A list never shows the whole posting, so it does not carry the restructured copy either.
+		v.DescriptionStructured = nil
 		out[i] = v
 	}
 	return out, nil

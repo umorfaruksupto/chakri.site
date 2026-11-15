@@ -431,6 +431,21 @@ type Querier interface {
 	// Bounded to future mocks cancelled in the last day: an announcement lost to a crash is not
 	// worth sending weeks later.
 	ClaimBuddyMockCancelNotices(ctx context.Context, actorID int64) ([]pgtype.UUID, error)
+	// Claim up to batch_size open, canonical postings whose structured description is older than
+	// target_version (0 = never made), freshest first, and COUNT one attempt on each before any
+	// model call: a worker that dies mid-call may already have been billed, so the attempt is
+	// spent at claim time rather than on a result that never arrives.
+	//
+	// The same stamp is the lease: a posting claimed within lease_seconds is skipped by an
+	// overlapping run, and one whose worker died becomes claimable again when it lapses, so there is
+	// no separate reaper. attempts_version scopes the count to one prompt version, so bumping
+	// descstructure.Version gives a posting that exhausted its attempts under the old prompt a
+	// fresh budget (the CASE restarts the count at 1 on the first claim under a new version).
+	//
+	// is_private postings are a single user's pasted text and never leave for a model here. The
+	// length bound is on the RAW body: the plain text the model reads is always shorter, so this
+	// only spares the gateway postings that cannot fit (descstructure refuses them anyway).
+	ClaimDescriptionStructureBatch(ctx context.Context, arg ClaimDescriptionStructureBatchParams) ([]ClaimDescriptionStructureBatchRow, error)
 	// Take up to max_runs due runs, exactly once each, from the HEAVY pool only. See
 	// ClaimDueLightRuns for the sibling that claims from the other pool: the scheduler calls
 	// both every tick, each against its own budget (ingestsched.DefaultHeavyCap /
@@ -1088,6 +1103,11 @@ type Querier interface {
 	// (ties broken by value), serving the searchable option list for the subindustry facet.
 	// Counts are unconditional — they do not reflect other active list filters.
 	CompanySubindustries(ctx context.Context) ([]CompanySubindustriesRow, error)
+	// Store a structured description and stamp it, only if the posting still carries the exact
+	// description the model read. An ingest that edited the body meanwhile has reset the stamp to 0
+	// (see UpsertJob), and writing the result then would serve a structure of text that no longer
+	// exists. Zero rows means the result was discarded and the posting stays queued.
+	CompleteDescriptionStructure(ctx context.Context, arg CompleteDescriptionStructureParams) (int64, error)
 	// A job may reopen while its Meilisearch removal is in flight. Atomically queue
 	// its current content for restoration before forgetting the removal. Missing or
 	// closed jobs need no restoration, and private/repost rows must not be published.
@@ -2046,6 +2066,9 @@ type Querier interface {
 	// handler treats delete as idempotent (204 either way).
 	DeleteUserProfile(ctx context.Context, userID int64) (int64, error)
 	DeleteWebhookConfig(ctx context.Context, userID int64) (int64, error)
+	// How many postings the next runs still have to restructure for target_version, for the run's
+	// closing log line. Counts the same population the claim draws on, minus the exhausted ones.
+	DescriptionStructureBacklog(ctx context.Context, arg DescriptionStructureBacklogParams) (int64, error)
 	// The publish-once check. Keyed on the channel and not on the day alone: a run that
 	// posted to Discord and then failed on LinkedIn must, next time, skip Discord and
 	// retry LinkedIn.
@@ -6620,6 +6643,10 @@ type Querier interface {
 	// search.UnseenWindow, the shortest window — a source with a longer one gets a harmless
 	// extra push.
 	RefreshUnchangedJob(ctx context.Context, arg RefreshUnchangedJobParams) (RefreshUnchangedJobRow, error)
+	// Give back the attempt a claim counted, for a failure the posting did not cause (a gateway
+	// error, a timeout). The lease stamp is kept on purpose: clearing it would hand the same
+	// posting straight back to the next wave of a run that is talking to a dead gateway.
+	RefundDescriptionStructureAttempt(ctx context.Context, id int64) error
 	// Dynamic client registration (RFC 7591). client_id is server-generated, random,
 	// and not a secret — it identifies the client, it does not authenticate it (PKCE
 	// does that). Open to any caller: the security boundary is the user's own consent

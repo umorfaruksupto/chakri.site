@@ -55,6 +55,8 @@
   import JobSourceRow from './JobSourceRow.svelte';
   import AdSlot from './AdSlot.svelte';
   import JobDescription from './JobDescription.svelte';
+  import StructuredDescription from './StructuredDescription.svelte';
+  import { sectionsOf } from '#lib/descriptionStructured.js';
   import JobMatch from './JobMatch.svelte';
   import { supersedesReality } from '#lib/ghost.js';
   import GhostChecklist from './GhostChecklist.svelte';
@@ -96,6 +98,9 @@
   // (so unset) when it is English. See foreignContentLang for why the document
   // stays `en` regardless.
   const contentLang = $derived(foreignContentLang(job));
+  // The restructured copy of the body, when the worker has made one; otherwise empty and the
+  // page renders the original body exactly as it always did.
+  const structuredSections = $derived(sectionsOf(job.description_structured));
 
   // The signed-in user's interaction with this job (null when signed out or not
   // yet loaded). `showApplyPrompt` is the post-click "Did you apply?" question.
@@ -902,8 +907,22 @@
        (internal/enrich), so the body is the only part of this snippet that takes
        the posting's language. -->
   <AdSlot placement="job_detail_top" slug={job.public_slug} />
-  <h2 class="text-base font-semibold">Original circular</h2>
-  <JobDescription html={job.description} lang={contentLang} />
+  {#if structuredSections.length > 0}
+    <!-- A reading copy of the posting, laid out by a model that may only restructure what the
+         posting says (internal/ai/descstructure). The scraped body stays one click away, so
+         nothing the posting said can be lost to a restructuring. -->
+    <h2 class="text-base font-semibold">Job details</h2>
+    <StructuredDescription sections={structuredSections} lang={contentLang} />
+    <details class="mt-4 rounded-md border border-border p-3">
+      <summary class="cursor-pointer text-sm font-medium">Original circular</summary>
+      <div class="mt-3">
+        <JobDescription html={job.description} lang={contentLang} />
+      </div>
+    </details>
+  {:else}
+    <h2 class="text-base font-semibold">Original circular</h2>
+    <JobDescription html={job.description} lang={contentLang} />
+  {/if}
   <AdSlot placement="job_detail_bottom" slug={job.public_slug} />
 
   <!-- Some sources carry no body at all and enrichment had nothing to summarise, which

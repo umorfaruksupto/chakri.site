@@ -428,6 +428,10 @@ ON CONFLICT (source, external_id) DO UPDATE SET
     -- (content_hash below stays the incoming fingerprint; the incremental indexer
     -- rebuilds its doc from the RETURNING row, which carries this preserved value.)
     description  = COALESCE(NULLIF(EXCLUDED.description, ''), jobs.description),
+    -- A changed body invalidates the structured copy built from the old one: stamp 0 stops the page
+    -- serving it and re-queues the posting for cmd/structure-descriptions (migration 0249). Compared
+    -- with the value actually stored, i.e. after the empty-body guard above.
+    description_structured_version = CASE WHEN jobs.description IS DISTINCT FROM COALESCE(NULLIF(EXCLUDED.description, ''), jobs.description) THEN 0 ELSE jobs.description_structured_version END,
     posted_at    = EXCLUDED.posted_at,
     application_deadline = COALESCE(EXCLUDED.application_deadline, jobs.application_deadline),
     countries    = EXCLUDED.countries,
@@ -1410,6 +1414,8 @@ ON CONFLICT (source, external_id) DO UPDATE SET
     location     = EXCLUDED.location,
     remote       = EXCLUDED.remote,
     description  = EXCLUDED.description,
+    -- A changed body invalidates the structured copy built from the old one (migration 0249).
+    description_structured_version = CASE WHEN jobs.description IS DISTINCT FROM EXCLUDED.description THEN 0 ELSE jobs.description_structured_version END,
     posted_at    = EXCLUDED.posted_at,
     countries    = EXCLUDED.countries,
     regions      = EXCLUDED.regions,
@@ -1550,6 +1556,7 @@ SET title        = sqlc.arg(title),
     location     = sqlc.arg(location),
     remote       = sqlc.arg(remote),
     description  = sqlc.arg(description),
+    description_structured_version = CASE WHEN description IS DISTINCT FROM sqlc.arg(description) THEN 0 ELSE description_structured_version END,
     posted_at    = sqlc.arg(posted_at),
     countries    = COALESCE(sqlc.arg(countries)::text[], '{}'),
     regions      = COALESCE(sqlc.arg(regions)::text[], '{}'),
@@ -1613,6 +1620,7 @@ SET title        = sqlc.arg(title),
     location     = sqlc.arg(location),
     remote       = sqlc.arg(remote),
     description  = sqlc.arg(description),
+    description_structured_version = CASE WHEN description IS DISTINCT FROM sqlc.arg(description) THEN 0 ELSE description_structured_version END,
     posted_at    = sqlc.arg(posted_at),
     countries    = COALESCE(sqlc.arg(countries)::text[], '{}'),
     regions      = COALESCE(sqlc.arg(regions)::text[], '{}'),

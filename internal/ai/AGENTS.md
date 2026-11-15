@@ -16,4 +16,4 @@ reports the whole graph at once, including imports that exist only in test files
 
 ## Packages
 
-`aiarchetype` `assistant` `embed` `enrich` `llmkey` `plan` `speech`
+`aiarchetype` `assistant` `descstructure` `embed` `enrich` `llmkey` `plan` `speech`

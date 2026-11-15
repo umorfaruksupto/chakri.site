@@ -1070,8 +1070,13 @@ type Job struct {
 	Equity                    pgtype.Text        `json:"equity"`
 	Perks                     []string           `json:"perks"`
 	// Source-stated last application day, inclusive; NULL when unstated.
-	ApplicationDeadline pgtype.Date `json:"application_deadline"`
-	Engagement          []string    `json:"engagement"`
+	ApplicationDeadline                 pgtype.Date        `json:"application_deadline"`
+	Engagement                          []string           `json:"engagement"`
+	DescriptionStructured               []byte             `json:"description_structured"`
+	DescriptionStructuredVersion        int32              `json:"description_structured_version"`
+	DescriptionStructureAttempts        int32              `json:"description_structure_attempts"`
+	DescriptionStructureAttemptsVersion int32              `json:"description_structure_attempts_version"`
+	DescriptionStructureAttemptedAt     pgtype.Timestamptz `json:"description_structure_attempted_at"`
 }
 
 type JobDailyStat struct {

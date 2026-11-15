@@ -242,6 +242,13 @@ export interface Job {
   location: string;
   description: string;
   /**
+   * DescriptionStructured is Description laid out as headed sections by an LLM that was only
+   * allowed to restructure (internal/ai/descstructure). Omitted until one exists, and again
+   * when the description changes; the page then renders Description as before. Detail
+   * responses only: list projections drop it, as they truncate Description.
+   */
+  description_structured?: any /* descstructure.Structured */;
+  /**
    * DirectApply marks an employer vacancy that takes applications on freehire instead
    * of linking out (job.IsDirectApply); its URL is empty. Omitted for every other
    * posting rather than served false, so the flag adds nothing to the search index

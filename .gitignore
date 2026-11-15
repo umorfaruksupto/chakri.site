@@ -43,6 +43,7 @@ hire
 /discord-sync
 /embed
 /enrich
+/structure-descriptions
 /ghost-crosscheck
 /gmail-sync
 /harvest-linkedin
@@ -97,6 +98,7 @@ hire
 /backfill-derive
 /discord-register-commands
 /enrich
+/structure-descriptions
 /gen-contracts
 /harvest-ats
 /harvest-boards
@@ -190,6 +192,7 @@ node_modules/
 /backfill-justjoin
 /embed
 /enrich
+/structure-descriptions
 /gen-cities
 /gen-metros
 /gen-contracts

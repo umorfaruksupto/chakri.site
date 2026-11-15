@@ -7,6 +7,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgtype"
 
+	"github.com/strelov1/freehire/internal/ai/descstructure"
 	"github.com/strelov1/freehire/internal/ai/enrich"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/platform/pgconv"
@@ -98,15 +99,16 @@ func jobFromRow(r db.Job) (Job, error) {
 		ClosedAt:          tsPtr(r.ClosedAt),
 		EnrichmentVersion: r.EnrichmentVersion,
 
-		ID:                  r.ID,
-		ManuallyAdded:       r.CreatedBy.Valid,
-		Private:             r.IsPrivate,
-		Enrichment:          e,
-		RequirementsDerived: requirementsFromRow(r),
-		EnrichedAt:          tsPtr(r.EnrichedAt),
-		CreatedAt:           tsPtr(r.CreatedAt),
-		UpdatedAt:           tsPtr(r.UpdatedAt),
-		LastSeenAt:          tsPtr(r.LastSeenAt),
+		ID:                    r.ID,
+		ManuallyAdded:         r.CreatedBy.Valid,
+		Private:               r.IsPrivate,
+		Enrichment:            e,
+		RequirementsDerived:   requirementsFromRow(r),
+		DescriptionStructured: structuredFromRow(r),
+		EnrichedAt:            tsPtr(r.EnrichedAt),
+		CreatedAt:             tsPtr(r.CreatedAt),
+		UpdatedAt:             tsPtr(r.UpdatedAt),
+		LastSeenAt:            tsPtr(r.LastSeenAt),
 	}}, nil
 }
 
@@ -195,4 +197,19 @@ func int4Ptr(n pgtype.Int4) *int {
 	}
 	v := int(n.Int32)
 	return &v
+}
+
+// structuredFromRow decodes the restructured description. Stamp 0 means "never made, or the
+// description changed since" (see UpsertJob), so it is never served; a payload that cannot be
+// decoded is likewise nil. Like requirementsFromRow this is a display convenience: failing a
+// job read over it would trade a nicer rendering for a missing posting.
+func structuredFromRow(r db.Job) *descstructure.Structured {
+	if r.DescriptionStructuredVersion <= 0 || len(r.DescriptionStructured) == 0 {
+		return nil
+	}
+	var s descstructure.Structured
+	if err := json.Unmarshal(r.DescriptionStructured, &s); err != nil || len(s.Sections) == 0 {
+		return nil
+	}
+	return &s
 }
