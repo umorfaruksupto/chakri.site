@@ -371,6 +371,17 @@ func filterFromValues(v url.Values, now time.Time) any {
 		}
 		switch {
 		case param == "work_mode" && remoteAnywhere:
+		case param == "cities" && len(v["countries"]) > 0:
+			// A city named beside a country narrows it: "Dhaka in Bangladesh". ORed into the
+			// shared group below it would widen the search to the whole country instead, and
+			// every division page would list the same jobs.
+			cityGroup := make([]string, len(included))
+			for i, val := range included {
+				cityGroup[i] = facetEq(param, attr, val)
+			}
+			if len(cityGroup) > 0 {
+				groups = append(groups, cityGroup)
+			}
 		case locationFacets[param]:
 			for _, val := range included {
 				locationGroup = append(locationGroup, facetEq(param, attr, val))

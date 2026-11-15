@@ -560,11 +560,20 @@ func TestFilterFromValues_LocationFacetsORTogether(t *testing.T) {
 		t.Errorf("regions+countries: got %v, want %v", got, want)
 	}
 
-	// Cities join the same OR group.
+	// A city beside a country narrows it ("Dhaka in Bangladesh"), so it is its own group
+	// and ANDs with the rest. ORed in, every Bangladesh division page listed the whole
+	// country.
 	got = normalizeGroups(t, FilterFromValues(vals("regions=latam&countries=BR&cities=Berlin")))
-	want = [][]string{{`cities = "Berlin"`, `countries = "BR"`, `regions = "latam"`}}
+	want = [][]string{{`cities = "Berlin"`}, {`countries = "BR"`, `regions = "latam"`}}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("regions+countries+cities: got %v, want %v", got, want)
+	}
+
+	// Without a country a city still joins the location group.
+	got = normalizeGroups(t, FilterFromValues(vals("regions=latam&cities=Berlin")))
+	want = [][]string{{`cities = "Berlin"`, `regions = "latam"`}}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("regions+cities: got %v, want %v", got, want)
 	}
 
 	// Metros join the same OR group.
