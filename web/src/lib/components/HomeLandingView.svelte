@@ -272,7 +272,6 @@
           Connect your assistant
           <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
         </Button>
-        <Button href={resolve('/cli')} variant="ghost" size="md">CLI docs</Button>
       </div>
     </div>
 

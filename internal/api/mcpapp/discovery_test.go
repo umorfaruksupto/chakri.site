@@ -115,8 +115,8 @@ func TestAStatelessCallerListsToolsWithoutAHandshake(t *testing.T) {
 		t.Fatalf("status = %d, want 200 — %s", rec.Code, rec.Body.String())
 	}
 	tools, ok := rpcResult(t, rec)["tools"].([]any)
-	if !ok || len(tools) != 11 {
-		t.Fatalf("got %d tools without a handshake, want 11", len(tools))
+	if !ok || len(tools) != 13 {
+		t.Fatalf("got %d tools without a handshake, want 13", len(tools))
 	}
 }
 
@@ -145,7 +145,7 @@ func TestAHandshakeClientCanStillListToolsInOneGo(t *testing.T) {
 		t.Fatalf("status = %d, want 200 — %s", rec.Code, rec.Body.String())
 	}
 	tools, ok := rpcResult(t, rec)["tools"].([]any)
-	if !ok || len(tools) != 11 {
-		t.Fatalf("got %d tools, want 11 — %s", len(tools), rec.Body.String())
+	if !ok || len(tools) != 13 {
+		t.Fatalf("got %d tools, want 13 — %s", len(tools), rec.Body.String())
 	}
 }

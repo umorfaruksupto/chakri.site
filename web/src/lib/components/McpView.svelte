@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { resolve } from '$app/paths';
   import { MCP_CATALOG_PITCH } from '#lib/mcpCopy.js';
   import { SectionLabel } from '#lib/ui/index.js';
   import AgentSetupButton from './AgentSetupButton.svelte';
@@ -24,6 +23,10 @@
       items: ['What does a senior frontend role pay in Bangladesh?', 'Which skills do DevOps postings ask for most in Bangladesh?'],
     },
     {
+      title: 'Study for an exam',
+      items: ['Find the BCS preliminary syllabus and show the page about mathematics', 'বিসিএস প্রিলিমিনারি সিলেবাসে কী কী বিষয় আছে?'],
+    },
+    {
       title: 'With your account',
       items: ['Find jobs that fit my profile and save the best three', 'Which of my applications have gone quiet?'],
     },
@@ -35,11 +38,11 @@
   <div>
     <SectionLabel text="mcp" />
     <h1 class="mt-6 max-w-3xl text-balance text-4xl font-semibold leading-none tracking-tighter sm:text-6xl">
-      Search jobs right inside your AI assistant.
+      Search Bangladesh jobs inside ChatGPT and Claude.
     </h1>
     <p class="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">
       {MCP_CATALOG_PITCH} Find your next role inside Claude, ChatGPT or your coding assistant.
-      Start without an account, then connect with OAuth to save your shortlist, track applications and manage alerts.
+      Sign in with your Chakri.site account once; after that it works in the ChatGPT mobile app, the Claude desktop app and your coding assistant.
     </p>
     <AgentSetupButton />
   </div>
@@ -68,18 +71,12 @@
 <section class="border-t border-border py-14 sm:py-16">
   <h2 class="text-2xl font-semibold tracking-tight">What the connector can reach</h2>
   <ul class="mt-6 max-w-2xl list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
-    <li>Public job postings, employer profiles and market figures — the same catalogue the site shows.</li>
-    <li>Without sign-in it cannot see or change anything of yours.</li>
+    <li>Public job postings, employer profiles, market figures and the official exam syllabi — the same catalogue the site shows.</li>
+    <li>It acts only for the account you sign in with, and you can disconnect it at any time.</li>
     <li>
       With your account it reads your profile and tracked jobs, and saves, marks applied or moves jobs on your board —
       never another person's. It can also manage alerts, suggest missing dictionary terms and report problems.
       Automatic applications require your permission, a supported employer form and review before submission.
     </li>
   </ul>
-  <p class="mt-8 text-sm leading-relaxed text-muted-foreground">
-    Prefer a local server or the terminal? The <a
-      href={resolve('/cli')}
-      class="font-medium text-foreground underline-offset-4 hover:underline">CLI and npx MCP server</a
-    > use the same API.
-  </p>
 </section>

@@ -350,7 +350,7 @@
             </div>
           {/each}
         </dl>
-        <Button href={resolve('/cli')} variant="outline" size="sm" class="mt-4">
+        <Button href={resolve('/mcp')} variant="outline" size="sm" class="mt-4">
           Read the CLI docs →
         </Button>
       </div>

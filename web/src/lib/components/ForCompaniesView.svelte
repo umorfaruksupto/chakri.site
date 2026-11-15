@@ -43,8 +43,8 @@
 
   const benefits = [
     {
-      title: 'Free & open-source',
-      body: 'Chakri.site is a non-commercial aggregator. Listing your board costs nothing — no fees, no paywall, no upsell.',
+      title: 'Free',
+      body: 'Chakri.site is a free, non-commercial aggregator. Listing your board costs nothing — no fees, no paywall, no upsell.',
     },
     {
       title: 'A developer audience',
@@ -135,7 +135,7 @@
             >API key</a
           >
           and post roles straight to Chakri.site — one call per vacancy, from your own systems or the
-          <a href={resolve('/cli')} class="font-medium text-foreground underline-offset-4 hover:underline"
+          <a href={resolve('/mcp')} class="font-medium text-foreground underline-offset-4 hover:underline"
             >Chakri.site CLI</a
           >. Submissions go through the same moderator review as everything else, then join the
           catalogue.

@@ -18,16 +18,16 @@ export const PIPELINE_STAGES: Stage[] = [
   {
     key: 'ingest',
     title: 'Ingest',
-    blurb: 'Crawled straight from the source, several times a day.',
+    blurb: 'Collected from Bangladesh employers and public bodies, several times a day.',
     detail:
-      "Most of the catalogue comes straight from an employer's own ATS or careers page, not from a copy of a copy. Each source runs on its own schedule so one slow platform never holds up the rest, and a board that keeps failing backs off instead of being hammered every run.",
+      "Chakri.site reads Bangladesh job circulars where they are first published: employers' own careers pages and applicant systems, official Teletalk application portals, BPSC and ministry recruitment notices, and the circular sites that carry bank, NGO, pharma and group-of-company hiring. Each source runs on its own schedule so one slow site never holds up the rest, and a source that keeps failing backs off instead of being hammered every run.",
   },
   {
     key: 'derive',
     title: 'Derive',
-    blurb: 'Tagged by a fixed dictionary — never guessed.',
+    blurb: 'Tagged from fixed Bangladesh dictionaries — never guessed.',
     detail:
-      'This step never invents a value: it looks a term up in a closed dictionary and tags the posting if it finds a match, and emits nothing for anything it doesn\'t recognize. That is deliberate — a facet built on a guess degrades quietly, and quietly is the one way a filter is allowed to fail here.',
+      'This step never invents a value: it looks a term up in a closed dictionary (job category, seniority, Bangladesh divisions and districts, skills) and tags the posting if it finds a match, and emits nothing for anything it doesn\'t recognize. Bengali digits and Bangla titles are read the same way as English ones. That is deliberate — a facet built on a guess degrades quietly, and quietly is the one way a filter is allowed to fail here.',
   },
   {
     key: 'enrich',
@@ -39,9 +39,9 @@ export const PIPELINE_STAGES: Stage[] = [
   {
     key: 'deduplicate',
     title: 'Deduplicate',
-    blurb: 'Three boards, one listing.',
+    blurb: 'One circular, one listing, even when ten sites repeat it.',
     detail:
-      "This actually runs twice. Ingest itself never stores the same posting from the same source twice; separately, a later pass clusters near-duplicate postings by role and company across different boards and collapses them into one — including the aggregator's copy of a job we already have straight from the source. You see one listing; where it's actually posted is still there for you to check.",
+      "This actually runs twice. Ingest itself never stores the same posting from the same source twice; separately, a later pass clusters near-duplicate postings by role and company across different boards and collapses them into one — including the aggregator's copy of a job we already have straight from the source. You see one listing, and the original circular link is still there for you to check — always apply on the official notice.",
   },
   {
     key: 'reindex',

@@ -22,7 +22,7 @@ const Version = "1.0"
 const serverInstructions = "Chakri.site provides anonymous, read-only access to aggregated job postings. " +
 	"search_jobs/get_job: postings; check_jobs_open: open status; similar_jobs: related postings; " +
 	"search_companies/get_company: employers; salary_stats/job_market_stats: pay and demand; " +
-	"list_filter_values: supported filters. Results include source boards and employer links " +
+	"list_filter_values: supported filters; search_syllabi/get_syllabus: exam syllabi. Results include source boards and employer links " +
 	"where available. Geography filters form a union. ignored_params identifies unrecognized filter values."
 
 // Tool names. Unlike the OJCP transport's, they feed no manifest — there is nothing here
@@ -156,7 +156,7 @@ func newCatalogueServer(r Reader, origin, instructions, surface string) *mcp.Ser
 		return toolResult(r.CompanyDetail(ctx, in.Slug))
 	})
 
-	registerCatalogueTools(server, r, surface)
+	registerCatalogueTools(server, r, origin, surface)
 
 	return server
 }

@@ -737,26 +737,6 @@ export function webApiJsonLd(origin: string): Record<string, unknown> {
   };
 }
 
-/** schema.org SoftwareApplication for the CLI page. Free and open source, so the
- *  zero-price `offers` is a fact rather than a marketing claim; `softwareHelp`
- *  points back at the page that documents it. */
-export function cliApplicationJsonLd(origin: string): Record<string, unknown> {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'Chakri.site CLI',
-    description:
-      'A small Go CLI and an MCP server over the Chakri.site job API, so an AI agent or a script can search, open and track jobs without a browser. The hosted MCP connection offers public search and OAuth account access.',
-    url: `${origin}/cli`,
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'macOS, Linux',
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    softwareHelp: { '@type': 'CreativeWork', url: `${origin}/cli` },
-    publisher: { '@type': 'Organization', name: SITE, url: `${origin}/` },
-  };
-}
-
 /** schema.org Blog for the feed index, listing each post as a `BlogPosting`. A
  *  `Blog` (rather than a bare CollectionPage) is what ties the index to the
  *  `Article` on each post page, so engines read the feed as one publication.

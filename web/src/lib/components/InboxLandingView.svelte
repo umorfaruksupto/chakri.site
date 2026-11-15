@@ -319,7 +319,7 @@
           the application's stage.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <Button href={resolve('/cli')} variant="primary" size="lg">Get the CLI</Button>
+          <Button href={resolve('/mcp')} variant="primary" size="lg">Connect your assistant</Button>
           <Button href={resolve('/docs/api')} variant="ghost" size="lg">API reference</Button>
         </div>
       </div>

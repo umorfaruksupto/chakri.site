@@ -172,7 +172,7 @@
         <h2 class="text-lg font-semibold tracking-tight">{s.title}</h2>
         <p class="text-sm text-muted-foreground">
           {s.intro.lead}
-          <a href={resolve('/cli')} class="font-medium text-foreground underline-offset-4 hover:underline">{s.intro.cliLink}</a>{s.intro.orSendDirectly}
+          <a href={resolve('/mcp')} class="font-medium text-foreground underline-offset-4 hover:underline">{s.intro.cliLink}</a>{s.intro.orSendDirectly}
           <code class="rounded bg-muted px-1 py-0.5 font-mono text-xs">Authorization: Bearer &lt;key&gt;</code>{s.intro.seeThe}
           <a href={resolve('/docs/api')} class="font-medium text-foreground underline-offset-4 hover:underline">{s.intro.apiReferenceLink}</a>
           {s.intro.apiReferenceTail}
@@ -242,7 +242,7 @@
           class="overflow-x-auto rounded bg-background px-3 py-2 font-mono text-xs text-muted-foreground">{cliExample}</pre>
         <p class="text-xs text-muted-foreground">
           {s.reveal.newToCli}
-          <a href={resolve('/cli')} class="font-medium text-foreground underline-offset-4 hover:underline">{s.reveal.commandReferenceLink}</a>.
+          <a href={resolve('/mcp')} class="font-medium text-foreground underline-offset-4 hover:underline">{s.reveal.commandReferenceLink}</a>.
         </p>
       </div>
     {/if}

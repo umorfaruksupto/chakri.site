@@ -104,6 +104,8 @@ func TestEveryAdvertisedToolCanActuallyBeCalled(t *testing.T) {
 		toolSalaryStats:     {"category": "backend"},
 		toolMarketStats:     {"skills": []string{"go"}},
 		toolFilterValues:    {"filter": "skills"},
+		toolSearchSyllabi:   {"query": "bcs"},
+		toolGetSyllabus:     {"slug": "bcs-50-preliminary"},
 	}
 
 	listed, err := session.ListTools(ctx, nil)

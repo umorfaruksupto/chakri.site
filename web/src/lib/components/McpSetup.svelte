@@ -35,6 +35,7 @@
         'Choose Add custom connector.',
         'Name it Chakri.site, paste the address, and choose Add.',
         'Start a new chat, turn the Chakri.site connector on, and ask a job question.',
+        'Claude phone and desktop apps: add it once on claude.ai in a browser. It then syncs to the mobile and desktop apps on the same account.',
       ],
     },
     {
@@ -48,6 +49,7 @@
         'Name it Chakri.site and paste the address.',
         'Choose OAuth or no authentication, then connect with or without an account.',
         'In a new chat, pick Chakri.site from the + menu and ask a job question.',
+        'On the ChatGPT phone app and desktop app: add it once on chatgpt.com in a browser. The same connection then appears in the mobile and desktop apps — sign in to Chakri.site there if it asks.',
       ],
     },
     {
@@ -202,8 +204,8 @@
 
       <div class="max-w-2xl">
       <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
-        One connection for public search and your account. Search jobs, employers and market data without signing in.
-        Sign in with OAuth to use your profile, saved jobs, tracking and alerts.
+        One connection for jobs, employers, salaries, exam syllabi and your own account. Signing in to Chakri.site is required:
+        your assistant opens the Chakri.site sign-in the first time you use it.
       </p>
 
       <div class="mt-4 flex items-center gap-3 rounded-lg border border-border bg-background px-3 py-2">
@@ -211,7 +213,7 @@
         {@render copyButton(url, 'connector address')}
       </div>
       <p class="mt-2 text-xs text-muted-foreground">
-        No API key needed. Approve account access in your browser and revoke it from Connected devices at any time.
+        No API key needed. Sign in and approve access in your browser; you can disconnect it at any time.
       </p>
 
       <div class="mt-5">
@@ -240,13 +242,12 @@
         {/if}
         <p class="mt-5 text-sm leading-relaxed text-muted-foreground">
           {#if h.id === 'codex'}
-            For personal tools, run <code>codex mcp login chakri-site</code> and approve the connection in your browser.
+            Then run <code>codex mcp login chakri-site</code> and approve the connection in your browser.
           {:else if h.id === 'claude-code'}
-            For personal tools, run <code>claude mcp login chakri-site</code>, or use <code>/mcp</code> inside Claude Code
-            and choose Authenticate for Chakri.site. Public search works before you sign in.
+            Then run <code>claude mcp login chakri-site</code>, or use <code>/mcp</code> inside Claude Code
+            and choose Authenticate for Chakri.site.
           {:else}
-            For personal tools, use your assistant's sign-in or authentication control and approve the Chakri.site
-            connection in your browser. Keep the same server address.
+            When your assistant asks you to sign in, log in to Chakri.site and approve the connection in your browser. Keep the same server address.
           {/if}
         </p>
       </div>
@@ -255,7 +256,7 @@
   {/each}
 
   {#if selected}
-  {@const agentPrompt = `Add the Chakri.site MCP server to ${selected.label}. Its address is ${url} (streamable HTTP transport). Public search works without an account. For personal tools, start OAuth sign-in and let me approve access in my browser. Keep this same server address. When it is connected, run one job search to confirm it works, then tell me it is ready. After that, help me find jobs: ask what role, skills, level and location I want (or read my profile once I have signed in), search the Chakri.site catalogue, and show me the best matches with links.`}
+  {@const agentPrompt = `Add the Chakri.site MCP server to ${selected.label}. Its address is ${url} (streamable HTTP transport). Signing in to Chakri.site is required: start the OAuth sign-in and let me approve access in my browser. Keep this same server address. When it is connected, run one job search to confirm it works, then tell me it is ready. After that, help me find jobs: ask what role, skills, level and location I want (or read my profile once I have signed in), search the Chakri.site catalogue, and show me the best matches with links.`}
     <div class="mt-8 max-w-2xl">
       <h3 class="text-sm font-medium">Or copy this and send it to your agent</h3>
       <figure class="mt-3 overflow-hidden rounded-xl border border-border bg-secondary/60 shadow-sm">

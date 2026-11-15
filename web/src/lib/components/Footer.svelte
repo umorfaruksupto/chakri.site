@@ -134,7 +134,7 @@
           {/each}
         </div>
       </div>
-      <p>Free &amp; open-source.</p>
+      <p>Free.</p>
     </div>
   </div>
 </footer>

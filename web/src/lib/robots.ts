@@ -100,7 +100,6 @@ Sitemap: ${origin}/sitemap.xml
 # OpenAPI:   ${origin}/openapi.yaml
 # API docs:  ${origin}/docs/api
 # MCP:       ${origin}/mcp
-# CLI:       ${origin}/cli
 #
 # Please send a User-Agent naming your project, like
 #   acme/job-sync/1.4 (+https://github.com/acme/job-sync)

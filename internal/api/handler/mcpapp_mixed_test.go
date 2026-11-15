@@ -2,8 +2,6 @@ package handler
 
 import (
 	"context"
-	"encoding/json"
-	"io"
 	"net/http/httptest"
 	"strings"
 	"testing"
@@ -41,49 +39,28 @@ func TestMixedMCPAnonymousIdentityBoundary(t *testing.T) {
 	}
 }
 
-func TestMixedMCPAnonymousDiscoveryAndStepUp(t *testing.T) {
+func TestMixedMCPRequiresSignInAndChallenges(t *testing.T) {
 	app := fiber.New(fiber.Config{ErrorHandler: RenderError})
 	mountMCP(app.Group("/api/v1"), middleware{}, &assistantHandlers{}, &mcpappHandlers{origin: testMCPOrigin})
-	cases := []struct{ method, params string }{
-		{"tools/list", `{}`},
-		{"tools/call", `{"name":"my_jobs","arguments":{}}`},
-	}
-	for _, tc := range cases {
-		req := httptest.NewRequestWithContext(context.Background(), "POST", "/api/v1/mcp", strings.NewReader(`{"jsonrpc":"2.0","id":1,"method":"`+tc.method+`","params":`+tc.params+`}`))
+	for _, method := range []string{"initialize", "tools/list", "tools/call"} {
+		req := httptest.NewRequestWithContext(context.Background(), "POST", "/api/v1/mcp",
+			strings.NewReader(`{"jsonrpc":"2.0","id":1,"method":"`+method+`","params":{}}`))
 		req.Header.Set("Content-Type", "application/json")
 		req.Header.Set("Accept", "application/json, text/event-stream")
-		req.Header.Set("MCP-Protocol-Version", "2025-06-18")
+		// A forged identity header and cookie must buy nothing.
 		req.Header.Set(mcpapp.AccountUserIDHeader, "11532")
 		req.Header.Set("Cookie", "session=forged")
 		resp, err := app.Test(req)
 		if err != nil {
 			t.Fatal(err)
 		}
-		body, _ := io.ReadAll(resp.Body)
 		resp.Body.Close()
-		if resp.StatusCode != 200 {
-			t.Fatalf("%s: %d %s", tc.method, resp.StatusCode, body)
+		if resp.StatusCode != 401 {
+			t.Fatalf("%s: status %d, want 401 without a bearer token", method, resp.StatusCode)
 		}
-		// Streamable HTTP may wrap the JSON-RPC response in SSE.
-		payload := string(body)
-		if _, after, ok := strings.Cut(payload, "data: "); ok {
-			payload = strings.TrimSpace(after)
-		}
-		var envelope struct {
-			Result struct {
-				Tools   []json.RawMessage `json:"tools"`
-				IsError bool              `json:"isError"`
-				Meta    map[string]any    `json:"_meta"`
-			} `json:"result"`
-		}
-		if err := json.Unmarshal([]byte(payload), &envelope); err != nil {
-			t.Fatalf("%s: %v", body, err)
-		}
-		if tc.method == "tools/list" && len(envelope.Result.Tools) != 38 {
-			t.Fatalf("tools=%d want38", len(envelope.Result.Tools))
-		}
-		if tc.method == "tools/call" && (!envelope.Result.IsError || envelope.Result.Meta["mcp/www_authenticate"] == nil) {
-			t.Fatalf("missing OAuth challenge: %s", body)
+		challenge := resp.Header.Get("WWW-Authenticate")
+		if !strings.Contains(challenge, "resource_metadata=") || !strings.Contains(challenge, mcpapp.MixedResourceMetadataPath) {
+			t.Fatalf("%s: challenge = %q, want the protected-resource metadata", method, challenge)
 		}
 	}
 }

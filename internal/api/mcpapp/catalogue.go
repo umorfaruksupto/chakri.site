@@ -8,7 +8,9 @@ import (
 
 // registerCatalogueTools adds the catalogue reads the signed-in assistant does not own.
 // Its search_jobs, get_job and get_company retain their account-specific schemas.
-func registerCatalogueTools(server *mcp.Server, r Reader, surface string) {
+func registerCatalogueTools(server *mcp.Server, r Reader, origin, surface string) {
+	registerSyllabusTools(server, origin, surface)
+
 	AddObservedTool(
 		server,
 		surface,

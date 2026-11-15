@@ -58,6 +58,11 @@ def main():
                   for s in corpus["records"] if s["mode"] == "reference_only"]
     write_json(ROOT / "web/src/lib/data/syllabi.json", {"editions": catalog, "references": references})
     write_json(ROOT / "web/src/lib/server/syllabusPages.json", content)
+    # The MCP server (internal/api/mcpapp) embeds the same reviewed catalog and page text,
+    # so an agent and the website can never disagree about what is published.
+    mcp = ROOT / "internal/api/mcpapp/syllabusdata"
+    write_json(mcp / "catalog.json", {"editions": catalog})
+    write_json(mcp / "pages.json", content)
     print(f"Published {len(catalog)} syllabus editions, {sum(len(p) for p in content.values())} PDF pages")
 
 

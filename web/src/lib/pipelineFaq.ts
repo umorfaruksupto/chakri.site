@@ -5,28 +5,38 @@ import type { FaqItem } from './seo';
 
 export const PIPELINE_FAQ: FaqItem[] = [
   {
+    question: 'Where do the jobs on Chakri.site come from?',
+    answer:
+      'From Bangladesh employers and public bodies: careers pages and applicant systems, official Teletalk application portals, BPSC and ministry recruitment notices, and circular sites that carry government, bank, NGO and private-company hiring. Every listing links back to the original circular.',
+  },
+  {
     question: 'How fresh is a posting when I see it?',
     answer:
-      'Each source is crawled on its own schedule, several times a day for most boards. A posting typically clears ingest, tagging and dedup within the same day it goes up on the source.',
+      'Each source is crawled on its own schedule, several times a day for most of them. A new circular typically clears collection, tagging and duplicate checks within the same day it is published.',
   },
   {
     question: 'Why do some postings have more detail than others?',
     answer:
-      "Enrichment runs from a queue and reads the full posting text, so the depth of detail depends on how much the source itself wrote. A one-line listing stays a one-line listing — nothing here is invented to fill a gap.",
+      'Detail depends on how much the circular itself says. A one-line notice stays a one-line notice — nothing is invented to fill a gap, and an image-only circular points you to the original.',
   },
   {
-    question: "If a job is on three boards, which one do I see?",
+    question: 'If a circular is repeated on several sites, which one do I see?',
     answer:
-      "One listing, picked by preferring an employer's own ATS or careers page over an aggregator's copy of the same role. The listing still tells you where it's actually hosted.",
+      "One listing, preferring the employer's or public body's own notice over a copy on a circular site. The listing still tells you where it is hosted, and you should always apply through the official notice.",
   },
   {
-    question: 'Does deduplication ever merge two different jobs by mistake?',
+    question: 'Is there a syllabus for government job exams?',
     answer:
-      'It clusters on role and company together, not on title text alone, so two different openings with the same title at the same company stay separate. The clustering is re-run periodically as new postings arrive, which is also how a wrongly split pair gets caught and merged later.',
+      'Yes, for the exams where an official document exists: BCS, non-cadre, NTRCA teacher registration, primary teaching and judicial service. Matching jobs link to the syllabus, and the library is searchable by exam, subject or any phrase in the document, in English or Bangla. Bank and private-company exams set their own papers, so no syllabus is shown for them.',
+  },
+  {
+    question: 'Can I use Chakri.site inside ChatGPT or Claude?',
+    answer:
+      'Yes. Add the Chakri.site connector once on chatgpt.com or claude.ai, sign in with your Chakri.site account when asked, and it appears in the ChatGPT mobile app and the Claude desktop app on the same account. Then ask for jobs, employers, salaries or an exam syllabus in plain words.',
   },
   {
     question: 'Can search show a job that was already deleted?',
     answer:
-      "No — the index is rebuilt from the current catalogue and swapped in as a whole, never patched in place, so a search can only return what was true at that rebuild.",
+      'No — the index is rebuilt from the current catalogue and swapped in as a whole, never patched in place, so a search can only return what was true at that rebuild.',
   },
 ];

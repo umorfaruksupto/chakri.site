@@ -5,5 +5,5 @@ import { resolve } from '$app/paths';
 export const PRO_PERKS: { text: string; href: string }[] = [
   { text: 'CV tailoring for each vacancy, with cover letters', href: resolve('/features/tailor') },
   { text: 'AI assistant', href: resolve('/features/tailor') },
-  { text: 'Auto-apply in the background, within a daily limit', href: resolve('/agents') },
+  { text: 'Auto-apply in the background, within a daily limit', href: resolve('/mcp') },
 ];

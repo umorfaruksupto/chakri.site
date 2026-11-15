@@ -75,6 +75,12 @@ writing the compact website catalog, server-only page text, and static PDFs.
 Commit these generated assets with the manifest: ordinary website builds do not
 need the ignored raw collection directory or network access to the publishers.
 
+`/syllabi` searches the edition descriptions and the text of every page (Bangla exam words
+and digits are folded), and lists the pages that match. The same publication is served to AI
+assistants by the `search_syllabi` and `get_syllabus` MCP tools: `publish_syllabi.py` also
+writes `internal/api/mcpapp/syllabusdata/`, which the Go server embeds, so the site and the
+MCP cannot drift. Commit those two files with the rest.
+
 [Job matching](../web/src/lib/syllabi.ts) runs when the job detail page or drawer
 renders, so both existing and newly ingested jobs use the same rules without a
 database backfill. It checks the title, issuing authority, exam number, level,

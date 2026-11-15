@@ -135,8 +135,6 @@ export const STATIC_PATHS = [
   '/docs/api',
   // The commercial-use landing for the read API: meant to be found by "jobs API" searches.
   '/jobs-api',
-  '/agents',
-  '/cli',
   // How to add the hosted MCP connectors to Claude, ChatGPT and the coding agents.
   '/mcp',
   '/chatgpt',

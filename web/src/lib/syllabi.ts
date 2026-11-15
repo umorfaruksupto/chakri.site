@@ -15,18 +15,26 @@ export function syllabusSearchText(value: string): string {
     .replace(/\./g, '').replace(/[()[\]–—-]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-/** Localized search terms map to catalog labels without changing the source text. */
+const BANGLA_TERMS: [string, string][] = [
+  ['বিসিএস', 'bcs'], ['এনটিআরসিএ', 'ntrca'], ['প্রিলিমিনারি', 'preliminary'], ['লিখিত', 'written'],
+  ['প্রাথমিক', 'primary'], ['শিক্ষক', 'teacher'], ['কলেজ', 'college'], ['স্কুল', 'school'],
+  ['বিশেষ', 'special'], ['বিজেএস', 'bjs'], ['বিচার', 'judicial'], ['জজ', 'judge'],
+  ['গণিত', 'mathematics'], ['ইংরেজি', 'english'], ['বাংলা', 'bangla'], ['বিজ্ঞান', 'science'],
+];
+
+/** Localized search words map to catalog wording without changing the source text. */
+export function syllabusTerms(query: string): string[] {
+  let text = syllabusSearchText(query);
+  for (const [bangla, english] of BANGLA_TERMS) text = text.replaceAll(bangla, english);
+  return text.split(/\s+/).filter(Boolean);
+}
+
+/** Every word of the query must appear in the edition's description or subjects. */
 export function searchSyllabi(query: string, family = ''): Syllabus[] {
-  const terms = syllabusSearchText(query)
-    .replace(/বিসিএস/g, 'bcs').replace(/এনটিআরসিএ/g, 'ntrca')
-    .replace(/প্রিলিমিনারি/g, 'preliminary').replace(/লিখিত/g, 'written')
-    .replace(/প্রাথমিক/g, 'primary').replace(/শিক্ষক/g, 'teacher')
-    .replace(/কলেজ/g, 'college').replace(/স্কুল/g, 'school')
-    .replace(/বিশেষ/g, 'special').replace(/বিজেএস/g, 'bjs')
-    .split(/\s+/).filter(Boolean);
+  const terms = syllabusTerms(query);
   return SYLLABI.filter((entry) => {
     if (family && entry.family !== family) return false;
-    const text = syllabusSearchText([entry.title, entry.family, entry.edition,
+    const text = syllabusSearchText([entry.title, entry.family, entry.stage, entry.edition,
       entry.summary, ...entry.subjects].join(' '));
     return terms.every((term) => text.includes(term));
   });

@@ -24,7 +24,7 @@
   </header>
 
   <form method="GET" action={resolve('/syllabi')} class="my-7 flex flex-col gap-3 rounded-xl border border-border bg-muted/25 p-4 sm:flex-row sm:items-end" role="search" aria-label="Find a syllabus">
-    <div class="flex-1"><label for="syllabus-query" class="mb-1.5 block text-sm font-medium">Exam, subject or role</label><input id="syllabus-query" name="q" value={data.query} maxlength="200" placeholder="BCS, college, engineering…" class="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm" /></div>
+    <div class="flex-1"><label for="syllabus-query" class="mb-1.5 block text-sm font-medium">Exam, subject or any phrase in the syllabus</label><input id="syllabus-query" name="q" value={data.query} maxlength="200" placeholder="BCS, বিসিএস, mathematics, assistant judge…" class="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm" /></div>
     <div><label for="syllabus-family" class="mb-1.5 block text-sm font-medium">Exam family</label><select id="syllabus-family" name="family" value={data.family} class="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm sm:w-48"><option value="">All exams</option>{#each data.families as family (family)}<option value={family}>{family}</option>{/each}</select></div>
     <button type="submit" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground hover:opacity-90"><Search class="size-4" aria-hidden="true" />Search</button>
   </form>
@@ -37,6 +37,18 @@
         <h3 class="text-lg font-semibold leading-snug"><a href={resolve('/syllabi/[slug]', { slug: syllabus.slug })} class="hover:text-primary">{syllabus.title}</a></h3>
         <p class="mt-2 text-xs font-medium text-muted-foreground">{syllabus.edition}</p>
         <p class="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{syllabus.summary}</p>
+        {#if syllabus.textMatch}
+          <div class="mt-4 rounded-lg bg-muted/40 p-3 text-xs">
+            <p class="font-semibold">Found on {syllabus.textMatch.pages} {syllabus.textMatch.pages === 1 ? 'page' : 'pages'}</p>
+            <ul class="mt-2 space-y-2">
+              {#each syllabus.textMatch.hits as hit (hit.page)}
+                <li><!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolve() path plus the page and query -->
+                  <a href={`${resolve('/syllabi/[slug]', { slug: syllabus.slug })}?page=${hit.page}&q=${encodeURIComponent(data.query)}`} class="font-medium text-primary hover:underline">Page {hit.page}</a>
+                  <span class="line-clamp-2 text-muted-foreground"> — {hit.snippet}</span></li>
+              {/each}
+            </ul>
+          </div>
+        {/if}
         <div class="mt-5 flex items-center justify-between gap-3 border-t border-border pt-4 text-sm"><span class="flex items-center gap-1.5 text-muted-foreground"><FileText class="size-4" aria-hidden="true" />{syllabus.pageCount} pages</span><a href={resolve('/syllabi/[slug]', { slug: syllabus.slug })} class="inline-flex items-center gap-1 font-semibold text-primary">Read syllabus<ArrowUpRight class="size-4" aria-hidden="true" /></a></div>
       </article>
     {:else}

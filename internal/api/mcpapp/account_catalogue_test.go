@@ -52,6 +52,8 @@ func TestAccountCatalogueToolsAreCallableAndRemainReadOnly(t *testing.T) {
 		"salary_stats":       {args: map[string]any{"category": "backend"}, key: "bands"},
 		"job_market_stats":   {args: map[string]any{"skills": []string{"go"}}, key: "total"},
 		"list_filter_values": {args: map[string]any{"filter": "skills"}, key: "values"},
+		"search_syllabi":     {args: map[string]any{"query": "bcs"}, key: "editions"},
+		"get_syllabus":       {args: map[string]any{"slug": "bcs-50-preliminary"}, key: "slug"},
 	}
 	if len(listed.Tools) != len(calls) {
 		t.Fatalf("account catalogue advertises %d tools, want %d", len(listed.Tools), len(calls))

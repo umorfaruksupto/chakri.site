@@ -38,8 +38,8 @@ func TestMixedAuthenticationBeforeAccountExecution(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if len(listed.Tools) != 12 {
-				t.Fatalf("tools=%d, want 11 public + 1 account", len(listed.Tools))
+			if len(listed.Tools) != 14 {
+				t.Fatalf("tools=%d, want 13 public + 1 account", len(listed.Tools))
 			}
 			for _, tool := range listed.Tools {
 				schemes, err := json.Marshal(tool.Meta["securitySchemes"])

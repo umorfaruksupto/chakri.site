@@ -45,7 +45,7 @@ func NewAccountServer(tools []assistant.Tool, userID int64, origin string, reade
 	ObserveServer(server, "account")
 
 	if reader != nil {
-		registerCatalogueTools(server, reader, "account")
+		registerCatalogueTools(server, reader, origin, "account")
 	}
 
 	for _, t := range tools {

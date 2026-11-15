@@ -22,8 +22,8 @@
 </script>
 
 <Seo
-  title="How Chakri.site works — from a job board to your search results | Chakri.site"
-  description="How a posting becomes searchable on Chakri.site: crawled straight from the source, tagged, checked for duplicates across every board, and rebuilt into the live search index — five steps, no person touching a listing."
+  title="How Chakri.site works — Bangladesh job circulars to your search | Chakri.site"
+  description="How a Bangladesh job circular becomes searchable on Chakri.site: collected from employers and public bodies, tagged with Bangladesh dictionaries, checked for duplicates and rebuilt into the live search index, plus exam syllabi and ChatGPT and Claude access."
   {canonical}
 />
 

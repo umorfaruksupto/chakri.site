@@ -120,7 +120,7 @@
     </p>
     <div class="mt-9 flex flex-wrap items-center gap-3">
       <Button href={resolve('/my/tracking')} variant="primary" size="lg">Open Tracking</Button>
-      <Button href={resolve('/cli')} variant="outline" size="lg">Track from the CLI</Button>
+      <Button href={resolve('/mcp')} variant="outline" size="lg">Track from your assistant</Button>
     </div>
 
     <!-- Board preview: the real kanban columns, hairline-separated. -->
@@ -283,7 +283,7 @@
           note — so your own agent can keep it current without a browser.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <Button href={resolve('/cli')} variant="primary" size="lg">Explore the CLI</Button>
+          <Button href={resolve('/mcp')} variant="primary" size="lg">Connect your assistant</Button>
           <Button href={resolve('/docs/api')} variant="ghost" size="lg">API reference</Button>
         </div>
       </div>

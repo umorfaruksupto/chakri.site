@@ -53,7 +53,7 @@
            The marks are a flex item of their own, not inline text: inside a line-clamped
            paragraph the overflow clip cut the bottom off the stack whenever it wrapped. -->
       <div class="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 leading-snug text-muted-foreground">
-        <span class="font-medium text-foreground">Search jobs inside your AI agent.</span>
+        <span class="font-medium text-foreground">Search jobs inside ChatGPT or Claude.</span>
         <img
           src="/brands/agent-logos.svg"
           alt="Claude, ChatGPT, Claude Code, Codex, Gemini, Cursor and Grok"
@@ -61,7 +61,7 @@
           height="53"
           class="-my-1 h-8 w-auto shrink-0"
         />
-        <span class="hidden md:inline">Connect over MCP — free, no account needed to search.</span>
+        <span class="hidden md:inline">Connect once with your Chakri.site account.</span>
       </div>
 
       <a

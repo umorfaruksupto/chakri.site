@@ -1,11 +1,12 @@
 # internal/api/mcpapp
 
-The canonical MCP at `/api/v1/mcp` combines anonymous catalogue reads with
-OAuth account tools (`mixed.go`). Anonymous and OAuth sessions discover the same
-38 tools; personal calls without authentication return `mcp/www_authenticate`
-before business code runs. Per-tool `_meta.securitySchemes` declares access.
+The canonical MCP at `/api/v1/mcp` combines catalogue reads with OAuth account tools
+(`mixed.go`). **Sign-in is required** (`mountMCP` passes `allowAnonymous=false`): a request
+without a bearer token is a 401 carrying the protected-resource challenge, which is what makes
+ChatGPT and Claude open the Chakri.site sign-in. `MixedHandler` still tolerates an anonymous
+caller for direct tests. Every session discovers the same 40 tools. Per-tool `_meta.securitySchemes` declares access.
 
-The eleven catalogue tools retain their public schemas, previews and widgets.
+The thirteen catalogue tools retain their public schemas, previews and widgets.
 The strict bearer-only `/api/v1/mcp/account` alias (`account.go`) retains its
 legacy account `search_jobs`, `get_job` and `get_company` schemas. Both reuse the
 in-app assistant's personal handlers and the catalogue `Reader`; avoid changing
@@ -169,6 +170,17 @@ handlers now share, so the two cannot quote different figures:
 
 Trends (`/insights/companies`, `/insights/skills`) are deliberately not exposed yet: the
 company ranking is led by aggregator boards rather than employers.
+
+## Exam syllabi
+
+`search_syllabi` and `get_syllabus` (`syllabus.go`) serve the reviewed Bangladesh exam syllabi the
+website shows at `/syllabi`. They read two JSON files embedded from `syllabusdata/`, which
+`scripts/publish_syllabi.py` writes beside the website's own copies — one publication, two
+readers, so an agent and the site cannot disagree. Never edit those files by hand. Search is a
+word-AND over the edition description and every page's text (Bengali digits and common Bangla
+exam words folded, as `web/src/lib/syllabi.ts` does); results carry page numbers and short
+snippets, never a whole document. No database and no `Reader`: the tools are identical on the
+public, mixed and account surfaces.
 
 ## Prompts
 

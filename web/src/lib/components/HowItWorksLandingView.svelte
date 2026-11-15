@@ -22,11 +22,12 @@
       Five steps before a posting reaches you.
     </h1>
     <p class="max-w-xl text-base leading-relaxed text-muted-foreground">
-      Crawled, tagged, checked for duplicates, and rebuilt into the index you search —
-      automatically, with no person touching an individual listing.
+      Chakri.site collects Bangladesh job circulars, tags them, checks for duplicates, and rebuilds
+      the index you search — automatically, with no person touching an individual listing.
     </p>
     <div class="flex flex-wrap gap-3">
       <Button href={resolve('/jobs')} variant="primary" size="lg">Browse jobs</Button>
+      <Button href={resolve('/syllabi')} variant="outline" size="lg">Exam syllabi</Button>
     </div>
   </header>
 
@@ -94,13 +95,17 @@
     </div>
   </section>
 
+  <!-- What the pipeline is for: the same catalogue, reachable from the assistant people already use. -->
   <section class="flex flex-col items-start gap-4 rounded-lg border border-border p-6">
-    <h2 class="text-lg font-semibold tracking-tight">See it running on the real catalogue</h2>
+    <h2 class="text-lg font-semibold tracking-tight">Ask ChatGPT or Claude</h2>
     <p class="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-      This pipeline runs on every job you'll find here.
+      The same catalogue, and the official exam syllabi, are available inside ChatGPT and Claude.
+      Add the Chakri.site connector once on the web, sign in with your Chakri.site account, and it
+      follows you to the ChatGPT mobile app and the Claude desktop app.
     </p>
     <div class="flex flex-wrap gap-3">
-      <Button href={resolve('/jobs')} variant="primary">Browse jobs</Button>
+      <Button href={resolve('/mcp')} variant="primary">Connect your assistant</Button>
+      <Button href={resolve('/jobs')} variant="outline">Browse jobs</Button>
     </div>
   </section>
 </article>

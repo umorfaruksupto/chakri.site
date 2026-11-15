@@ -38,7 +38,6 @@ const RETIRED: readonly { prefix: string; to: string }[] = [
   { prefix: '/dictionary', to: '/jobs' },
   { prefix: '/talent', to: '/jobs' },
   { prefix: '/cli', to: '/jobs' },
-  { prefix: '/mcp', to: '/jobs' },
   { prefix: '/chatgpt', to: '/jobs' },
   { prefix: '/jobs-api', to: '/jobs' },
   { prefix: '/docs', to: '/jobs' },
