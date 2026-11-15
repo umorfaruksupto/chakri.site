@@ -368,7 +368,7 @@ func bdgovtjobClassify(j *Job, title, kind string) {
 }
 
 var (
-	bdgovtjobLowSkill     = regexp.MustCompile(`(?i)পরিচ্ছন্নতাকর্মী|ঝাড়ুদার|ঝাড়ুদার|পিয়ন|পিওন|অফিস সহায়ক|অফিস সহায়ক|এমএলএসএস|নিরাপত্তা প্রহরী|গার্ড|আনসার|দারোয়ান|দারোয়ান|ড্রাইভার|চালক|হেলপার|বাবুর্চি|বেয়ারা|শ্রমিক|লোডার|দর্জি|সেলাই অপারেটর|ডেলিভারি রাইডার|সেলসবয়|cleaner|sweeper|\bpeon\b|office assistant|mlss|security guard|\bguard\b|\bansar\b|watchman|\bdriver\b|\bhelper\b|\bcook\b|bearer|labou?rer|loader|unskilled operator|tailor|sewing operator|delivery rider|sales boy`)
+	bdgovtjobLowSkill     = regexp.MustCompile(`(?i)পরিচ্ছন্নতাকর্মী|ঝাড়ুদার|ঝাড়ুদার|পিয়ন|পিওন|অফিস সহায়ক|অফিস সহায়ক|এমএলএসএস|নিরাপত্তা প্রহরী|গার্ড|আনসার|দারোয়ান|দারোয়ান|ড্রাইভার|চালক|হেলপার|বাবুর্চি|বেয়ারা|শ্রমিক|লোডার|দর্জি|সেলাই অপারেটর|ডেলিভারি রাইডার|সেলসবয়|নৈশ প্রহরী|প্রহরী|পরিচ্ছন্নতা কর্মী|পরিচ্ছন্নকর্মী|সুইপার|ক্লিনার|ওয়ার্ড বয়|মেসেঞ্জার|ডেসপাচ রাইডার|লস্কর|(?:^|\s)(?:মালী|আয়া|কুক)(?:\s|$)|cleaner|sweeper|\bpeon\b|office assistant|mlss|security guard|\bguard\b|\bansar\b|watchman|\bdriver\b|\bhelper\b|\bcook\b|bearer|labou?rer|loader|unskilled operator|tailor|sewing operator|delivery rider|sales boy|night guard|ward boy|\bayah?\b|gardener|\bmali\b|messenger|despatch rider|dispatch rider|\blascar\b|cleaning staff|house\s?keeper|office sohayok`)
 	bdgovtjobProfessional = regexp.MustCompile(`(?i)\bengineer\b|প্রকৌশলী|ইঞ্জিনিয়ার|ইঞ্জিনিয়ার|officer|কর্মকর্তা|manager|ব্যবস্থাপক|assistant manager|সহকারী ব্যবস্থাপক|teacher|শিক্ষক|doctor|চিকিৎসক|nurse|নার্স|accountant|হিসাবরক্ষক|technician|টেকনিশিয়ান|টেকনিশিয়ান|analyst|অ্যানালিস্ট|developer|ডেভেলপার|programmer|প্রোগ্রামার|scientist|বিজ্ঞানী|supervisor|তত্ত্বাবধায়ক`)
 )
 
