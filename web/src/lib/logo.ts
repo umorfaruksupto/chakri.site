@@ -24,7 +24,10 @@ const LEGAL_WORDS = /(the|limited|ltd|plc|pvt|private|company|co|inc|corporation
 /** The same fold the seed map was built with: lower-case, corporate words and
  *  punctuation removed. */
 function nameKey(name: string): string {
-  return name.toLowerCase().replace(LEGAL_WORDS, '').replace(/[^a-z0-9]/g, '');
+  const folded = name.toLowerCase().replace(LEGAL_WORDS, '').replace(/[^a-z0-9]/g, '');
+  // A name with no Latin letters or digits (a Bangla one) folds to nothing; key it by its own
+  // text so the employer still finds its logo. cmd/enrich-bd-companies writes the same key.
+  return folded || name.trim().toLowerCase();
 }
 
 const domains = companyDomains as Record<string, string>;
@@ -44,7 +47,8 @@ export function companyDomain(name: string): string | null {
   if (!key) return null;
   const exact = domains[key] ?? EXTRA_DOMAINS[key];
   if (exact) return exact;
-  if (key.length < MIN_PREFIX) return null;
+  // Prefix matching is for Latin names only: a short Bangla prefix is shared by many bodies.
+  if (key.length < MIN_PREFIX || !/^[a-z0-9]+$/.test(key)) return null;
   let found: string | null = null;
   for (const [k, d] of Object.entries(domains)) {
     if (k.length >= MIN_PREFIX && (key.startsWith(k) || k.startsWith(key))) {

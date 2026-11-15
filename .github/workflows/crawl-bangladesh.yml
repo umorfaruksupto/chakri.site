@@ -101,3 +101,10 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           INGEST_RUN_TIMEOUT_SECONDS: "300"
         run: go run ./cmd/ingest trakstar
+      # Fill each company's website, country and sector from where its own postings live, so
+      # the site can draw its logo and tell government bodies from private employers. No
+      # model and no key: the tagline pass only runs when COMPANY_TAGLINE_MAX is set.
+      - name: Enrich companies
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: go run ./cmd/enrich-bd-companies --apply
