@@ -15,6 +15,8 @@ declare global {
       // The resolved account-section locale, synced from `user.language` and
       // path-gated to /my/** in hooks.server.ts — 'en' everywhere else.
       locale: import('#lib/locale.js').Locale;
+      // The professions with the most open postings, for the footer's Popular strip.
+      popular?: { slug: string; label: string }[];
     }
     interface PageState {
       // The application whose drawer the tracking board opened with pushState, so Back

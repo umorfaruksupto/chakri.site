@@ -50,6 +50,7 @@ import (
 	"github.com/strelov1/freehire/internal/platform/observability"
 	"github.com/strelov1/freehire/internal/platform/tokencrypt"
 	"github.com/strelov1/freehire/internal/search/embedprogress"
+	"github.com/strelov1/freehire/internal/search/pgsearch"
 	"github.com/strelov1/freehire/internal/search/search"
 	"github.com/strelov1/freehire/internal/search/suggest"
 
@@ -188,6 +189,11 @@ func runServer(cfg config.Settings) error {
 		searchClient = search.NewClient(cfg.MeiliURL, cfg.MeiliKey)
 		suggestSvc = suggest.New(suggest.NewIndex(searchClient))
 		startSuggestRefresh(ctx, suggestSvc)
+	}
+	// Without Meilisearch the job search is answered from Postgres.
+	var pgSearch *pgsearch.Searcher
+	if searchClient == nil {
+		pgSearch = pgsearch.New(pool)
 	}
 
 	// How many on-site applications one candidate may send a day. A value that is set but
@@ -395,6 +401,7 @@ func runServer(cfg config.Settings) error {
 		SemanticScoreThreshold:      semanticCfg.ScoreThreshold,
 		MailboxDomain:               cfg.MailboxDomain,
 		Search:                      searchClient,
+		PGSearch:                    pgSearch,
 		Suggest:                     suggestSvc,
 		Blob:                        blobStore,
 		TypstBin:                    cfg.TypstBin,

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
+  import { page } from '$app/state';
   import { reopen } from '#lib/consent.svelte.js';
-  import { POPULAR_COLLECTIONS } from '#lib/popularCollections.js';
   import { SOCIAL_LINKS } from '#lib/socialLinks.js';
   import { ProviderIcon } from '#lib/ui/index.js';
 
@@ -14,67 +14,25 @@
       links: [
         { label: 'চাকরি', href: resolve('/jobs') },
         { label: 'প্রতিষ্ঠান', href: resolve('/companies') },
-        { label: 'Collections', href: resolve('/collections') },
-        { label: 'Exam syllabi', href: resolve('/syllabi') },
-        { label: 'Talent Network', href: resolve('/talent') },
         { label: 'পেশা অনুযায়ী চাকরি', href: resolve('/roles') },
-        { label: 'Pricing', href: resolve('/pricing') },
-        // The glossary's only link from the app — the chip's reveal opens on
-        // interaction and the sitemap is for crawlers, so this is the one path a
-        // reader browsing the site can follow to it.
-        { label: 'Skills glossary', href: resolve('/skills') },
-        { label: 'Dictionary', href: resolve('/dictionary') },
-        { label: 'Recruiters', href: resolve('/recruiters') },
-      ],
-    },
-    {
-      title: 'Features',
-      links: [
-        { label: 'Advanced search', href: resolve('/features/advanced-search') },
-        { label: 'Inbox', href: resolve('/features/inbox') },
-        { label: 'CV tailoring', href: resolve('/features/tailor') },
-        { label: 'Application tracking', href: resolve('/features/tracking') },
-        { label: 'Notifications', href: resolve('/features/notifications') },
-        { label: 'Referrals', href: resolve('/features/referrals') },
-        { label: 'Interview buddies', href: resolve('/features/interview-buddies') },
-        { label: 'Ghost jobs', href: resolve('/features/ghost-jobs') },
+        { label: 'Exam syllabi', href: resolve('/syllabi') },
+        { label: 'Collections', href: resolve('/collections') },
       ],
     },
     {
       title: 'Resources',
       links: [
         { label: 'How it works', href: resolve('/how-it-works') },
-        { label: 'Discussions', href: resolve('/discussions') },
         { label: 'Blog', href: resolve('/blog') },
         { label: 'Insights', href: resolve('/insights') },
-        { label: 'Hiring signal', href: resolve('/insights/companies') },
-        { label: 'Trends', href: resolve('/trends') },
-        { label: 'For AI agents', href: resolve('/agents') },
-        // Beside For AI agents: the page is where an agent's author learns that search
-        // can rank by meaning, and how much of the catalogue that covers.
-        { label: 'Semantic search', href: resolve('/semantic-search') },
-        { label: 'MCP', href: resolve('/mcp') },
-        { label: 'CLI', href: resolve('/cli') },
-        { label: 'ChatGPT', href: resolve('/chatgpt') },
         { label: 'API docs', href: resolve('/docs/api') },
-        { label: 'Jobs API', href: resolve('/jobs-api') },
       ],
     },
     {
       title: 'Company',
       links: [
         { label: 'About', href: resolve('/about') },
-        { label: 'Open', href: resolve('/open') },
-        { label: 'For companies', href: resolve('/for-companies') },
-        { label: 'Contribute', href: resolve('/contribute') },
-        // Next to Contribute rather than under Resources: the two are one thought —
-        // here is how to help, and here is everyone who did.
-        { label: 'Contributors', href: resolve('/contributors') },
-        { label: 'Submit a job', href: resolve('/submit') },
-        // Next to Status rather than under Resources: the two answer neighbouring
-        // questions — where the jobs come from, and whether we are still reading them.
         { label: 'চাকরির উৎস', href: resolve('/sources') },
-        { label: 'Status', href: resolve('/status') },
         { label: 'Support', href: resolve('/support') },
         { label: 'Privacy', href: resolve('/privacy') },
         { label: 'Terms', href: resolve('/terms') },
@@ -85,16 +43,15 @@
 
   // Remaining social links are shared with the /signin brand panel.
 
-  // A strip below the four groups rather than a fifth column: the grid is
-  // sm:grid-cols-4, and ten links would not fit one anyway. Kept out of `groups`
-  // because these are collection landing pages, not site navigation — and because
-  // it is the one place every page links them from (see #lib/popularCollections).
-  const popular = POPULAR_COLLECTIONS;
+  // A strip below the groups rather than another column. It lists the professions with
+  // the most open postings right now, read from the live catalogue by the root layout
+  // (see #lib/server/popularRoles) — never a hand-kept list.
+  const popular = $derived(page.data.popular ?? []);
 
   const year = new Date().getFullYear();
 
   // Compact: the account shell (/my/*) is an app-like surface with its own sidebar
-  // nav, so the four link columns, the popular-collections strip
+  // nav, so the link columns, the popular-professions strip
   // below are marketing chrome that doesn't belong there — only the
   // bottom bar (copyright, cookie settings, remaining social links, open-source note) still
   // applies. Full-bleed account routes (/my/assistant/*, /tailor/*) render no
@@ -105,7 +62,7 @@
 <footer class="border-t border-border">
   {#if !compact}
     <div class="mx-auto max-w-6xl px-4 py-8 sm:py-12">
-      <div class="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4 sm:gap-6">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3 sm:gap-6">
         <!-- Navigation groups. Each is a named landmark (aria-label) so screen readers
              get a title without adding headings to the page outline. -->
         {#each groups as group (group.title)}
@@ -132,15 +89,15 @@
       <!-- Popular collections. Real <a href> in the server-rendered HTML: crawlers
            discover links by parsing markup, and these landing pages had none from the
            homepage at all. -->
-      <nav class="mt-8 border-t border-border pt-6" aria-label="Popular collections">
+      <nav class="mt-8 border-t border-border pt-6" aria-label="Popular professions" hidden={popular.length === 0}>
         <p class="text-xs font-medium uppercase tracking-wider text-muted-foreground">Popular</p>
         <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-          {#each popular as collection (collection.slug)}
+          {#each popular as role (role.slug)}
             <li>
-              <a href={resolve('/collections/[slug]', { slug: collection.slug })}
+              <a href={resolve('/roles/[category]', { category: role.slug })}
                 class="text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
-                {collection.title}
+                {role.label}
               </a>
             </li>
           {/each}

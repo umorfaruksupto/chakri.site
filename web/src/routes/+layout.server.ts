@@ -2,6 +2,7 @@ import { ApiError } from '#lib/api.js';
 import { hasSessionCookie } from '#lib/authCookie.js';
 import { isTranslatedLocale, LOCALE_COOKIE } from '#lib/locale.js';
 import { serverApi } from '#lib/server/api.js';
+import { loadPopularRoles } from '#lib/server/popularRoles.js';
 import type { LayoutServerLoad } from './$types';
 
 // Resolve the current user once per full load, forwarding the request's session
@@ -13,11 +14,16 @@ import type { LayoutServerLoad } from './$types';
 // A request with no session cookie skips the call: it would 401 and render
 // signed-out chrome anyway, and anonymous traffic is most of ours (see
 // #lib/authCookie for why the test is for THIS cookie, not for any cookie).
-const SIGNED_OUT = { user: null, locale: 'en' as const };
+const signedOut = (popular: Awaited<ReturnType<typeof loadPopularRoles>>) => ({
+  user: null,
+  locale: 'en' as const,
+  popular,
+});
 
 export const load: LayoutServerLoad = async ({ fetch, request, cookies, url, locals }) => {
   const cookie = request.headers.get('cookie');
-  if (!hasSessionCookie(cookie)) return SIGNED_OUT;
+  const popular = await loadPopularRoles(serverApi(fetch));
+  if (!hasSessionCookie(cookie)) return signedOut(popular);
   try {
     const user = await serverApi(fetch, cookie).me();
     // Gated exactly like hooks.server.ts's own path check — `page.data.locale`
@@ -46,10 +52,10 @@ export const load: LayoutServerLoad = async ({ fetch, request, cookies, url, loc
       sameSite: 'lax',
       maxAge: 60 * 60 * 24 * 365,
     });
-    return { user, locale };
+    return { user, locale, popular };
   } catch (e) {
-    if (e instanceof ApiError) return SIGNED_OUT;
+    if (e instanceof ApiError) return signedOut(popular);
     // A non-API failure (network/parse) shouldn't 500 the whole site over chrome.
-    return SIGNED_OUT;
+    return signedOut(popular);
   }
 };

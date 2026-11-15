@@ -80,6 +80,7 @@ import (
 	"github.com/strelov1/freehire/internal/platform/llm"
 	"github.com/strelov1/freehire/internal/platform/tokencrypt"
 	"github.com/strelov1/freehire/internal/search/embedprogress"
+	"github.com/strelov1/freehire/internal/search/pgsearch"
 	"github.com/strelov1/freehire/internal/search/search"
 	"github.com/strelov1/freehire/internal/search/suggest"
 )
@@ -377,6 +378,9 @@ type Config struct {
 	AppleNative             *appleauth.Client
 	AppleGrantKeys          *appleauth.KeyRing
 	Search                  *search.Client
+	// PGSearch answers the job search and its facet counts from Postgres when no
+	// Meilisearch is configured. Nil leaves those endpoints unconfigured (503).
+	PGSearch *pgsearch.Searcher
 	// Suggest answers the search box's completions from the dictionary index
 	// (cmd/build-suggestions writes it). Nil disables /suggest with a 503, the same
 	// shape as an unconfigured search — the rest of the site is unaffected, and the
@@ -746,6 +750,9 @@ func Register(app *fiber.App, cfg Config) {
 		sitemapJobs = cfg.Search
 		sitemapCompanies = companySitemapIndex{c: cfg.Search}
 		sitemapFreshJobs = cfg.Search
+	} else if cfg.PGSearch != nil {
+		jobSearch = cfg.PGSearch
+		facets = cfg.PGSearch
 	}
 	sitemapH := newSitemapHandlers(sitemapJobs, sitemapCompanies, sitemapFreshJobs)
 	// One opt-in semantic search for both agent surfaces, so OJCP and /agent/jobs/search

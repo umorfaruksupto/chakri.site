@@ -27,9 +27,9 @@ describe('Footer compact mode', () => {
     const guardAt = SOURCE.lastIndexOf('{#if !compact}', groupsAt);
     expect(guardAt, 'expected an {#if !compact} guard before the link groups').toBeGreaterThan(-1);
 
-    const popularAt = SOURCE.indexOf('{#each popular as collection');
-    expect(popularAt, 'expected the popular collections to be rendered').toBeGreaterThan(-1);
-    expect(GUARD_END, 'expected the {#if !compact} guard to still be open at the popular collections').toBeGreaterThan(popularAt);
+    const popularAt = SOURCE.indexOf('{#each popular as role');
+    expect(popularAt, 'expected the popular professions to be rendered').toBeGreaterThan(-1);
+    expect(GUARD_END, 'expected the {#if !compact} guard to still be open at the popular professions').toBeGreaterThan(popularAt);
   });
 
   it('still renders the bottom bar (copyright, cookie settings, social, open-source note) unconditionally', () => {
@@ -54,14 +54,11 @@ describe('Footer external links', () => {
     expect(SOURCE).not.toMatch(/apps\.apple\.com|chromewebstore\.google\.com|addons\.mozilla\.org/);
   });
 
-  it('links Dictionary immediately after Skills glossary', () => {
-    const skills = SOURCE.indexOf("label: 'Skills glossary'");
-    const dictionary = SOURCE.indexOf("label: 'Dictionary'");
-    const recruiters = SOURCE.indexOf("label: 'Recruiters'");
-    expect(skills).toBeGreaterThan(-1);
-    expect(dictionary).toBeGreaterThan(skills);
-    expect(recruiters).toBeGreaterThan(dictionary);
-    expect(SOURCE.slice(dictionary, recruiters)).toContain("resolve('/dictionary')");
+  it('keeps the link groups short and takes Popular from live data, not a fixed list', () => {
+    const labels = [...SOURCE.matchAll(/label: '([^']+)'/g)].length;
+    expect(labels, 'footer link groups should stay short').toBeLessThanOrEqual(16);
+    expect(SOURCE).toContain('page.data.popular');
+    expect(SOURCE).not.toContain('POPULAR_COLLECTIONS');
   });
 
   it('has no GitHub, LinkedIn, or Discord social destination', () => {
