@@ -86,8 +86,8 @@
       <div class="mt-5 flex items-start gap-2 rounded-lg border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
         <Lock class="mt-0.5 size-3.5 shrink-0" />
         <span>
-          Read-only Gmail scope, only mail from recruiting platforms is fetched, and it's all
-          open source — you can read exactly what runs.
+          Read-only Gmail scope, only mail from recruiting platforms is fetched, and we only read
+          what those recruiting emails need.
         </span>
       </div>
     </div>

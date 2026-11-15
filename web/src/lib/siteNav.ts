@@ -19,7 +19,9 @@ import {
   Compass,
   Info,
   Layers,
+  Map as MapIcon,
   Radar,
+  UserPlus,
   Wand,
 } from '@lucide/svelte';
 import type { LucideIcon } from '@lucide/svelte';
@@ -42,7 +44,10 @@ export const NAV = {
   syllabi: { href: '/syllabi', label: 'Syllabi', icon: BookOpen },
   companies: { href: '/companies', label: 'প্রতিষ্ঠান', icon: Building2 },
   collections: { href: '/collections', label: 'চাকরির বিভাগ', icon: Layers },
+  map: { href: '/map', label: 'মানচিত্র', icon: MapIcon },
   talent: { href: '/talent', label: 'Talent Network', icon: Radar },
+
+  hire: { href: '/hire', label: 'Hire', icon: UserPlus },
 
   // What this is and how it works — what a first-time visitor reads.
   howItWorks: { href: '/how-it-works', label: 'যেভাবে কাজ করে', icon: Compass },
@@ -75,7 +80,7 @@ export const HEADER_LINKS = [
   NAV.jobs,
   NAV.companies,
   NAV.collections,
+  NAV.map,
   NAV.syllabi,
   NAV.howItWorks,
-  NAV.talent,
 ] as const;

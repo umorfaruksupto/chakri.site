@@ -10,7 +10,7 @@ export const RECRUITERS_FAQ: FaqItem[] = [
   {
     question: 'What does it cost to post a job?',
     answer:
-      'Nothing. Chakri.site is an open-source, non-commercial aggregator — no fees, no paywall, no upsell, and no paid placement. A submitted role sits in the same catalogue, ranked the same way, as one crawled from a company board.',
+      'Nothing. Chakri.site is a free, non-commercial aggregator — no fees, no paywall, no upsell, and no paid placement. A submitted role sits in the same catalogue, ranked the same way, as one crawled from a company board.',
   },
   {
     question: 'Do I need an account to submit?',

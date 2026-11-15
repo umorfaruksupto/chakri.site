@@ -23,7 +23,7 @@
     {
       n: '04',
       title: 'Open, so you can check.',
-      body: "Chakri.site is open source and free to fork. You don't have to take our word that there's no catch — the code is right there. Transparency is how we keep the other promises honest.",
+      body: "Chakri.site is free. There is no fee, no paywall and no paid placement, so what you see is ranked the same way for everyone.",
     },
     {
       n: '05',

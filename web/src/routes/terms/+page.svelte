@@ -14,7 +14,7 @@
 
 <Seo
   title="Terms of Service — Chakri.site"
-  description="The terms for using Chakri.site, the open-source IT job aggregator: your account, acceptable use, job listings, AI features, and liability."
+  description="The terms for using Chakri.site, the free Bangladesh job aggregator: your account, acceptable use, job listings, AI features, and liability."
   {canonical}
 />
 
@@ -32,7 +32,7 @@
       Chakri.site (<a
         href="https://freehire.me"
         class="font-medium text-foreground underline-offset-4 hover:underline">freehire.me</a
-      >), including our mobile app, is a free, open-source IT job aggregator. By using it, you
+      >), including our mobile app, is a free Bangladesh job aggregator. By using it, you
       agree to these terms.
     </p>
 

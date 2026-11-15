@@ -164,7 +164,7 @@
        underline for hover affordance instead of a color fade — this pair has no
        contrast headroom left to dim. -->
   <div class="flex items-center gap-3 text-xs text-brand-foreground">
-    <span>Open source</span>
+    <span>Free</span>
     {#each otherSocials as social (social.provider)}
       <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external profile URL opened in a new tab; not an internal route -->
       <a href={social.href}

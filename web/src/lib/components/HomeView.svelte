@@ -29,7 +29,7 @@
     { value: compact(stats.jobs, '3.3M+'), label: 'unique jobs' },
     { value: compact(stats.companies, '290K+'), label: 'companies' },
     { value: stats.sources == null ? '220+' : String(stats.sources), label: 'sources' },
-    { value: '100%', label: 'open source' },
+    { value: '100%', label: 'free' },
   ]);
 
   // "Straight from the source" — the value prop that separates Chakri.site from an
@@ -172,7 +172,7 @@
   <section class="grid-bg relative -mx-4 px-4 pb-16 pt-14 sm:pt-20">
     <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
       <div>
-        <SectionLabel text="open-source · free &amp; transparent" class="reveal" style="--d:0ms" />
+        <SectionLabel text="free &amp; transparent" class="reveal" style="--d:0ms" />
 
         <h1
           class="reveal mt-6 max-w-2xl text-balance text-5xl font-semibold leading-[0.95] tracking-tighter sm:text-7xl"
@@ -390,20 +390,6 @@
       <div class="mt-8 flex flex-wrap gap-3">
         <Button href={resolve('/mcp')} variant="primary" size="lg">Connect your assistant</Button>
       </div>
-    </div>
-  </section>
-
-  <!-- Open source / contribute. -->
-  <section class="border-t border-border py-16 sm:py-20">
-    <SectionLabel text="open source" />
-    <div class="mt-6">
-      <h2 class="max-w-md text-3xl font-semibold tracking-tight sm:text-4xl">
-        Built in the open. Add your own source.
-      </h2>
-      <p class="mt-5 max-w-md leading-relaxed text-muted-foreground">
-        Missing a company or source? Open an issue and we'll add it. A new ATS platform is one adapter. The
-        backend is Go, the frontend is Svelte, the license is MIT — issues and pull requests welcome.
-      </p>
     </div>
   </section>
 

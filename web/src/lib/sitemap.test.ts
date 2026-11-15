@@ -10,9 +10,9 @@ import {
 } from './sitemap';
 
 describe('sitemap static paths', () => {
-  it('includes the collections hub and the for-companies page', () => {
+  it('includes the collections hub and the hire page', () => {
     expect(STATIC_PATHS).toContain('/collections');
-    expect(STATIC_PATHS).toContain('/for-companies');
+    expect(STATIC_PATHS).toContain('/hire');
   });
 
   // Indexable pages that the job feed does not link to, so nothing but the sitemap

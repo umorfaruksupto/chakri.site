@@ -7,7 +7,7 @@
   const benefits = [
     {
       title: 'Free forever',
-      body: 'Chakri.site is an open-source, non-commercial aggregator. Posting a job costs nothing — no fees, no paywall, no upsell.',
+      body: 'Chakri.site is a free, non-commercial aggregator. Posting a job costs nothing — no fees, no paywall, no upsell.',
     },
     {
       title: 'Reviewed, not spammed',
@@ -37,7 +37,7 @@
     </h1>
     <p class="max-w-xl text-lg leading-relaxed text-muted-foreground">
       Submit a vacancy to Chakri.site and, once a moderator approves it, it joins one clean, searchable
-      feed of tech jobs — free, open-source, no fees.
+      feed of tech jobs — free, no fees.
     </p>
     <div class="flex flex-wrap items-center gap-3">
       <Button href="/submit" variant="primary" size="lg">Submit a job</Button>

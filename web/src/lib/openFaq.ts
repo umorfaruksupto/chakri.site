@@ -36,6 +36,6 @@ export const OPEN_FAQ: FaqItem[] = [
   {
     question: 'Why publish all of this?',
     answer:
-      'Chakri.site is free and open source, so the numbers behind its claims should be checkable rather than asserted. Any figure quoted elsewhere on the site — or by an AI assistant citing Chakri.site — should reconcile with this page, the live source rather than a rounded snapshot.',
+      'Chakri.site is free, so the numbers behind its claims should be checkable rather than asserted. Any figure quoted elsewhere on the site — or by an AI assistant citing Chakri.site — should reconcile with this page, the live source rather than a rounded snapshot.',
   },
 ];

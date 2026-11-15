@@ -11,12 +11,12 @@ export const HOME_FAQ: FaqItem[] = [
   {
     question: 'What is Chakri.site?',
     answer:
-      'Chakri.site is a free, open-source IT job aggregator. It pulls tech job postings straight from company career boards — Greenhouse, Lever, Ashby, Teamtailor and more — removes duplicates, and tags each role with its stack, seniority, salary and location, so you search jobs, not job boards.',
+      'Chakri.site is a free Bangladesh job aggregator. It pulls tech job postings straight from company career boards — Greenhouse, Lever, Ashby, Teamtailor and more — removes duplicates, and tags each role with its stack, seniority, salary and location, so you search jobs, not job boards.',
   },
   {
     question: 'Is Chakri.site free to use?',
     answer:
-      'Yes. Chakri.site is completely free and open source under the MIT license. There are no paywalls, no sponsored listings, and no résumé harvesting — it works for job seekers, not recruiters.',
+      'Yes. Chakri.site is completely free. There are no paywalls, no sponsored listings, and no résumé harvesting — it works for job seekers, not recruiters.',
   },
   {
     question: 'Where do the job listings come from?',
@@ -26,7 +26,7 @@ export const HOME_FAQ: FaqItem[] = [
   {
     question: 'How is Chakri.site different from other job boards?',
     answer:
-      'Unlike traditional job boards, Chakri.site sources jobs directly from company career pages instead of paid listings. There are no sponsored posts and no paywalls, and because it is open source, anyone can add a new company or ATS source.',
+      'Unlike traditional job boards, Chakri.site sources jobs directly from company career pages instead of paid listings. There are no sponsored posts and no paywalls.',
   },
   {
     question: 'Can I use Chakri.site from the command line or with AI agents?',

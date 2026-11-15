@@ -191,10 +191,6 @@
   let catalogCounts = $state.raw<FacetCounts | null>(null);
   // Facet counts cannot apply the former-employer constraint.
   const counts = $derived(filters.value.formerEmployers ? null : catalogCounts);
-  // The map dialog reads and writes `filters` itself, so a click on the map narrows the
-  // list behind it. Its module (the land outline among it) loads on the first open only.
-  let mapOpen = $state(false);
-  let mapLoaded = $state(false);
 
   // The role distribution the header's suggestions are ranked and filtered by. A scope
   // of its own, deliberately: `counts` above is scoped by the text query, and a
@@ -796,17 +792,7 @@
 
 <!-- Opens the current search on a world map, over the list rather than instead of it. -->
 {#snippet mapButton()}
-  <Button
-    variant="outline"
-    size="sm"
-    disabled={filters.value.formerEmployers}
-    title={filters.value.formerEmployers ? 'Turn off Hiring again to explore the map' : undefined}
-    aria-label="Map"
-    onclick={() => {
-      mapLoaded = true;
-      mapOpen = true;
-    }}
-  >
+  <Button variant="outline" size="sm" href={resolve('/map')} aria-label="Map">
     <MapIcon class="size-4" />
     <span class="hidden sm:inline">Map</span>
   </Button>
@@ -1006,12 +992,6 @@
   >
     <Layers class="size-4 shrink-0" />
   </button>
-{/if}
-
-{#if standalone && mapLoaded && !filters.value.formerEmployers}
-  {#await import('./map/JobsMapDialog.svelte') then { default: JobsMapDialog }}
-    <JobsMapDialog bind:open={mapOpen} store={filters} />
-  {/await}
 {/if}
 
 <!-- Undo affordance for the hide gesture. Keyed by slug so hiding a second job while

@@ -3,8 +3,8 @@
 //
 // To bring a feature back: delete its prefix here and from DISABLED_NAV_HREFS in accountNav.ts.
 
-// Hiring (posting vacancies, employer accounts) lives on our other platform.
-const HIRING = "https://chakri.ai/hiriing";
+// Hiring (posting vacancies, employer accounts) goes through the /hire chooser: chakri.ai or a request form.
+const HIRING = "/hire";
 
 const RETIRED: readonly { prefix: string; to: string }[] = [
   { prefix: "/for-companies", to: HIRING },

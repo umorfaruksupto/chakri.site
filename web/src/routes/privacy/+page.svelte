@@ -17,7 +17,7 @@
 
 <Seo
   title="Privacy Policy — Chakri.site"
-  description="How Chakri.site, the open-source IT job aggregator, collects, uses, and stores your data: accounts, job tracking, CV analysis, cookies, and third-party services."
+  description="How Chakri.site, the free Bangladesh job aggregator, collects, uses, and stores your data: accounts, job tracking, CV analysis, cookies, and third-party services."
   {canonical}
 />
 
@@ -35,7 +35,7 @@
       Chakri.site (<a
         href="https://freehire.me"
         class="font-medium text-foreground underline-offset-4 hover:underline">freehire.me</a
-      >) is a free, open-source IT job aggregator. This policy explains what data we collect, why,
+      >) is a free Bangladesh job aggregator. This policy explains what data we collect, why,
       and who we share it with. We collect only what the product needs to work, and we never sell
       your data.
     </p>
@@ -325,7 +325,7 @@
         >, on
         <a href={telegramUrl} class="font-medium text-foreground underline-offset-4 hover:underline"
           >Telegram</a
-        >. As an open-source project, our data handling follows the published policy and terms.
+        >. Our data handling follows the published policy and terms.
       </p>
     </section>
   </div>

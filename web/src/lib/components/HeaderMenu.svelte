@@ -270,7 +270,7 @@
              the drawer via sm:hidden rather than removed — the mobile drawer's
              markup is otherwise unchanged. The account entry is the same
              WorkspaceSwitcher HeaderProfileMenu's desktop panel renders, so a phone and a
-             laptop offer the same way into each workspace. "Submit a job" below is a create action, split off from the
+             laptop offer the same way into each workspace. "Hire" below is a create action, split off from the
              "My submissions" reading item it used to sit next to. -->
         <div class="sm:hidden">
           {#if isAuthenticated()}
@@ -278,9 +278,9 @@
 
             <!-- Create/action items, split off from the account reading items above. -->
             <div class="my-1 h-px bg-border"></div>
-            <a href={resolve('/submit')} role="menuitem" onclick={() => (open = false)} class={linkClass('/submit')}>
+            <a href={resolve('/hire')} role="menuitem" onclick={() => (open = false)} class={linkClass('/hire')}>
               <SquarePlus class="size-4 shrink-0" />
-              Submit a job
+              Hire
             </a>
             {#if isModerator}
               <a

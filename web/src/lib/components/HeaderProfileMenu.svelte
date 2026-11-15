@@ -113,9 +113,9 @@
         <WorkspaceSwitcher rowClass={rowBase} onselect={() => (open = false)} />
 
         <div class="my-1 h-px shrink-0 bg-border"></div>
-        <a href={resolve('/submit')} role="menuitem" onclick={() => (open = false)} class={rowBase}>
+        <a href={resolve('/hire')} role="menuitem" onclick={() => (open = false)} class={rowBase}>
           <SquarePlus class="size-4 shrink-0" />
-          Submit a job
+          Hire
         </a>
         {#if isModerator}
           <a href={resolve('/moderation')} role="menuitem" onclick={() => (open = false)} class={rowBase}>

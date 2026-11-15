@@ -117,7 +117,8 @@ export const STATIC_PATHS = [
   // read, so offering crawlers a path to one is offering a path to a page we cannot
   // promise resolves.
   '/talent',
-  '/for-companies',
+  '/hire',
+  '/map',
   '/features/inbox',
   '/features/referrals',
   '/features/interview-buddies',
