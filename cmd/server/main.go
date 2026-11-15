@@ -185,7 +185,9 @@ func runServer(cfg config.Settings) error {
 	// recognition set — the phrases a visitor may have already typed — which is why it
 	// is a long-lived object here rather than something built per request.
 	var suggestSvc *suggest.Service
-	if cfg.MeiliKey != "" {
+	// Postgres answers the search unless Meilisearch is asked for by name, so a MEILI_*
+	// value left in the environment cannot switch an unreachable engine back on.
+	if cfg.MeiliKey != "" && os.Getenv("SEARCH_BACKEND") == "meili" {
 		searchClient = search.NewClient(cfg.MeiliURL, cfg.MeiliKey)
 		suggestSvc = suggest.New(suggest.NewIndex(searchClient))
 		startSuggestRefresh(ctx, suggestSvc)
