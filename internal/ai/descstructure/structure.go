@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"html"
+	"net/url"
 	"regexp"
 	"strings"
 	"unicode"
@@ -20,7 +21,7 @@ import (
 // Version stamps jobs.description_structured_version. Bump it when the prompt, the shape or
 // the validation changes in a way that should re-process the catalogue: the worker picks every
 // row whose stamp is below it. 0 is reserved for "never structured".
-const Version = 2
+const Version = 3
 
 // Section kinds. The set is closed so the page can order and label sections deterministically
 // and so an unrecognised model label cannot reach the wire shape; anything outside it is
@@ -210,7 +211,7 @@ func (s Structured) Validate(source string) error {
 			if utf8.RuneCountInString(item) > maxItemRunes {
 				return fmt.Errorf("section %d: item over %d runes", i, maxItemRunes)
 			}
-			if err := grounded(item, srcWords, srcLower); err != nil {
+			if err := grounded(groundedPart(sec.Kind, item), srcWords, srcLower); err != nil {
 				return fmt.Errorf("section %d: %w", i, err)
 			}
 			outRunes += utf8.RuneCountInString(item)
@@ -226,10 +227,24 @@ func (s Structured) Validate(source string) error {
 	return nil
 }
 
+// groundedPart is the part of an item that must come from the source. A key_facts bullet reads
+// "Label: value": the label is the typesetter's own plain-language caption ("Salary", "Job
+// type") and is rarely a word the posting uses, so only the value is held to the source.
+func groundedPart(kind, item string) string {
+	if kind != KindKeyFacts {
+		return item
+	}
+	if i := strings.IndexAny(item, ":："); i >= 0 {
+		return item[i+1:]
+	}
+	return item
+}
+
 // grounded checks one item against the source.
 func grounded(item string, srcWords map[string]struct{}, srcLower string) error {
 	for _, u := range reURL.FindAllString(item, -1) {
-		if !strings.Contains(srcLower, strings.ToLower(strings.TrimRight(u, ".,;:"))) {
+		u = strings.ToLower(strings.TrimRight(u, ".,;:"))
+		if !strings.Contains(srcLower, u) && !strings.Contains(unescapeURLText(srcLower), unescapeURLText(u)) {
 			return fmt.Errorf("url %q not in source", u)
 		}
 	}
@@ -259,6 +274,25 @@ func grounded(item string, srcWords map[string]struct{}, srcLower string) error 
 	return nil
 }
 
+// unescapeURLText decodes %XX escapes so a link the model wrote readably still matches the
+// same link stored percent-encoded in the source, and the reverse. Text that is not valid
+// escaping is returned unchanged.
+func unescapeURLText(s string) string {
+	if d, err := url.PathUnescape(s); err == nil {
+		return d
+	}
+	return s
+}
+
+// asciiDigit folds Bengali digits to ASCII so "২২" in the source and "22" in the output are
+// the same number. Every other rune is returned unchanged.
+func asciiDigit(r rune) rune {
+	if r >= '০' && r <= '৯' {
+		return '0' + (r - '০')
+	}
+	return r
+}
+
 func hasDigit(w string) bool {
 	for _, r := range w {
 		if unicode.IsDigit(r) {
@@ -271,7 +305,7 @@ func hasDigit(w string) bool {
 // words splits text into lowercase letter/digit runs. Marks stay attached (Bangla vowel signs
 // are combining marks), and a one-rune token is dropped as too weak to prove anything.
 func words(s string) []string {
-	f := strings.FieldsFunc(strings.ToLower(s), func(r rune) bool {
+	f := strings.FieldsFunc(strings.Map(asciiDigit, strings.ToLower(s)), func(r rune) bool {
 		return !unicode.IsLetter(r) && !unicode.IsDigit(r) && !unicode.IsMark(r)
 	})
 	out := f[:0]

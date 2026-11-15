@@ -138,3 +138,38 @@ func TestKeyFactsKindSurvivesSanitizeAndValidate(t *testing.T) {
 		t.Fatalf("Validate: %v", err)
 	}
 }
+
+func TestValidateGroundsKeyFactValuesNotLabels(t *testing.T) {
+	src := "পদের নাম: প্রভাষক\nবেতন: গ্রেড-০৩\nআবেদনের শেষ তারিখ ২২ নভেম্বর"
+	s := Structured{Sections: []Section{{Kind: KindKeyFacts, Heading: "মূল তথ্য", Bullets: []string{
+		"Job Type: প্রভাষক", "Deadline: 22 নভেম্বর",
+	}}}}
+	if err := s.Validate(src); err != nil {
+		t.Fatalf("key fact with an English label over a Bangla source should pass: %v", err)
+	}
+	bad := Structured{Sections: []Section{{Kind: KindKeyFacts, Heading: "মূল তথ্য", Bullets: []string{"Deadline: 30 নভেম্বর"}}}}
+	if err := bad.Validate(src); err == nil {
+		t.Fatal("a number absent from the source must still be rejected")
+	}
+}
+
+func TestValidateAcceptsDecodedURL(t *testing.T) {
+	src := "Apply at https://ku.ac.bd/files/%E0%A6%85.pdf before the deadline today please"
+	s := Structured{Sections: []Section{{Kind: KindHowToApply, Heading: "How to apply", Paragraphs: []string{"Apply at https://ku.ac.bd/files/অ.pdf before the deadline today"}}}}
+	if err := s.Validate(src); err != nil {
+		t.Fatalf("a percent-decoded link should match its encoded source: %v", err)
+	}
+}
+
+func TestMaskAndRestoreLinks(t *testing.T) {
+	text := "Apply: https://x.bd/a%20b.pdf, or see https://y.bd/z."
+	masked, links := maskLinks(text)
+	if strings.Contains(masked, "https://") || len(links) != 2 {
+		t.Fatalf("links not masked: %q %v", masked, links)
+	}
+	s := Structured{Sections: []Section{{Kind: KindHowToApply, Heading: "h", Bullets: []string{"Go to [[LINK1]]", "Also [[LINK2]]"}}}}
+	s.restoreLinks(links)
+	if s.Sections[0].Bullets[0] != "Go to https://x.bd/a%20b.pdf" || s.Sections[0].Bullets[1] != "Also https://y.bd/z" {
+		t.Fatalf("restore wrong: %v", s.Sections[0].Bullets)
+	}
+}
