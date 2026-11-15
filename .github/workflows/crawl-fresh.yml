@@ -1,0 +1,56 @@
+name: crawl-fresh
+
+# Fast feeds every 5 minutes so a new circular reaches the site within minutes, not hours.
+# Same setup as crawl-bdgovtjob: repository secret DATABASE_URL (Supabase SESSION POOLER string).
+# Optional secrets LLM_BASE_URL / LLM_API_KEY / LLM_MODEL turn on the readable-sections pass for
+# the newly added jobs; without them that step is skipped. GitHub may delay a */5 schedule under
+# load, and on a private repository this uses Actions minutes (about 2 per run).
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+# A run still going when the next is due makes the next one wait, never stack.
+concurrency:
+  group: crawl-fresh
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+      - name: Crawl the fast feed (bdgovtjob)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          INGEST_RUN_TIMEOUT_SECONDS: "240"
+          INGEST_SWEEP_RESERVE_SECONDS: "30"
+        run: go run ./cmd/ingest bdgovtjob --ignore-quiet
+      - name: Update company job counts
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: go run ./cmd/recount-companies
+      - name: Make new job descriptions readable
+        # A failure here must not fail the crawl: the job is already published with its raw text.
+        continue-on-error: true
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          STRUCTURE_MAX_PER_RUN: "10"
+          STRUCTURE_CONCURRENCY: "1"
+        run: |
+          if [ -z "$LLM_API_KEY" ]; then echo "LLM secrets not set; skipping"; exit 0; fi
+          go run ./cmd/structure-descriptions
