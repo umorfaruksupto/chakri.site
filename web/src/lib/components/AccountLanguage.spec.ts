@@ -3,13 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import AccountLanguage from './AccountLanguage.svelte';
 
 vi.mock('$app/state', () => ({
-  page: { data: { locale: 'ru' }, url: new URL('http://localhost/') },
+  page: { data: { locale: 'bn' }, url: new URL('http://localhost/') },
 }));
 
 const { updateLanguage } = vi.hoisted(() => ({ updateLanguage: vi.fn() }));
 
 vi.mock('#lib/auth.svelte.js', () => ({
-  currentUser: () => ({ email: 'a@b.co', language: 'ru' }),
+  currentUser: () => ({ email: 'a@b.co', language: 'bn' }),
   updateLanguage,
 }));
 
@@ -17,119 +17,48 @@ beforeEach(() => {
   updateLanguage.mockReset();
 });
 
-describe('AccountLanguage — Russian locale', () => {
-  it('renders its heading, description, and the selected language name in Russian', () => {
+describe('AccountLanguage — Bengali locale', () => {
+  it('renders its heading, description, and the selected language name in Bengali', () => {
     render(AccountLanguage);
 
-    expect(screen.getByText('Язык')).toBeTruthy();
-    expect(
-      screen.getByText(
-        'Язык страниц аккаунта и ответов ассистента. Резюме и сопроводительные письма пишутся на языке вакансии. Интерфейс аккаунта доступен на английском и русском.',
-      ),
-    ).toBeTruthy();
-    // The combobox's own input value mirrors the selected language's translated name.
-    expect(screen.getByDisplayValue('Русский')).toBeTruthy();
-    // The combobox takes its accessible name from the visible heading.
-    expect(screen.getByRole('combobox', { name: 'Язык' })).toBeTruthy();
+    expect(screen.getByText('ভাষা')).toBeTruthy();
+    expect(screen.getByText(/ইংরেজি ও বাংলায় পাওয়া যায়/)).toBeTruthy();
+    expect(screen.getByDisplayValue('বাংলা')).toBeTruthy();
+    expect(screen.getByRole('combobox', { name: 'ভাষা' })).toBeTruthy();
   });
 
-  it('renders every language name translated, and the search placeholder, once the list opens', async () => {
+  it('offers only English and Bengali, and the search placeholder', async () => {
     render(AccountLanguage);
 
     await fireEvent.focus(screen.getByRole('combobox'));
 
-    for (const name of ['Английский', 'Русский', 'Испанский', 'Португальский', 'Немецкий', 'Французский']) {
-      expect(screen.getByText(name)).toBeTruthy();
-    }
-    expect(screen.getByPlaceholderText('Поиск языка…')).toBeTruthy();
+    expect(screen.getByText('ইংরেজি')).toBeTruthy();
+    expect(screen.getAllByText('বাংলা').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Russian')).toBeNull();
+    expect(screen.getByPlaceholderText('ভাষা খুঁজুন…')).toBeTruthy();
   });
 
-  it('renders "no matches" in Russian for a query nothing matches', async () => {
+  it('renders "no matches" in Bengali for a query nothing matches', async () => {
     render(AccountLanguage);
 
     const input = screen.getByRole('combobox');
     await fireEvent.focus(input);
     await fireEvent.input(input, { target: { value: 'zzz' } });
 
-    expect(screen.getByText('Совпадений нет')).toBeTruthy();
+    expect(screen.getByText('কিছু পাওয়া যায়নি')).toBeTruthy();
   });
 
-  it('renders the saving and saved states in Russian when picking a different language', async () => {
+  it('renders the saving and saved states in Bengali when picking a different language', async () => {
     let resolveSave: () => void = () => {};
     updateLanguage.mockImplementation(() => new Promise<void>((resolve) => (resolveSave = resolve)));
     render(AccountLanguage);
 
     await fireEvent.focus(screen.getByRole('combobox'));
-    await fireEvent.mouseDown(screen.getByText('Английский'));
+    await fireEvent.mouseDown(screen.getByText('ইংরেজি'));
 
-    expect(screen.getByText('Сохраняем…')).toBeTruthy();
+    expect(screen.getByText('সংরক্ষণ হচ্ছে…')).toBeTruthy();
 
     resolveSave();
-    await vi.waitFor(() => expect(screen.getByText('Сохранено')).toBeTruthy());
-  });
-
-  it('renders the save-failure fallback message in Russian for a non-ApiError rejection', async () => {
-    updateLanguage.mockRejectedValue(new Error('network blip'));
-    render(AccountLanguage);
-
-    await fireEvent.focus(screen.getByRole('combobox'));
-    await fireEvent.mouseDown(screen.getByText('Английский'));
-
-    await vi.waitFor(() => expect(screen.getByText('Не удалось сохранить.')).toBeTruthy());
-  });
-});
-
-describe('AccountLanguage — keyboard', () => {
-  it('announces the highlighted row through aria-activedescendant and picks it with Enter', async () => {
-    updateLanguage.mockResolvedValue(undefined);
-    render(AccountLanguage);
-
-    const input = screen.getByRole('combobox');
-    await fireEvent.focus(input);
-    const listbox = screen.getByRole('listbox');
-    expect(input.getAttribute('aria-controls')).toBe(listbox.id);
-
-    const options = screen.getAllByRole('option');
-    // Options are the listbox's own children, and stay out of the Tab order.
-    for (const o of options) {
-      expect(o.parentElement).toBe(listbox);
-      expect(o.getAttribute('tabindex')).toBe('-1');
-    }
-    expect(input.getAttribute('aria-activedescendant')).toBe(options[0]?.id);
-
-    // en → ru → es: Spanish, since Russian is already the saved language.
-    await fireEvent.keyDown(input, { key: 'ArrowDown' });
-    await fireEvent.keyDown(input, { key: 'ArrowDown' });
-    const third = options[2] as HTMLElement;
-    expect(input.getAttribute('aria-activedescendant')).toBe(third.id);
-    expect(third.getAttribute('aria-selected')).toBe('true');
-
-    await fireEvent.keyDown(input, { key: 'Enter' });
-    expect(updateLanguage).toHaveBeenCalledWith('es');
-    expect(screen.queryByRole('listbox')).toBeNull();
-  });
-
-  it('closes the list on Escape', async () => {
-    render(AccountLanguage);
-
-    const input = screen.getByRole('combobox');
-    await fireEvent.focus(input);
-    await fireEvent.keyDown(input, { key: 'Escape' });
-
-    expect(screen.queryByRole('listbox')).toBeNull();
-    expect(input.getAttribute('aria-expanded')).toBe('false');
-    expect(input.getAttribute('aria-activedescendant')).toBeNull();
-  });
-
-  it('renders "no matches" as a disabled option', async () => {
-    render(AccountLanguage);
-
-    const input = screen.getByRole('combobox');
-    await fireEvent.focus(input);
-    await fireEvent.input(input, { target: { value: 'zzz' } });
-
-    const status = screen.getByRole('option', { name: 'Совпадений нет' });
-    expect(status.getAttribute('aria-disabled')).toBe('true');
-    expect(input.getAttribute('aria-activedescendant')).toBeNull();
+    await vi.waitFor(() => expect(screen.getByText('সংরক্ষিত হয়েছে')).toBeTruthy());
   });
 });

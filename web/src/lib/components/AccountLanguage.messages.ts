@@ -5,7 +5,7 @@ export const messages = defineMessages(
   {
     heading: 'Language',
     description:
-      'The language of these account pages and of the assistant’s replies. CVs and cover letters follow each vacancy’s own language. The account interface is available in English and Russian.',
+      'The language of these account pages and of the assistant’s replies. CVs and cover letters follow each vacancy’s own language. The account interface is available in English and Bengali.',
     saving: 'Saving…',
     saved: 'Saved',
     saveFailed: 'Could not save.',
@@ -25,9 +25,25 @@ export const messages = defineMessages(
       pt: 'Portuguese',
       de: 'German',
       fr: 'French',
+      bn: 'Bengali',
     } satisfies Record<Locale, string>,
   },
   {
+    bn: {
+      heading: 'ভাষা',
+      description:
+        'অ্যাকাউন্ট পেজ এবং সহকারীর উত্তরের ভাষা। সিভি ও কভার লেটার প্রতিটি চাকরির নিজস্ব ভাষায় লেখা হয়। অ্যাকাউন্টের ইন্টারফেস ইংরেজি ও বাংলায় পাওয়া যায়।',
+      saving: 'সংরক্ষণ হচ্ছে…',
+      saved: 'সংরক্ষিত হয়েছে',
+      saveFailed: 'সংরক্ষণ করা যায়নি।',
+      searchPlaceholder: 'ভাষা খুঁজুন…',
+      noMatches: 'কিছু পাওয়া যায়নি',
+      currentChoice: '(বর্তমান)',
+      languageNames: {
+        en: 'ইংরেজি',
+        bn: 'বাংলা',
+      },
+    },
     ru: {
       heading: 'Язык',
       description:

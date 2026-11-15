@@ -1,7 +1,7 @@
 // The account's interface-locale set, mirrored from the backend's CHECK constraint
 // on users.language (migrations/0102_user_language.sql / internal/accounts.go's
 // supportedLanguages) — keep the two in sync if either changes.
-export const SUPPORTED_LOCALES = ['en', 'ru', 'es', 'pt', 'de', 'fr'] as const;
+export const SUPPORTED_LOCALES = ['en', 'ru', 'es', 'pt', 'de', 'fr', 'bn'] as const;
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 
@@ -22,7 +22,11 @@ export function isLocale(value: string | null | undefined): value is Locale {
  *  So the resolvers admit only what is listed here, and everything else
  *  collapses to `en`. Translating a new locale is: write its catalogs, then add
  *  it to this array. One place, and the mechanism needs no other change. */
-export const TRANSLATED_LOCALES: readonly Locale[] = ['en', 'ru'];
+export const TRANSLATED_LOCALES: readonly Locale[] = ['en', 'bn'];
+
+/** The languages the account picker offers. The site is written for Bangladesh, so only English
+ *  and Bengali; the other codes stay valid on the wire for accounts that already hold one. */
+export const OFFERED_LOCALES: readonly Locale[] = ['en', 'bn'];
 
 export function isTranslatedLocale(value: string | null | undefined): value is Locale {
   return !!value && (TRANSLATED_LOCALES as readonly string[]).includes(value);

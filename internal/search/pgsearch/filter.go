@@ -25,9 +25,9 @@ const (
 	kNum
 )
 
-// sectorExpr is the genre of a posting, derived from its source. The list is a fixed
+// sectorExpr is the genre of a posting, derived from its source, or from the employer when it is a known publicly owned body (a public university whose own site was crawled). The lists is a fixed
 // vocabulary of identifiers, so it is written into the expression rather than bound.
-var sectorExpr = "(CASE WHEN j.source IN (" + quoteList(vocab.GovernmentSources) + ") THEN '" + vocab.SectorGovernment + "' ELSE '" + vocab.SectorPrivate + "' END)"
+var sectorExpr = "(CASE WHEN j.source IN (" + quoteList(vocab.GovernmentSources) + ") OR j.company_slug IN (" + quoteList(vocab.GovernmentEmployers) + ") THEN '" + vocab.SectorGovernment + "' ELSE '" + vocab.SectorPrivate + "' END)"
 
 func quoteList(values []string) string {
 	quoted := make([]string, len(values))

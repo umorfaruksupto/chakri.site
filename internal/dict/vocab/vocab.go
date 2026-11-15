@@ -465,3 +465,37 @@ var SectorValues = []string{SectorGovernment, SectorPrivate}
 
 // GovernmentSources are the crawl sources whose every posting is a government vacancy.
 var GovernmentSources = []string{"bd_gov_portal", "teletalk_portal", "bdgovtjob"}
+
+// GovernmentEmployers are company slugs whose postings are government vacancies even when
+// the posting itself was read from the employer's own career page rather than from an official
+// portal: public universities, state-owned banks and similar public bodies. Without them a
+// public university's circular would be filed under private jobs just because its site was
+// crawled directly. Add a slug here only for a body that is publicly owned — a private
+// university or bank with a similar name is NOT government.
+var GovernmentEmployers = []string{
+	// public universities and colleges
+	"dhaka-university", "university-of-dhaka", "ddh-k-b-sh-bb-d-y-ly-dhaka-university",
+	"rajshahi-university", "university-of-rajshahi", "chittagong-university", "university-of-chittagong",
+	"jahangirnagar-university", "khulna-university", "jagannath-university", "comilla-university",
+	"begum-rokeya-university", "islamic-university", "national-university", "bangladesh-open-university",
+	"bangladesh-university-of-engineering-and-technology", "bangladesh-agricultural-university",
+	"shahjalal-university-of-science-and-technology", "hajee-mohammad-danesh-science-and-technology-university",
+	"jamalpur-science-and-technology-university", "kurigram-agricultural-university",
+	"khulna-university-of-engineering-and-technology", "rajshahi-university-of-engineering-and-technology",
+	"chittagong-university-of-engineering-and-technology", "dhaka-university-of-engineering-and-technology",
+	"sher-e-bangla-agricultural-university", "patuakhali-science-and-technology-university",
+	"bangladesh-air-force-baf-shaheen-college", "b-eeph-sh-h-n-kl-j-bangladesh-air-force-baf-shaheen-college",
+	// state-owned banks
+	"bangladesh-bank", "sonali-bank", "janata-bank", "agrani-bank", "rupali-bank",
+	"bangladesh-krishi-bank", "basic-bank", "bangladesh-development-bank",
+}
+
+// IsGovernmentEmployer reports whether a company slug is a known publicly owned body.
+func IsGovernmentEmployer(slug string) bool {
+	for _, s := range GovernmentEmployers {
+		if s == slug {
+			return true
+		}
+	}
+	return false
+}

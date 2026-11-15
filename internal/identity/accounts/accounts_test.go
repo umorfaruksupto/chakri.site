@@ -638,18 +638,18 @@ func TestUpdateTimezone_RejectsEmptyString(t *testing.T) {
 
 func TestUpdateLanguage_Valid(t *testing.T) {
 	repo := &fakeRepo{
-		updateLanguageResults: []updateLanguageResult{{user: User{ID: 1, Language: "ru"}, err: nil}},
+		updateLanguageResults: []updateLanguageResult{{user: User{ID: 1, Language: "bn"}, err: nil}},
 	}
 	svc := New(repo, &fakeHasher{})
 
-	user, err := svc.UpdateLanguage(context.Background(), 1, "ru")
+	user, err := svc.UpdateLanguage(context.Background(), 1, "bn")
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
-	if user.Language != "ru" {
+	if user.Language != "bn" {
 		t.Errorf("user.Language = %q, want ru", user.Language)
 	}
-	if len(repo.updateLanguageCalls) != 1 || repo.updateLanguageCalls[0].language != "ru" {
+	if len(repo.updateLanguageCalls) != 1 || repo.updateLanguageCalls[0].language != "bn" {
 		t.Errorf("updateLanguageCalls = %+v, want [{1 ru}]", repo.updateLanguageCalls)
 	}
 }

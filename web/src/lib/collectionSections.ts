@@ -21,7 +21,7 @@ export type CollectionSectionDef = {
 //   3. place and terms — Bangladesh's divisions, cities, remote, job types, employers.
 // Slugs are URLs (and sitemap entries), so a section is retitled freely but its slug
 // is not renamed once published.
-export const COLLECTION_SECTIONS: CollectionSectionDef[] = [
+const ALL_SECTIONS: CollectionSectionDef[] = [
   {
     key: 'field',
     slug: 'fields',
@@ -127,6 +127,15 @@ export const COLLECTION_SECTIONS: CollectionSectionDef[] = [
     description: 'Open roles at employers on a public register of visa sponsors.',
   },
 ];
+
+// Sections switched off for the Bangladesh general-jobs site: the tech-stack lenses (every card
+// there costs a job-search call, which is what made the hub take ~30s), investors and visa
+// registers. Delete a key here to bring its section back.
+export const HIDDEN_SECTIONS = new Set<string>([
+  'field', 'language', 'framework', 'infra', 'ai', 'role', 'company-type', 'editorial', 'backer', 'credential',
+]);
+
+export const COLLECTION_SECTIONS: CollectionSectionDef[] = ALL_SECTIONS.filter((s) => !HIDDEN_SECTIONS.has(s.key));
 
 export function sectionBySlug(slug: string): CollectionSectionDef | undefined {
   return COLLECTION_SECTIONS.find((s) => s.slug === slug);

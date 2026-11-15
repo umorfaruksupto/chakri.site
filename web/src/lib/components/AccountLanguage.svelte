@@ -4,7 +4,7 @@
   import { currentUser, updateLanguage } from '#lib/auth.svelte.js';
   import { ApiError } from '#lib/api.js';
   import { must } from '#lib/utils.js';
-  import { SUPPORTED_LOCALES } from '#lib/locale.js';
+  import { OFFERED_LOCALES, SUPPORTED_LOCALES } from '#lib/locale.js';
   import { locale } from '#lib/i18n/currentLocale.svelte.js';
   import { t, tokenLabel } from '#lib/i18n/t.js';
   import { messages } from './AccountLanguage.messages';
@@ -40,10 +40,11 @@
     pt: 'pt',
     de: 'de',
     fr: 'fr',
+    bn: 'bd',
   };
 
   const LANGUAGES = $derived(
-    SUPPORTED_LOCALES.map((code) => ({
+    OFFERED_LOCALES.map((code) => ({
       code,
       flag: FLAGS[code],
       label: tokenLabel(s.languageNames, code),

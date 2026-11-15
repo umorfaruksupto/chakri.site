@@ -319,11 +319,7 @@ var ErrInvalidLanguage = errors.New("accounts: invalid language")
 // any of these yet (freehire#1836); this only records the preference for later.
 var supportedLanguages = map[string]bool{
 	"en": true,
-	"ru": true,
-	"es": true,
-	"pt": true,
-	"de": true,
-	"fr": true,
+	"bn": true,
 }
 
 func validLanguage(lang string) bool {

@@ -21,8 +21,6 @@ describe('sitemap static paths', () => {
     for (const path of [
       '/docs/api',
       '/jobs-api',
-      '/agents',
-      '/cli',
       '/mcp',
       '/chatgpt',
       '/contribute',
@@ -76,9 +74,8 @@ describe('roleLandingPaths', () => {
 describe('collectionPaths', () => {
   it('maps every collection slug to its /collections/:slug landing path', () => {
     const paths = collectionPaths();
-    expect(paths).toContain('/collections/yc'); // company collection
     expect(paths).toContain('/collections/remote-bangladesh'); // filter collection
-    expect(paths).toContain('/collections/group/languages'); // hub section
+    expect(paths).toContain('/collections/group/departments'); // hub section
     expect(new Set(paths).size).toBe(paths.length);
   });
 });

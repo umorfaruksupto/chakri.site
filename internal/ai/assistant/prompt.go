@@ -53,6 +53,7 @@ func SystemPrompt(preset, language string) string {
 // LanguageName falls back safely for anything it does not recognise.
 var languageNames = map[string]string{
 	"en": "English",
+	"bn": "Bengali (Bangla)",
 	"ru": "Russian",
 	"es": "Spanish",
 	"pt": "Portuguese",

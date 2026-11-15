@@ -234,3 +234,12 @@ func TestManagementIsRetired(t *testing.T) {
 		}
 	}
 }
+
+func TestIsGovernmentEmployer(t *testing.T) {
+	if !IsGovernmentEmployer("khulna-university") {
+		t.Fatal("a public university must be government")
+	}
+	if IsGovernmentEmployer("north-western-university") {
+		t.Fatal("a private university must not be government")
+	}
+}

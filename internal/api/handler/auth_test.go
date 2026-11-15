@@ -333,15 +333,15 @@ func languageApp(repo accounts.Repository) (*fiber.App, *auth.Issuer) {
 
 func TestUpdateLanguage_RequiresAuth(t *testing.T) {
 	app, _ := languageApp(fakeRepoLanguage{})
-	if got := patchJSON(t, app, "/me/language", "", `{"language":"ru"}`); got != fiber.StatusUnauthorized {
+	if got := patchJSON(t, app, "/me/language", "", `{"language":"bn"}`); got != fiber.StatusUnauthorized {
 		t.Errorf("status = %d, want 401", got)
 	}
 }
 
 func TestUpdateLanguage_Valid(t *testing.T) {
-	app, iss := languageApp(fakeRepoLanguage{user: accounts.User{ID: 7, Language: "ru"}})
+	app, iss := languageApp(fakeRepoLanguage{user: accounts.User{ID: 7, Language: "bn"}})
 	token, _ := iss.Issue(7, testTokenVersion)
-	if got := patchJSON(t, app, "/me/language", token, `{"language":"ru"}`); got != fiber.StatusOK {
+	if got := patchJSON(t, app, "/me/language", token, `{"language":"bn"}`); got != fiber.StatusOK {
 		t.Errorf("status = %d, want 200", got)
 	}
 }

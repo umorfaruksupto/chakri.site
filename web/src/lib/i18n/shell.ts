@@ -67,6 +67,28 @@ export const messages = defineMessages(
     },
   },
   {
+    bn: {
+      navItems: {
+        '/my': 'ড্যাশবোর্ড',
+        '/my/profile': 'প্রোফাইল',
+        '/my/tracking': 'আবেদন ট্র্যাকিং',
+        '/my/inbox': 'ইনবক্স',
+        '/my/notifications': 'নোটিফিকেশন',
+        '/my/contributions': 'আমার অবদান',
+        '/my/account': 'অ্যাকাউন্ট',
+      },
+      shell: {
+        expandSidebar: 'সাইডবার খুলুন',
+        collapseSidebar: 'সাইডবার বন্ধ করুন',
+        accountSections: 'অ্যাকাউন্টের অংশ',
+        workspace: 'কর্মক্ষেত্র',
+        settings: 'সেটিংস',
+      },
+      workspaces: { seeker: 'প্রোফাইল' },
+      workspaceHints: { seeker: 'আপনার প্রোফাইল ও আবেদন' },
+      navGroups: { settings: 'সেটিংস' },
+      rail: { menu: 'মেনু', closeMenu: 'মেনু বন্ধ করুন' },
+    },
     ru: {
       navItems: {
         '/my': 'Панель',
