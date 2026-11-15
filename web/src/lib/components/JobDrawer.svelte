@@ -636,6 +636,7 @@
             </span>
           {/if}
           <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
+            <!-- PRO FEATURE DISABLED (CV tailoring costs money per job); restore to re-enable.
             {#if item.job}
               <Button
                 variant={tailorIsPrimary ? 'primary' : 'outline'}
@@ -648,6 +649,7 @@
                 <span class="truncate">{tailoring ? s.preparing : s.tailorCv}</span>
               </Button>
             {/if}
+            -->
             {#if offersFollowUp}
               <Button
                 variant="outline"

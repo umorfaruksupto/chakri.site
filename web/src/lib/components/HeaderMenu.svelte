@@ -81,7 +81,7 @@
     NAV.collections,
     NAV.talent,
     NAV.howItWorks,
-    NAV.cvTailoring,
+    // NAV.cvTailoring, // PRO FEATURE DISABLED
     NAV.jobNotifications,
     NAV.analytics,
     NAV.trends,

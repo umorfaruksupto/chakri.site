@@ -532,7 +532,8 @@
   // Withheld only once the page KNOWS there is no CV. Unknown — a guest, or a read still in
   // flight — still offers the button: the offer is what brings a guest to sign in, and
   // withholding the page's primary CTA until a fetch resolves makes the row jump.
-  const canTailor = $derived(matchAnalysis?.has_cv !== false);
+  // PRO FEATURE DISABLED (CV tailoring costs money per job). Was: matchAnalysis?.has_cv !== false
+  const canTailor = $derived(false);
 
   // Tailoring navigates away; the confirmation dialog owns its own fetch of the
   // deterministic skill/requirement check, so this only needs to await the yes/no. The

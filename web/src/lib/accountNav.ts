@@ -35,6 +35,8 @@ const workspaces = [
 // `as const` keeps each href a literal route so the layout can pass it to `resolve()`
 // type-safely (mirroring HeaderMenu's navLinks).
 export const accountNav = [
+  // The landing page after sign-in: a short overview with the few things people actually do.
+  { href: '/my', label: 'Dashboard', workspace: 'seeker', group: 'main' },
   { href: '/my/profile', label: 'Profile', workspace: 'seeker', group: 'main' },
   { href: '/my/activity', label: 'Activity', workspace: 'seeker', group: 'main' },
   { href: '/my/tracking', label: 'Tracking', workspace: 'seeker', group: 'main' },
@@ -127,11 +129,38 @@ export type AccountNavItem = (typeof accountNav)[number];
 // `moderatorOrBeta` section needs either. This is a UI affordance only — the relevant
 // server surfaces re-check on every request, so hiding the nav is not the security
 // boundary.
+// FEATURES SWITCHED OFF while the product is trimmed down to the basics (job search,
+// tracking, profile, alerts). Everything here still exists and works — it is only hidden
+// from navigation, and the paid/costly ones are also redirected in hooks.server.ts. To bring
+// one back, delete its href from this set (and from RETIRED_PATHS in #lib/retiredRoutes).
+const DISABLED_NAV_HREFS: ReadonlySet<string> = new Set([
+  '/my/activity',
+  '/my/inbox',
+  '/my/market-pulse',
+  '/my/assistant', // PRO: AI agent costs money per message
+  '/my/cvs', // PRO: CV tailoring costs money per job
+  '/my/talent-network',
+  '/my/referrals',
+  '/buddies',
+  '/my/mentorship',
+  '/my/mentorship/bookings',
+  '/my/mentorship/schedule',
+  '/my/mentorship/profile',
+  '/my/referrals/offers',
+  '/my/referrals/incoming',
+  '/my/integrations',
+  '/my/contributions',
+  '/my/employer',
+  '/my/employer/vacancies',
+  '/my/plan', // PRO: plans and billing
+]);
+
 export function visibleAccountNav(
   isModerator: boolean,
   isBetaTester: boolean,
 ): readonly AccountNavItem[] {
   return accountNav.filter((i) => {
+    if (DISABLED_NAV_HREFS.has(i.href)) return false;
     if ('moderatorOnly' in i && i.moderatorOnly) return isModerator;
     if ('betaOnly' in i && i.betaOnly) return isBetaTester;
     if ('moderatorOrBeta' in i && i.moderatorOrBeta) return isModerator || isBetaTester;
@@ -183,5 +212,8 @@ export function workspaceNav(
 type Workspace = (typeof workspaces)[number];
 
 export function visibleWorkspaces(isBetaTester: boolean): readonly Workspace[] {
-  return workspaces.filter((w) => !('betaOnly' in w && w.betaOnly) || isBetaTester);
+  // Only the job-seeker workspace while the other roles (buddies, mentor, referrer, employer)
+  // are switched off. Was: workspaces.filter((w) => !('betaOnly' in w && w.betaOnly) || isBetaTester)
+  void isBetaTester;
+  return workspaces.filter((w) => w.id === 'seeker');
 }

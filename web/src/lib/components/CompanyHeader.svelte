@@ -75,7 +75,7 @@
 
 <section class="rounded-2xl border border-border bg-card p-5">
   <div class="flex items-start gap-3">
-    <EntityLogo name={company.name} src={companyLogoUrl(company.name) ?? undefined} shape="square" size="lg" />
+    <EntityLogo name={company.name} src={companyLogoUrl(company.name, website) ?? undefined} shape="square" size="lg" />
     <div class="min-w-0 flex-1">
       <!-- break-words: a long single word ("International") is wider than the phone
            column and would otherwise overflow the card instead of wrapping. -->

@@ -116,22 +116,20 @@ describe('JobDrawer — phone layout in Russian', () => {
 
   });
 
-  it('keeps View job in the employer row and Tailor CV in the action row', () => {
+  it('keeps View job in the employer row and offers no Tailor CV (pro feature disabled)', () => {
     render(JobDrawer, props());
 
     const viewJob = screen.getByRole('link', { name: 'Открыть вакансию' });
     expect(viewJob.parentElement?.textContent).toContain('Acme');
     expect(viewJob.getAttribute('target')).toBe('_blank');
-    // The one framed call to action, while the application is still being prepared.
-    const tailor = screen.getByRole('button', { name: 'Адаптировать CV' });
-    expect(tailor.className).toContain('bg-brand');
-    expect(tailor.parentElement).not.toBe(viewJob.parentElement);
+    // PRO FEATURE DISABLED: tailoring costs money per job, so the button is not rendered.
+    expect(screen.queryByRole('button', { name: 'Адаптировать CV' })).toBeNull();
   });
 
-  it('weighs every action the same once the application has been sent', () => {
+  it('shows the sent application without a tailor action (pro feature disabled)', () => {
     render(JobDrawer, props({ applied_at: '2026-10-02T00:00:00Z', stage: 'applied' }));
 
-    expect(screen.getByRole('button', { name: 'Адаптировать CV' }).className).not.toContain('bg-brand');
+    expect(screen.queryByRole('button', { name: 'Адаптировать CV' })).toBeNull();
     expect(screen.getAllByText('Отклик отправлен').length).toBeGreaterThan(0);
   });
 

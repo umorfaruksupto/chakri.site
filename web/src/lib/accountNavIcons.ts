@@ -7,6 +7,7 @@
 // section without an icon is a compile error, not a runtime `<undefined />`.
 import {
   User,
+  LayoutDashboard,
   Bot,
   LayoutList,
   Activity,
@@ -34,6 +35,7 @@ import type { LucideIcon } from '@lucide/svelte';
 import type { AccountNavItem, WorkspaceId } from './accountNav';
 
 export const accountNavIcons: Record<AccountNavItem['href'], LucideIcon> = {
+  '/my': LayoutDashboard,
   '/my/profile': User,
   '/my/assistant': Bot,
   '/my/cvs': ScrollText,

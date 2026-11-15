@@ -1,0 +1,38 @@
+// Paid and per-use-costly features that are switched off. A request for one of these is sent
+// to a page that still exists, so old links, bookmarks and search results do not 404.
+//
+// To bring a feature back: delete its prefix here and from DISABLED_NAV_HREFS in accountNav.ts.
+
+const RETIRED: readonly { prefix: string; to: string }[] = [
+  // PRO: CV tailoring (costs an LLM run per job)
+  { prefix: '/tailor', to: '/jobs' },
+  { prefix: '/features/tailor', to: '/jobs' },
+  { prefix: '/my/cvs', to: '/my' },
+  // PRO: plans, pricing and billing
+  { prefix: '/pricing', to: '/jobs' },
+  { prefix: '/my/plan', to: '/my' },
+  // PRO: AI agent
+  { prefix: '/my/assistant', to: '/my' },
+  { prefix: '/agents', to: '/jobs' },
+  // Switched off to keep the product small
+  { prefix: '/buddies', to: '/my' },
+  { prefix: '/mentors', to: '/my' },
+  { prefix: '/my/mentorship', to: '/my' },
+  { prefix: '/my/buddies', to: '/my' },
+  { prefix: '/referrals', to: '/my' },
+  { prefix: '/my/referrals', to: '/my' },
+  { prefix: '/my/talent-network', to: '/my' },
+  { prefix: '/my/market-pulse', to: '/my' },
+  { prefix: '/my/activity', to: '/my' },
+  { prefix: '/my/integrations', to: '/my' },
+  { prefix: '/my/employer', to: '/my' },
+];
+
+/** Where a retired path should go, or null when the path is live. A prefix matches only on a
+ *  segment boundary, so `/tailoring-tips` is not caught by `/tailor`. */
+export function retiredRedirect(pathname: string): string | null {
+  for (const { prefix, to } of RETIRED) {
+    if (pathname === prefix || pathname.startsWith(prefix + '/')) return to;
+  }
+  return null;
+}

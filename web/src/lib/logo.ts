@@ -5,7 +5,10 @@ import companyDomains from '#lib/data/companyDomains.json';
 // in `data/companyDomains.json`, built from the Bangladesh employer seed
 // (cmd/seed-career-pages/bd-companies.txt). A name with no known domain returns null, so
 // every consumer shows its monogram instead of a guessed — and possibly wrong — brand.
-const FAVICON_BASE = 'https://www.google.com/s2/favicons';
+// Google's favicon service in its "real icon or 404" form: with fallback_opts=URL an
+// unknown domain answers 404 instead of a generic globe, so the logo component falls back to
+// the monogram rather than showing a fake brand mark.
+const FAVICON_BASE = 'https://t1.gstatic.com/faviconV2';
 
 // Employers whose seed name differs from how their postings spell them.
 const EXTRA_DOMAINS: Record<string, string> = {
@@ -16,7 +19,7 @@ const EXTRA_DOMAINS: Record<string, string> = {
   aci: 'aci-bd.com',
 };
 
-const LEGAL_WORDS = /(the|limited|ltd|plc|pvt|private|company|co|inc|corporation|bangladesh|bd)/g;
+const LEGAL_WORDS = /(the|limited|ltd|plc|pvt|private|company|co|inc|corporation|bangladesh|bd)/g;
 
 /** The same fold the seed map was built with: lower-case, corporate words and
  *  punctuation removed. */
@@ -24,21 +27,57 @@ function nameKey(name: string): string {
   return name.toLowerCase().replace(LEGAL_WORDS, '').replace(/[^a-z0-9]/g, '');
 }
 
-/** The employer's domain, or null when none is known. */
+const domains = companyDomains as Record<string, string>;
+
+/** Shortest name key we will match by prefix. Shorter than this, "ab" would claim every
+ *  employer starting with those letters. */
+const MIN_PREFIX = 6;
+
+/** The employer's domain, or null when none is known.
+ *
+ *  Exact fold first. Failing that, a posting that spells the employer more fully than the seed
+ *  does ("Grameenphone Telecom Services" for "grameenphone") still matches by prefix — but
+ *  only for names long enough that a prefix means something, and only when exactly one seed
+ *  entry fits, so an ambiguous name stays a monogram rather than a guessed brand. */
 export function companyDomain(name: string): string | null {
   const key = nameKey(name);
   if (!key) return null;
-  return (companyDomains as Record<string, string>)[key] ?? EXTRA_DOMAINS[key] ?? null;
+  const exact = domains[key] ?? EXTRA_DOMAINS[key];
+  if (exact) return exact;
+  if (key.length < MIN_PREFIX) return null;
+  let found: string | null = null;
+  for (const [k, d] of Object.entries(domains)) {
+    if (k.length >= MIN_PREFIX && (key.startsWith(k) || k.startsWith(key))) {
+      if (found && found !== d) return null;
+      found = d;
+    }
+  }
+  return found;
+}
+
+/** The host of a company website, without scheme, "www." or path; null for anything that is
+ *  not a plausible hostname. */
+export function domainFromWebsite(website: string | null | undefined): string | null {
+  if (!website) return null;
+  try {
+    const host = new URL(/^https?:\/\//i.test(website) ? website : `https://${website}`).hostname
+      .toLowerCase()
+      .replace(/^www\./, '');
+    return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host) ? host : null;
+  } catch {
+    return null;
+  }
 }
 
 function faviconUrl(domain: string): string {
-  return `${FAVICON_BASE}?domain=${encodeURIComponent(domain)}&sz=128`;
+  return `${FAVICON_BASE}?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&size=128&url=${encodeURIComponent(`https://${domain}`)}`;
 }
 
-/** The logo URL for a company name, or null when there is no known domain. */
-export function companyLogoUrl(name: string): string | null {
-  if (!name) return null;
-  const domain = companyDomain(name);
+/** The logo URL for a company, or null when there is no known domain. The company's own
+ *  website, when the caller has one, outranks the name lookup — it is the employer stating its
+ *  own domain. */
+export function companyLogoUrl(name: string, website?: string | null): string | null {
+  const domain = domainFromWebsite(website) ?? (name ? companyDomain(name) : null);
   return domain ? faviconUrl(domain) : null;
 }
 

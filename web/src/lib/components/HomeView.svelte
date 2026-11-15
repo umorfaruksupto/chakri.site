@@ -100,18 +100,24 @@
       body: 'Twenty filters — role, stack, region, company, terms and posting trust — and almost every one can also mean "not this." Save the search and Chakri.site keeps running it for you.',
       cta: 'How the filters work',
     },
+    // DISABLED for now (feature switched off):
+    /*
     {
       href: resolve('/features/inbox'),
       title: 'Inbox',
       body: 'Connect your mail and every recruiter reply is tagged with what it says, attached to the application it belongs to, and walked forward on your board.',
       cta: 'How the inbox works',
     },
+    */
+    // DISABLED for now (feature switched off):
+    /*
     {
       href: resolve('/features/tailor'),
       title: 'CV tailoring',
       body: 'Reframe your CV toward one vacancy — pulling forward the experience you already have but buried, and asking about anything your history does not support.',
       cta: 'How tailoring works',
     },
+    */
     {
       href: resolve('/features/tracking'),
       title: 'Application tracking',
@@ -124,12 +130,15 @@
       body: 'Save a search and get told about a new match instantly or as a daily digest, over email, Telegram or push — the same channels that carry your tracking nudges.',
       cta: 'How notifications work',
     },
+    // DISABLED for now (feature switched off):
+    /*
     {
       href: resolve('/features/referrals'),
       title: 'Referrals',
       body: 'Ask an employee inside the company to put your name forward — anonymously and for free — instead of applying cold.',
       cta: 'How referrals work',
     },
+    */
     {
       href: resolve('/features/ghost-jobs'),
       title: 'Ghost jobs',

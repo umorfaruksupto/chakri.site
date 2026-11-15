@@ -33,7 +33,7 @@
   // Validated the same way every other returnTo in the app is (safeRedirect:
   // same-origin relative path only), since it arrives as a query param a visitor's
   // browser holds.
-  const returnTo = $derived(safeRedirect(page.url.searchParams.get('returnTo')) ?? '/');
+  const returnTo = $derived(safeRedirect(page.url.searchParams.get('returnTo')) ?? '/my');
 
   // Where the close button (and Escape) go — deliberately a SEPARATE param from
   // `returnTo`. When /onboarding sends a visitor here, `returnTo` is /onboarding's

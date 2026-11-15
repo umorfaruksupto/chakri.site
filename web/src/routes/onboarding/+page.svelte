@@ -47,7 +47,7 @@
 
   // Where finishing or skipping sends the visitor — the page they were on when they landed
   // here, not always home. Validated like every other returnTo (same-origin path only).
-  const returnTo = $derived(safeRedirect(page.url.searchParams.get('returnTo')) ?? '/');
+  const returnTo = $derived(safeRedirect(page.url.searchParams.get('returnTo')) ?? '/my');
 
   $effect(() => {
     if (isAuthenticated()) return;

@@ -114,6 +114,12 @@ const apply = { label: 'Apply' } as const;
  *
  *  `pro` rides only the clickable state: a marker naming what an action requires says
  *  nothing on a button nobody can press. */
+// PRO FEATURE DISABLED (auto-apply costs money per job). The original switch is kept
+// below, commented, to restore when paid plans return.
+export function jobCtaPlan(_state: AutoApplyButtonState): JobCtaPlan {
+  return { autoApply: null, external: apply };
+}
+/*
 export function jobCtaPlan(state: AutoApplyButtonState): JobCtaPlan {
   switch (state.kind) {
     case 'hidden':
@@ -133,3 +139,4 @@ export function jobCtaPlan(state: AutoApplyButtonState): JobCtaPlan {
       return { autoApply: quiet("Auto-apply couldn't complete"), external: apply };
   }
 }
+*/

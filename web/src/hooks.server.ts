@@ -4,6 +4,7 @@ import { createErrorTelemetry } from '#lib/errorTelemetry.js';
 import { sequence } from '@sveltejs/kit/hooks';
 import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import { hasSessionCookie } from '#lib/authCookie.js';
+import { retiredRedirect } from '#lib/retiredRoutes.js';
 import { cachePolicy, variesOnCookie } from '#lib/httpCache.js';
 import { isTranslatedLocale, LOCALE_COOKIE } from '#lib/locale.js';
 import { CAPTURE_MAX_AGE_SECONDS, REF_COOKIE, captureRef, capturePromo } from '#lib/referral.js';
@@ -177,7 +178,15 @@ const permissionsPolicy: Handle = async ({ event, resolve }) => {
   return response;
 };
 
+// Switched-off features (paid or costly) redirect before anything renders. See #lib/retiredRoutes.
+const retired: Handle = async ({ event, resolve }) => {
+  const to = retiredRedirect(event.url.pathname);
+  if (to) return new Response(null, { status: 302, headers: { location: to } });
+  return resolve(event);
+};
+
 export const handle = sequence(
+  retired,
   permissionsPolicy,
   preloadPolicy,
   locale,

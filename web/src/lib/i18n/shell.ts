@@ -8,6 +8,7 @@ import { defineMessages } from '#lib/i18n/t.js';
 export const messages = defineMessages(
   {
     navItems: {
+      '/my': 'Dashboard',
       '/my/profile': 'Profile',
       '/my/activity': 'Activity',
       '/my/tracking': 'Tracking',
@@ -68,6 +69,7 @@ export const messages = defineMessages(
   {
     ru: {
       navItems: {
+        '/my': 'Панель',
         '/my/profile': 'Профиль',
         '/my/activity': 'Активность',
         '/my/tracking': 'Трекинг',
