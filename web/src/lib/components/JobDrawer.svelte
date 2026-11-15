@@ -27,7 +27,6 @@
   import { statusLabel, stageImplication } from '#lib/emailStatus.js';
   import { eventLabel, eventTone } from '#lib/events.js';
   import StatusChip from '#lib/components/StatusChip.svelte';
-  import SkillChip from './SkillChip.svelte';
   import { avatarInitials, avatarColor } from '#lib/avatar.js';
   import type {
     Job,
@@ -513,7 +512,6 @@
         ? 'border-foreground text-foreground'
         : 'border-transparent text-muted-foreground hover:text-foreground',
     );
-  const sectionLabel = 'text-sm font-medium text-muted-foreground';
 </script>
 
 {#snippet answerList(rows: PendingAnswerRow[])}
@@ -1214,18 +1212,6 @@
             <p class="text-sm text-muted-foreground">{s.noDescription}</p>
           {/if}
 
-          {#if posting?.skills?.length}
-            <div class="flex flex-col gap-2 border-t border-border pt-5">
-              <p class={sectionLabel}>{s.skills}</p>
-              <div class="flex flex-wrap gap-1.5">
-                <!-- Unlinked: the drawer is a reading surface over a posting, and a
-                     filter link would navigate out of it. -->
-                {#each posting.skills as skill (skill)}
-                  <SkillChip slug={skill} linked={false} />
-                {/each}
-              </div>
-            </div>
-          {/if}
         </div>
       {/if}
     </div>

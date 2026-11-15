@@ -401,7 +401,8 @@
   // Whether this modal offers the "describe your filters in words" entry point. It needs
   // a live store to write into, and it makes no sense in `plain` reuse (the profile
   // editor), where a facet value is a plain choice rather than a search.
-  const showAiEntry = $derived(Boolean(store) && !plain);
+  // AI filtering is switched off: the site is non-AI, so the entry point never shows.
+  const showAiEntry = false;
 
   // A non-preset value (hand-edited URL) has no exact stop, so it reads as "Any"
   // (the rightmost stop) rather than snapping to "Today".

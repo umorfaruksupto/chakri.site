@@ -67,7 +67,6 @@
   import ReferralBlock from './ReferralBlock.svelte';
   import MentorBlock from './MentorBlock.svelte';
   import ReportDialog from './ReportDialog.svelte';
-  import SkillChip from './SkillChip.svelte';
   import VoteControl from './VoteControl.svelte';
 
   // The job is server-rendered: it arrives as a prop from the route's `load`, so
@@ -944,26 +943,6 @@
         </a>
       {/if}
     </p>
-  {/if}
-
-  {#if job.skills?.length}
-    <!-- Top-level `skills` is the served (deterministic-dictionary) facet; the raw
-         `enrichment.skills` is kept in the JSONB and never served (see JobRow's same
-         fix), so reading it here always rendered nothing. -->
-    <section class="flex flex-col gap-2 border-t border-border pt-4">
-      <h2 class="text-base font-semibold">Skills</h2>
-      <ul class="flex flex-wrap gap-1.5">
-        {#each job.skills as skill (skill)}
-          <li>
-            <!-- The chip used to print the raw slug, so a posting read "ci-cd" beside a
-                 filter panel reading "CI/CD" — the same skill spelled two ways on one
-                 screen. SkillChip labels it from the dictionary and, for a skill the
-                 glossary has reached, carries the definition too. -->
-            <SkillChip slug={skill} />
-          </li>
-        {/each}
-      </ul>
-    </section>
   {/if}
 
   <!-- The way into the role's skill page, placed here because this is the moment the

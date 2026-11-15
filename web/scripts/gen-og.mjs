@@ -22,10 +22,9 @@ const outPath = resolve(webRoot, 'static/og.png');
 // counts a posting once per board and reads ~40% higher than anything a visitor can
 // browse.
 const STATS = [
-  { value: '3.3M+', label: 'unique jobs' },
-  { value: '470K+', label: 'companies' },
-  { value: '300+', label: 'sources' },
-  { value: '90+', label: 'Telegram channels' },
+  { value: '500+', label: 'open jobs' },
+  { value: '129+', label: 'companies' },
+  { value: 'Daily', label: 'new jobs' },
 ];
 
 async function main() {

@@ -16,7 +16,6 @@
   import { companyLogoUrl } from '#lib/logo.js';
   import { EntityLogo } from '#lib/ui/index.js';
   import JobDescription from './JobDescription.svelte';
-  import SkillChip from './SkillChip.svelte';
 
   let {
     title,
@@ -26,7 +25,6 @@
     cities,
     employmentType,
     seniority,
-    skills,
     salaryMin,
     salaryMax,
     salaryCurrency,
@@ -110,19 +108,6 @@
         </div>
       {/each}
     </dl>
-  {/if}
-
-  {#if skills.length}
-    <ul class="flex flex-wrap gap-1.5 border-t border-border pt-4">
-      {#each skills as skill (skill)}
-        <li>
-          <!-- Unlinked: this is a preview of a posting, and a filter link would navigate
-               out of the thing being previewed. The label and the definition still come
-               from the dictionary. -->
-          <SkillChip slug={skill} linked={false} />
-        </li>
-      {/each}
-    </ul>
   {/if}
 
   {#if descriptionHtml}

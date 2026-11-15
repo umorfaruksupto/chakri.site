@@ -10,7 +10,7 @@
 
 import { MARK_DATA_URI, OG_HEIGHT, OG_WIDTH, esc } from './shared';
 
-const HEADLINE = 'The open-source search engine for every job';
+const HEADLINE = 'Find your next job in Bangladesh';
 
 export type BrandStat = { value: string; label: string };
 
@@ -34,7 +34,7 @@ export function buildBrandCard(opts: { stats: BrandStat[] }): string {
       <img src="${MARK_DATA_URI}" style="width:52px;height:52px" />
       <div style="display:flex;font-size:44px;font-weight:700;letter-spacing:-0.03em">Chakri.site</div>
     </div>
-    <div style="display:flex;font-size:22px;color:#a3a3a3">freehire.me</div>
+    <div style="display:flex;font-size:22px;color:#a3a3a3">chakri.site</div>
   </div>
   <div style="display:flex;max-width:940px;font-size:64px;font-weight:700;letter-spacing:-0.03em;line-height:1.05">${esc(HEADLINE)}</div>
   <div style="display:flex;gap:64px">${statStrip}</div>

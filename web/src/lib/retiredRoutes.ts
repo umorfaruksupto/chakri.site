@@ -26,6 +26,23 @@ const RETIRED: readonly { prefix: string; to: string }[] = [
   { prefix: '/my/activity', to: '/my' },
   { prefix: '/my/integrations', to: '/my' },
   { prefix: '/my/employer', to: '/my' },
+  // Switched off: the site serves general (non-IT) Bangladesh jobs, not a tech audience
+  { prefix: '/skills', to: '/jobs' },
+  { prefix: '/roles', to: '/jobs' },
+  { prefix: '/insights', to: '/jobs' },
+  { prefix: '/dictionary', to: '/jobs' },
+  { prefix: '/talent', to: '/jobs' },
+  { prefix: '/cli', to: '/jobs' },
+  { prefix: '/mcp', to: '/jobs' },
+  { prefix: '/chatgpt', to: '/jobs' },
+  { prefix: '/jobs-api', to: '/jobs' },
+  { prefix: '/docs', to: '/jobs' },
+  { prefix: '/api-reference', to: '/jobs' },
+  { prefix: '/github-stars', to: '/jobs' },
+  { prefix: '/contribute', to: '/jobs' },
+  { prefix: '/contributors', to: '/jobs' },
+  { prefix: '/features', to: '/jobs' },
+  { prefix: '/blog', to: '/jobs' },
 ];
 
 /** Where a retired path should go, or null when the path is live. A prefix matches only on a
