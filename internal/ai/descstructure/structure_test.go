@@ -123,3 +123,18 @@ func TestSchemaBuilds(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestKeyFactsKindSurvivesSanitizeAndValidate(t *testing.T) {
+	src := "Deadline: 30 November 2026\nSalary: Negotiable\nApply at hr@example.com"
+	s := Structured{Sections: []Section{{
+		Kind: "Key_Facts", Heading: "Key facts",
+		Bullets: []string{"- Deadline: 30 November 2026", "Salary: Negotiable", "Apply at hr@example.com"},
+	}}}
+	s.Sanitize()
+	if s.Sections[0].Kind != KindKeyFacts {
+		t.Fatalf("kind = %q, want %q", s.Sections[0].Kind, KindKeyFacts)
+	}
+	if err := s.Validate(src); err != nil {
+		t.Fatalf("Validate: %v", err)
+	}
+}

@@ -20,12 +20,13 @@ import (
 // Version stamps jobs.description_structured_version. Bump it when the prompt, the shape or
 // the validation changes in a way that should re-process the catalogue: the worker picks every
 // row whose stamp is below it. 0 is reserved for "never structured".
-const Version = 1
+const Version = 2
 
 // Section kinds. The set is closed so the page can order and label sections deterministically
 // and so an unrecognised model label cannot reach the wire shape; anything outside it is
 // folded to KindOther by Sanitize.
 const (
+	KindKeyFacts         = "key_facts"
 	KindSummary          = "summary"
 	KindResponsibilities = "responsibilities"
 	KindRequirements     = "requirements"
@@ -37,7 +38,7 @@ const (
 )
 
 var kinds = []string{
-	KindSummary, KindResponsibilities, KindRequirements, KindNiceToHave,
+	KindKeyFacts, KindSummary, KindResponsibilities, KindRequirements, KindNiceToHave,
 	KindBenefits, KindHowToApply, KindAboutCompany, KindOther,
 }
 
