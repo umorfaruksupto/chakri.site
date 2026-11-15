@@ -19,8 +19,8 @@
   const panelId = `${uid}-setup`;
   const commands = [
     { title: 'Install the CLI', note: 'Run this once in your terminal.', text: CLI_INSTALL },
-    { title: 'Try your first search', note: 'Search is public. No account or API key needed.', text: 'freehire facets\nfreehire search "software engineer" --country bd' },
-    { title: 'Connect your account', note: 'Optional. Opens your browser so you can sign in to save and track jobs.', text: 'freehire auth login' },
+    { title: 'Try your first search', note: 'Search is public. No account or API key needed.', text: 'Chakri.site facets\nfreehire search "software engineer" --country bd' },
+    { title: 'Connect your account', note: 'Optional. Opens your browser so you can sign in to save and track jobs.', text: 'Chakri.site auth login' },
   ];
   const prompts = [
     { title: 'Find your next role', text: 'Find software engineering jobs in Bangladesh posted this week.' },

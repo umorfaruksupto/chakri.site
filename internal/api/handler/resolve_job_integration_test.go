@@ -186,7 +186,7 @@ func TestResolveJobEndpoint(t *testing.T) {
 		intake: &intakeService{
 			queries:      queries,
 			contribution: contributionSvc,
-			imports: linkimport.New(pool, queries, nil, pages,
+			imports: linkimport.New(pool, queries, pages,
 				map[string]sources.Source{"recruitee": fakeRecruitee{}, "greenhouse": fakeGreenhouse{}}, nil),
 		},
 	}

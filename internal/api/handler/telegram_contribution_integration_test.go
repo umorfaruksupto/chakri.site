@@ -84,7 +84,7 @@ func TestTelegramContribution(t *testing.T) {
 			contribution: contributionSvc,
 			// No page client and no ingest registry: this test is about the bot's replies, so
 			// nothing is importable and every link takes the record-only path.
-			imports: linkimport.New(pool, queries, nil, pagesClient{}, nil, nil),
+			imports: linkimport.New(pool, queries, pagesClient{}, nil, nil),
 		},
 	}
 

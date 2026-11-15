@@ -209,8 +209,8 @@ var blocks = map[string][]string{
 		"userjob", "viewlog",
 	},
 	"search": {
-		"embedprogress", "pgsearch", "facetsnapshot", "savedsearch", "search", "searchdrain", "searchintent",
-		"serveprobe", "suggest",
+		"embedprogress", "pgsearch", "facetsnapshot", "savedsearch", "search", "searchintent",
+		"searchdemand",
 	},
 	// catalogstats is here, not in job, because it imports nothing from job at all: it
 	// takes cache, db and testdb from platform, sources from here, and reaches the

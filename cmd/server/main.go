@@ -51,8 +51,6 @@ import (
 	"github.com/strelov1/freehire/internal/platform/tokencrypt"
 	"github.com/strelov1/freehire/internal/search/embedprogress"
 	"github.com/strelov1/freehire/internal/search/pgsearch"
-	"github.com/strelov1/freehire/internal/search/search"
-	"github.com/strelov1/freehire/internal/search/suggest"
 
 	"github.com/redis/go-redis/v9"
 )
@@ -180,23 +178,8 @@ func runServer(cfg config.Settings) error {
 	// keyword/facet queries — nothing reachable from it embeds via TEI (the CV-embedding
 	// write path and the Meili semantic index it fed were both removed, see
 	// openspec/changes/drop-hybrid-search-pgvector-similar).
-	var searchClient *search.Client
-	// suggestSvc answers the search box's completions. It carries an in-process
-	// recognition set — the phrases a visitor may have already typed — which is why it
-	// is a long-lived object here rather than something built per request.
-	var suggestSvc *suggest.Service
-	// Postgres answers the search unless Meilisearch is asked for by name, so a MEILI_*
-	// value left in the environment cannot switch an unreachable engine back on.
-	if cfg.MeiliKey != "" && os.Getenv("SEARCH_BACKEND") == "meili" {
-		searchClient = search.NewClient(cfg.MeiliURL, cfg.MeiliKey)
-		suggestSvc = suggest.New(suggest.NewIndex(searchClient))
-		startSuggestRefresh(ctx, suggestSvc)
-	}
-	// Without Meilisearch the job search is answered from Postgres.
-	var pgSearch *pgsearch.Searcher
-	if searchClient == nil {
-		pgSearch = pgsearch.New(pool)
-	}
+	// Every job search, facet count and sitemap is answered from Postgres.
+	pgSearch := pgsearch.New(pool)
 
 	// How many on-site applications one candidate may send a day. A value that is set but
 	// unreadable fails the start, for the same reason the semantic-search knobs below do.
@@ -213,7 +196,6 @@ func runServer(cfg config.Settings) error {
 	if err != nil {
 		return fmt.Errorf("semantic search: %w", err)
 	}
-	queryEmbedder := search.NewQueryEmbedder(semanticCfg.URL, semanticCfg.APIKey, semanticCfg.QueryTimeout)
 
 	// Résumé storage is optional: only when all four S3 settings are present does
 	// blobstore.New build a client (it returns nil otherwise). Nil disables storage —
@@ -399,12 +381,9 @@ func runServer(cfg config.Settings) error {
 		GmailConnector:              gmailConnector,
 		GmailCipher:                 gmailCipher,
 		OJCPSigner:                  ojcpSigner,
-		QueryEmbedder:               queryEmbedder,
 		SemanticScoreThreshold:      semanticCfg.ScoreThreshold,
 		MailboxDomain:               cfg.MailboxDomain,
-		Search:                      searchClient,
-		PGSearch:                    pgSearch,
-		Suggest:                     suggestSvc,
+		Search:                      pgSearch,
 		Blob:                        blobStore,
 		TypstBin:                    cfg.TypstBin,
 		DirectApplyDailyLimit:       directApplyLimit,
@@ -555,37 +534,6 @@ const apiStatementTimeout = 30 * time.Second
 // (internal/api/handler): sampling more often than the window changes lets
 // a brief spike inside one window get caught by more than one sample.
 const siteStatusSampleInterval = 5 * time.Minute
-
-// suggestRefreshInterval is how often the completion service reloads the phrases it
-// recognises. The dictionary behind it is rebuilt once a day by
-// cmd/build-suggestions, so this only has to be shorter than that — and a phrase the
-// process has not learned yet is not an error: it simply falls into the fragment,
-// where the index completes it. That is the whole reason a ticker is enough and a
-// build notification is not worth its plumbing.
-const suggestRefreshInterval = time.Hour
-
-// startSuggestRefresh keeps the recognition set current in the background.
-//
-// The first load runs inline-ish (in the goroutine, immediately) rather than blocking
-// boot: an unreachable or not-yet-built dictionary must not stop the server from
-// serving everything else. Until it lands, nothing is recognised and every query is
-// one fragment — which is the plain completion behaviour, not a failure.
-func startSuggestRefresh(ctx context.Context, svc *suggest.Service) {
-	go func() {
-		t := time.NewTicker(suggestRefreshInterval)
-		defer t.Stop()
-		for {
-			if err := svc.Refresh(ctx); err != nil {
-				log.Printf("suggest: refresh: %v", err)
-			}
-			select {
-			case <-ctx.Done():
-				return
-			case <-t.C:
-			}
-		}
-	}()
-}
 
 // loadOJCPSigner reads the manifest signing key. The signature's iss is the host the
 // manifest is served from, which an agent compares against the domain it fetched it from.

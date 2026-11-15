@@ -12,8 +12,8 @@
   // What the app answers, one line each. Every row is a tool the published app's
   // server (`/api/v1/mcp`, internal/api/mcpapp) actually has.
   const answers = [
-    { title: 'Search with real filters', body: 'Region, work mode, stack, seniority, salary — ChatGPT searches the live freehire catalogue, not the open web.' },
-    { title: 'Jobs as cards', body: 'Results and postings render as cards right in the chat, each linking to its freehire page and the employer.' },
+    { title: 'Search with real filters', body: 'Region, work mode, stack, seniority, salary — ChatGPT searches the live Chakri.site catalogue, not the open web.' },
+    { title: 'Jobs as cards', body: 'Results and postings render as cards right in the chat, each linking to its Chakri.site page and the employer.' },
     { title: 'Is it still open?', body: 'Paste a shortlist and ChatGPT checks which postings are still open and which have closed.' },
     { title: 'Similar roles', body: 'Ask for more like the one you picked — the same neighbours the job page shows.' },
     { title: 'Salary ranges', body: 'What a role pays by seniority, from postings that state a salary.' },
@@ -28,7 +28,7 @@
     <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
       <div>
         <p class="reveal font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground" style="--d:0ms">
-          // freehire app for ChatGPT
+          // Chakri.site app for ChatGPT
         </p>
 
         <h1
@@ -40,7 +40,7 @@
 
         <p class="reveal mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground" style="--d:160ms">
           {MCP_CATALOG_PITCH} Ask ChatGPT for roles that match your stack, location and salary expectations,
-          and explore the results as job cards. Search without a freehire account, then connect with OAuth
+          and explore the results as job cards. Search without a Chakri.site account, then connect with OAuth
           to save your shortlist and keep track of your applications.
         </p>
 
@@ -72,14 +72,14 @@
           class="flex items-center gap-2 border-b border-border px-4 py-2.5 text-xs text-muted-foreground"
         >
           <span class="size-2.5 rounded-full bg-muted-foreground/30"></span>
-          ChatGPT · freehire
+          ChatGPT · Chakri.site
         </figcaption>
         <div class="flex flex-col gap-4 p-4 leading-relaxed">
           <div class="self-end max-w-[85%] rounded-2xl rounded-br-sm bg-foreground px-3.5 py-2 text-background">
             @freehire software engineering jobs in Bangladesh
           </div>
           <div class="max-w-[92%] rounded-2xl rounded-bl-sm border border-border bg-background px-3.5 py-2.5">
-            <p class="text-muted-foreground">Here are open roles from freehire:</p>
+            <p class="text-muted-foreground">Here are open roles from Chakri.site:</p>
             <p class="mt-2 font-medium text-foreground">Senior Go Engineer — payments platform</p>
             <p class="text-xs text-muted-foreground">Dhaka · BDT 180,000–240,000 / month</p>
             <p class="mt-2 font-medium text-foreground">Senior Backend Engineer (Go, Kafka)</p>
@@ -117,7 +117,7 @@
           href={CHATGPT_APP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          class="font-medium text-foreground underline-offset-4 hover:underline">Open freehire in ChatGPT</a
+          class="font-medium text-foreground underline-offset-4 hover:underline">Open Chakri.site in ChatGPT</a
         ><!-- eslint-enable svelte/no-navigation-without-resolve -->
         and choose Add.
       </li>
@@ -130,9 +130,9 @@
     <!-- Personal tools use OAuth on the same MCP connection as public search. -->
     <h2 class="mt-10 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Save and track</h2>
     <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-      Use the same freehire connection to save jobs and update your
+      Use the same Chakri.site connection to save jobs and update your
       <a href={resolve('/my/tracking')} class="font-medium text-foreground underline-offset-4 hover:underline">Tracking</a>
-      board. When ChatGPT asks for access, sign in with freehire and approve the connection.
+      board. When ChatGPT asks for access, sign in with Chakri.site and approve the connection.
       Public search works without an account. Personal tools use OAuth and do not need an API key.
       The <a href={resolve('/mcp')} class="font-medium text-foreground underline-offset-4 hover:underline">setup guide</a>
       also covers custom connections to the same MCP address.
@@ -144,7 +144,7 @@
         href={GPT_URL}
         target="_blank"
         rel="noopener noreferrer"
-        class="font-medium text-foreground underline-offset-4 hover:underline">freehire GPT ↗</a
+        class="font-medium text-foreground underline-offset-4 hover:underline">Chakri.site GPT ↗</a
       ><!-- eslint-enable svelte/no-navigation-without-resolve -->
       still works: paste an
       <a

@@ -27,13 +27,9 @@ export interface Suggestion {
 /** How many rows an empty box offers. Ten is what a visitor will actually read. */
 const maxStarters = 10;
 
-/** Rows each group contributes before the next group is reached.
- *
- *  One would be a flat map of the catalogue, and the catalogue is only half a tech
- *  catalogue: measured against production, one-per-group spent five of the ten rows on
- *  Management, Sales, HR, Operations and Healthcare. Two spends the budget on the
- *  groups the curated order puts first, which is who this is for. Those categories
- *  stay one keystroke away — this list is a starting point, not the vocabulary. */
+/** The most rows any one group may contribute to the starter list, so a sector with
+ *  many sub-categories (Engineering has 15) cannot crowd out the rest of the country's
+ *  job market. */
 const perGroup = 2;
 
 /** The catch-all category. A real facet value and a useless suggestion: it names no
@@ -41,18 +37,8 @@ const perGroup = 2;
 const catchAll = 'other';
 
 /** What to offer when the box is empty and the visitor does not know what they may
- *  type. Categories, in the curated group order the filter modal already renders —
- *  Engineering, Data & AI, Quality & Security, and so on, with the consumer
- *  industries last.
- *
- *  NOT the busiest values. Measured on the live catalogue those are Management
- *  (266,883), Sales (179,993) and Support (127,110): a tech job board that opens by
- *  offering those reads as somebody else's website.
- *
- *  And not a flat walk of that order either. Engineering alone carries 13 categories,
- *  so taking the first ten in sequence spends every row on it and never reaches a
- *  designer or a PM. Instead each group contributes its busiest category before any
- *  group contributes a second — Engineering still leads, but the list spans the map. */
+ *  type: the busiest categories of the whole catalogue, capped per group so the list
+ *  spans every sector rather than one. */
 export function starterSuggestions(
   counts: FacetCounts | null,
   limit: number = maxStarters,
@@ -68,23 +54,29 @@ export function starterSuggestions(
   // same thing — but `Object.hasOwn` is a runtime method no build target polyfills,
   // and Safari only grew it in 15.4. It threw for the browsers below that, which
   // takes the header search's whole derived chain down rather than one dropdown.
-  const groups = CATEGORY_GROUPS.map((section) =>
+  // Every measured category, busiest first across the WHOLE catalogue — this board
+  // covers the full country and every sector (government, banking, education, NGO,
+  // healthcare, tech…), so no group is privileged. A group still contributes at most
+  // `perGroup` rows so one sector with many sub-categories cannot fill the list.
+  const ranked = CATEGORY_GROUPS.flatMap((section) =>
     section.options
       .filter((o) => o.value !== catchAll && dist[o.value] !== undefined)
-      .sort((a, b) => (dist[b.value] ?? 0) - (dist[a.value] ?? 0)),
-  ).filter((options) => options.length > 0);
+      .map((o) => ({ group: section.name, option: o })),
+  ).sort((a, b) => (dist[b.option.value] ?? 0) - (dist[a.option.value] ?? 0));
 
+  const taken = new Map<string, number>();
   const out: Suggestion[] = [];
-  for (const options of groups) {
-    for (const option of options.slice(0, perGroup)) {
-      out.push({
-        kind: 'category',
-        slug: option.value,
-        label: option.label,
-        count: dist[option.value],
-      });
-      if (out.length === limit) return out;
-    }
+  for (const { group, option } of ranked) {
+    const used = taken.get(group) ?? 0;
+    if (used >= perGroup) continue;
+    taken.set(group, used + 1);
+    out.push({
+      kind: 'category',
+      slug: option.value,
+      label: option.label,
+      count: dist[option.value],
+    });
+    if (out.length === limit) break;
   }
   return out;
 }

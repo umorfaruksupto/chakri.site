@@ -4,7 +4,7 @@
   import { ArrowRight } from '@lucide/svelte';
   import FilterModal from './filters/FilterModal.svelte';
   import HeaderSearch from './HeaderSearch.svelte';
-  import RecentJobsFeed from './RecentJobsFeed.svelte';
+  import JobRow from './JobRow.svelte';
   import { ROLE_PLACEHOLDER } from '#lib/placeholderRoles.js';
   import { api } from '#lib/api.js';
   import { browseQuery, planForSuggestion } from '#lib/browseTarget.js';
@@ -16,11 +16,11 @@
   import { Button, ProviderIcon, SectionLabel } from '#lib/ui/index.js';
   import McpSetup from './McpSetup.svelte';
   import ChatExample from './ChatExample.svelte';
-  import type { FacetCounts } from '#lib/types.js';
+  import type { FacetCounts, Job } from '#lib/types.js';
 
   // The homepage. One search box on an otherwise empty screen, and under it — for the
   // visitor who came to look rather than to search — how big the catalogue is and the
-  // two places freehire runs that are not this page.
+  // two places Chakri.site runs that are not this page.
   //
   // The box is the header's own search component at hero size. On a page with no list
   // registered, that component already drives a target that turns every pick into a
@@ -33,7 +33,10 @@
   // help candidates search it.
   let {
     counts,
+    jobs = [],
   }: {
+    /** The newest postings, loaded on the server. Shown right under the search box. */
+    jobs?: Job[];
     /** The Bangladesh-scoped category and country distributions, or null when the call
      *  failed. Feeds both rows of chips below and — handed to the box — the empty
      *  dropdown's starting points, so the two cannot disagree about what the catalogue
@@ -291,9 +294,26 @@
   </section>
 {/if}
 
-<RecentJobsFeed />
+{#if jobs.length > 0}
+  <!-- The feed itself, on the first screens: a visitor who does not want to type sees
+       jobs at once. Server-rendered, so it needs no script. -->
+  <section class="border-t border-border py-10" aria-labelledby="latest-jobs">
+    <h2 id="latest-jobs" lang="bn" class="text-xl font-semibold">সর্বশেষ চাকরি · Latest jobs</h2>
+    <ul class="mt-5 flex flex-col gap-2">
+      {#each jobs as job (job.public_slug)}
+        <li><JobRow {job} dimViewed={false} /></li>
+      {/each}
+    </ul>
+    <div class="mt-6 flex justify-center">
+      <Button href={`${resolve('/jobs')}?countries=bd`} variant="cta" size="md" class="group">
+        আরও চাকরি দেখুন · Browse more jobs
+        <ArrowRight class="size-4 transition-transform group-hover:translate-x-1" />
+      </Button>
+    </div>
+  </section>
+{/if}
 
-<!-- The two places freehire runs that are not a web page. Side by side because they
+<!-- The two places Chakri.site runs that are not a web page. Side by side because they
      are the same offer twice — the catalogue where you already work — and stacking
      them would make the second read as an afterthought. Each card carries its own
      evidence: the CLI its install line, the extension what the panel actually does. -->

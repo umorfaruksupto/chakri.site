@@ -27,6 +27,13 @@ type Api = ReturnType<typeof serverApi>;
 // is a marginal count per field under a filter, not a joint count across
 // fields — which is why the OTHER keys have to be the filter, not also read
 // from the distribution.
+// A card is counted from ONE facet value's distribution, which cannot express an OR
+// across a list, so a collection pinning a list (a division, a multi-category
+// department) is shown without a count rather than with a wrong one.
+function isSingleValued(params: Record<string, string | string[]>): params is Record<string, string> {
+  return Object.values(params).every((v) => typeof v === 'string');
+}
+
 function splitParams(params: Record<string, string>): {
   filter: Record<string, string>;
   lastKey: string;
@@ -59,7 +66,7 @@ async function buildSeeAlso(job: Job, api: Api): Promise<SeeAlsoCard[]> {
   // endpoint's default — was ~99% of this page's render time.
   const filterGroups = new Map<string, { filter: Record<string, string>; keys: Set<string> }>();
   for (const { resolved } of resolvedLinks) {
-    if (!resolved) continue;
+    if (!resolved || !isSingleValued(resolved.params)) continue;
     const { filter, lastKey } = splitParams(resolved.params);
     const groupKey = new URLSearchParams(filter).toString();
     const group = filterGroups.get(groupKey) ?? { filter, keys: new Set<string>() };
@@ -91,10 +98,12 @@ async function buildSeeAlso(job: Job, api: Api): Promise<SeeAlsoCard[]> {
       };
     }
 
+    const mark = resolveSeeAlsoMark(resolved.params, backerImageSrc);
+    if (!isSingleValued(resolved.params)) return { slug: link.slug, title: link.title, count: null, mark };
+
     const { filter, lastKey, lastValue } = splitParams(resolved.params);
     const groupKey = new URLSearchParams(filter).toString();
     const count = readCount(groupedFacets.get(groupKey) ?? null, lastKey, lastValue);
-    const mark = resolveSeeAlsoMark(resolved.params, backerImageSrc);
     return { slug: link.slug, title: link.title, count, mark };
   });
 }
@@ -136,7 +145,7 @@ export const load: PageServerLoad = async ({ params, fetch, url }) => {
   ]);
 
   // The API resolves a slug that no longer exists through its shortcode and answers with
-  // the posting under its CURRENT slug (freehire#3284). A permanent redirect hands search
+  // the posting under its CURRENT slug (Chakri.site#3284). A permanent redirect hands search
   // engines and shared links the address that will keep working.
   if (job.public_slug !== params.slug) {
     redirect(301, `/jobs/${encodeURIComponent(job.public_slug)}${url.search}`);

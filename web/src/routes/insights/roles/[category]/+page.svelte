@@ -15,9 +15,9 @@
   const canonical = $derived(`${origin}/insights/roles/${data.category}`);
   // The heading is the page's own name; the title is that plus the brand suffix a
   // browser tab and a SERP need. Kept apart deliberately — one variable serving both
-  // is how "· freehire" ended up inside the <h1>.
+  // is how "· Chakri.site" ended up inside the <h1>.
   const heading = $derived(`Most-Hiring ${data.label} Roles`);
-  const title = $derived(`${heading} · freehire`);
+  const title = $derived(`${heading} · Chakri.site`);
   const updated = $derived(
     new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
   );
@@ -29,7 +29,7 @@
     jsonLdScript([
       datasetJsonLd(`${data.label} roles by demand`, data.intro, canonical, origin),
       breadcrumbJsonLd([
-        { name: 'freehire', url: `${origin}/` },
+        { name: 'Chakri.site', url: `${origin}/` },
         { name: 'Insights', url: `${origin}/insights` },
         { name: `${data.label} Roles`, url: canonical },
       ]),

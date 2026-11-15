@@ -7,20 +7,10 @@ COPY go.mod go.sum* ./
 RUN go mod download
 
 COPY . .
-# One image carries every binary: the HTTP server (default entrypoint) plus the
-# run-once workers (ingest/enrich/reindex and the Telegram crawl/extract pair),
-# which prod invokes on a schedule via `docker compose run --rm app /app/<worker>`.
-#
-# Two invocations rather than one per binary: with `-o /out/` (a directory) Go
-# names each binary after its cmd dir — which is already how they're named — and
-# building them together shares one dependency compile and links them in
-# parallel. Cold-cache: 26s -> 17s locally, 72s -> ~50s on a CI runner. Only the
-# server needs an output name of its own.
-RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/hire ./cmd/server \
- && CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/ \
-      ./cmd/ingest ./cmd/enrich ./cmd/reindex ./cmd/tg-ingest ./cmd/tg-extract \
-      ./cmd/backfill-derive ./cmd/liveness ./cmd/notify ./cmd/import-collections \
-      ./cmd/recount-companies ./cmd/migrate
+# The web service needs the HTTP server and the migration runner; crawling runs
+# separately (GitHub Actions, `go run ./cmd/ingest`), so no worker binary is built here.
+# That also keeps the image build short enough for Render's free plan.
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/hire ./cmd/server  && CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /out/migrate ./cmd/migrate
 
 # --- typst stage: fetch the pinned, statically-linked typst binary used to render CV
 # PDFs (internal/cv). The musl build is fully static, so it runs on distroless/static;
@@ -50,7 +40,7 @@ RUN apt-get update \
  && groupadd --system --gid 65532 nonroot \
  && useradd --system --uid 65532 --gid nonroot --home-dir /app nonroot \
  && pdftotext -v
-COPY --from=build /out/hire /out/ingest /out/enrich /out/reindex /out/tg-ingest /out/tg-extract /out/backfill-derive /out/liveness /out/notify /out/import-collections /out/recount-companies /out/migrate /app/
+COPY --from=build /out/hire /out/migrate /app/
 # The migration runner reads its *.sql files from the image (WORKDIR /app, default
 # -dir migrations), so /app/migrate works the same as `go run ./cmd/migrate` on the host.
 COPY --from=build /src/migrations /app/migrations

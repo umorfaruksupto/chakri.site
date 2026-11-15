@@ -85,7 +85,7 @@
     currentPage,
   }: {
     initial: Slice<Job>;
-    scope?: Record<string, string>;
+    scope?: Record<string, string | string[]>;
     excludeFacets?: string[];
     sidebarTop?: Snippet;
     initialParams?: string;
@@ -106,6 +106,15 @@
   );
   const filters = new FilterStore(seedParams, untrack(() => standalone));
 
+  // Writes the fixed `scope` into `p`, replacing whatever the visitor set for the same
+  // facet. A list-valued pin becomes repeated keys (OR within the facet).
+  const pinScope = (p: URLSearchParams) => {
+    for (const [k, v] of Object.entries(scope)) {
+      p.delete(k);
+      for (const value of Array.isArray(v) ? v : [v]) p.append(k, value);
+    }
+  };
+
   // The user's (debounced) facet filters plus the fixed `scope` params
   // (company_slug, …). Reads `applied` so typing doesn't fetch per keystroke.
   const scopedParams = () => {
@@ -115,7 +124,7 @@
       p.delete('hide_seen');
       p.delete('former_employers');
     }
-    for (const [k, v] of Object.entries(scope)) p.set(k, v);
+    pinScope(p);
     return p;
   };
 
@@ -333,7 +342,7 @@
   const stagedCounts = (params: URLSearchParams) => {
     // eslint-disable-next-line svelte/prefer-svelte-reactivity -- transient: built, mutated, passed to the API once; not reactive state
     const p = new URLSearchParams(params);
-    for (const [k, v] of Object.entries(scope)) p.set(k, v);
+    pinScope(p);
     return api.facetCounts(p, { disjunctive: true });
   };
 

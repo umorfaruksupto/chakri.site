@@ -37,8 +37,8 @@
 </script>
 
 <Seo
-  title="{heading} — freehire Talent Network"
-  description="An anonymous candidate profile from freehire's Talent Network."
+  title="{heading} — Chakri.site Talent Network"
+  description="An anonymous candidate profile from Chakri.site's Talent Network."
 />
 <svelte:head>
   <!-- A card is a person, and a search engine's cache of one would outlive their decision

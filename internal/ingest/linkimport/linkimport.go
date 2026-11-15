@@ -13,7 +13,6 @@ package linkimport
 import (
 	"context"
 	"log"
-	"time"
 
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -25,7 +24,6 @@ import (
 	"github.com/strelov1/freehire/internal/job/job"
 	"github.com/strelov1/freehire/internal/job/jobdedup"
 	"github.com/strelov1/freehire/internal/job/jobderive"
-	"github.com/strelov1/freehire/internal/job/jobview"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/search/search"
 )
@@ -55,12 +53,10 @@ type BoardResolver interface {
 	Resolve(ctx context.Context, rawURL string) (source, board, canonical string, ok bool)
 }
 
-// Importer resolves job URLs and writes what it parses. idx may be nil (no search engine
-// configured), which skips the index push.
+// Importer resolves job URLs and writes what it parses.
 type Importer struct {
 	pool *pgxpool.Pool
 	q    *db.Queries
-	idx  *search.Client
 	reg  []linksource.Source
 	// catalog is the board catalogue a board is read through, shared with reg's board
 	// coverage so every board read hands the adapter the entry a crawl would.
@@ -84,12 +80,11 @@ var sourceTypeOf = sources.SourceTypes(sources.Taxonomy())
 // withholds them (search.Withheld), resolved once from the same adapter taxonomy.
 var unseenWindows = search.UnseenWindows(sources.UnseenWindows(sources.Taxonomy(), search.UnseenWindow))
 
-func New(pool *pgxpool.Pool, q *db.Queries, idx *search.Client, c linksource.Client, ingest map[string]sources.Source, boards BoardResolver) *Importer {
+func New(pool *pgxpool.Pool, q *db.Queries, c linksource.Client, ingest map[string]sources.Source, boards BoardResolver) *Importer {
 	catalog := boardcatalog.NewQueriesRepository(q)
 	return &Importer{
 		pool:    pool,
 		q:       q,
-		idx:     idx,
 		reg:     linksource.ImportRegistry(c, ingest, catalog),
 		catalog: catalog,
 		ingest:  ingest,
@@ -267,12 +262,6 @@ func (im *Importer) Write(ctx context.Context, r linksource.Resolved) (Result, b
 	if err := tx.Commit(ctx); err != nil {
 		return Result{}, false, err
 	}
-	// MarkJobDuplicateOfRole already queued a visibility update in the transaction.
-	// Let the drain recheck current state instead of submitting a second mutation.
-	if !deduped {
-		im.index(ctx, res)
-	}
-
 	out := Result{
 		Source:      res.Job.Source,
 		ExternalID:  res.Job.ExternalID,
@@ -286,61 +275,3 @@ func (im *Importer) Write(ctx context.Context, r linksource.Resolved) (Result, b
 	return out, true, nil
 }
 
-// index pushes a just-written open job to the live search index, best-effort — same doc
-// build as cmd/ingest, so the company page and /jobs search show it immediately instead of
-// waiting for the next full reindex. Unlike ingest it does NOT gate on Inserted/Changed: an
-// import is an explicit act on one URL, so a re-import must (re)index an already-present
-// posting rather than silently no-op on an unchanged hash. The Meili upsert is idempotent.
-// A build or push failure is logged and swallowed — the job is already persisted and the
-// batch reindex reconciles. A non-canonical repost, a closed job, or one search withholds
-// (search.Withheld: no resolved category, no posting body, or a source that stopped showing
-// it) is never made searchable, matching cmd/reindex/cmd/search-drain.
-// The category case is common here specifically: an import is a fresh URL, so enrichment has
-// usually not run yet — the job becomes searchable once the next full reindex re-evaluates it
-// with a category, or immediately if is_tech is already confidently true.
-func (im *Importer) index(ctx context.Context, saved db.UpsertJobRow) {
-	if im.idx == nil || saved.Job.DuplicateOf.Valid || saved.Job.ClosedAt.Valid ||
-		search.Withheld(saved.Job, time.Now(), unseenWindows) {
-		return
-	}
-	// The job-reality signal needs this role's cluster counts; a lookup failure degrades
-	// to a unique role (counts 1) rather than skipping the push.
-	repost, mass := int64(1), int64(1)
-	if c, err := im.q.RoleClusterCount(ctx, db.RoleClusterCountParams{
-		CompanySlug:     saved.Job.CompanySlug,
-		RoleFingerprint: saved.Job.RoleFingerprint,
-	}); err == nil {
-		repost, mass = c.RepostCount, c.MassCount
-	}
-	// A re-imported posting may already carry description vectors in the index. A document
-	// built without them would clear them, so a failed read skips this best-effort push.
-	desc, err := search.ChunkVectorsForJobs(ctx, im.q, []int64{saved.Job.ID})
-	if err != nil {
-		log.Printf("linkimport: chunk vectors for job %d: %v", saved.Job.ID, err)
-		return
-	}
-	doc, err := search.FromJob(saved.Job, desc[saved.Job.ID], sourceTypeOf(saved.Job.Source))
-	if err != nil {
-		log.Printf("linkimport: build index doc for job %d: %v", saved.Job.ID, err)
-		return
-	}
-	reality := jobview.ClassifyReality(saved.Job, time.Now(), int(repost), int(mass))
-	doc.Reality = &reality
-	// Widen the row with the geography of everything it represents — the push is a
-	// complete document replacement, so omitting this replaces the reindex's union with this
-	// row's own narrow set. Asked unconditionally: there is no cheap "represents nobody"
-	// test, and wanting one is what made the old gate default to asking anyway. The wave
-	// query takes a slice, so a single row is a one-element one; an empty result means no
-	// widening, which is exactly what a row representing nobody should get.
-	rows, err := im.q.DuplicateClosureGeoFor(ctx, []int64{saved.Job.ID})
-	if err != nil {
-		log.Printf("linkimport: duplicate-closure geography for job %d: %v", saved.Job.ID, err)
-		return
-	}
-	for _, g := range rows {
-		doc.MergeClosureGeography(jobview.ClosureGeo{Countries: g.Countries, Regions: g.Regions, Cities: g.Cities, Metros: g.Metros})
-	}
-	if err := im.idx.SubmitJobs(ctx, []search.JobDocument{doc}); err != nil {
-		log.Printf("linkimport: index job %d: %v", saved.Job.ID, err)
-	}
-}

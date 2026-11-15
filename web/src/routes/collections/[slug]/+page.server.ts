@@ -22,7 +22,10 @@ export const load: PageServerLoad = async ({ params, url, fetch }) => {
   if (!collection) error(404, 'Collection not found');
 
   const facets = new URLSearchParams(url.searchParams);
-  for (const [key, value] of Object.entries(collection.params)) facets.set(key, value);
+  for (const [key, value] of Object.entries(collection.params)) {
+    facets.delete(key);
+    for (const v of Array.isArray(value) ? value : [value]) facets.append(key, v);
+  }
   facets.delete('countries_exclude');
   facets.set('countries', 'bd');
   // `page` addresses the feed, it is not a search facet — the API would ignore it,
@@ -47,8 +50,9 @@ export const load: PageServerLoad = async ({ params, url, fetch }) => {
   // The country map for this feed's category, where the feed pins exactly one. The
   // reverse of the link /roles/[category] carries: this page answers "show me the
   // jobs", that one answers "where are they, and what do they pay".
+  const pinnedCategory = collection.params.category;
   const marketLink = categoryLandingLink(
-    Object.keys(collection.params).length === 1 ? (collection.params.category ?? null) : null
+    Object.keys(collection.params).length === 1 && typeof pinnedCategory === 'string' ? pinnedCategory : null
   );
   // The definition of this feed's subject, where the feed IS one skill. Same shape as
   // marketLink above and the third side of the same division: that link answers "where

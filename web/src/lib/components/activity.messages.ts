@@ -4,7 +4,7 @@ import { defineMessages } from '#lib/i18n/t.js';
 export const messages = defineMessages(
   {
     // The layout's base title; each child page overrides it with its own.
-    headTitle: 'Activity — freehire',
+    headTitle: 'Activity — Chakri.site',
     title: 'Activity',
     tablistLabel: 'Activity view',
     tabs: {
@@ -13,10 +13,10 @@ export const messages = defineMessages(
       hidden: 'Hidden',
     },
     headTitles: {
-      saved: 'Saved — Activity — freehire',
-      history: 'Viewed — Activity — freehire',
-      matches: 'Matches — Activity — freehire',
-      hidden: 'Hidden — Activity — freehire',
+      saved: 'Saved — Activity — Chakri.site',
+      history: 'Viewed — Activity — Chakri.site',
+      matches: 'Matches — Activity — Chakri.site',
+      hidden: 'Hidden — Activity — Chakri.site',
     },
     saved: {
       loadError: "Couldn't load your saved jobs.",
@@ -42,7 +42,7 @@ export const messages = defineMessages(
   },
   {
     ru: {
-      headTitle: 'Активность — freehire',
+      headTitle: 'Активность — Chakri.site',
       title: 'Активность',
       tablistLabel: 'Раздел активности',
       tabs: {
@@ -51,10 +51,10 @@ export const messages = defineMessages(
         hidden: 'Скрытые',
       },
       headTitles: {
-        saved: 'Сохранённые — Активность — freehire',
-        history: 'Просмотренные — Активность — freehire',
-        matches: 'Совпадения — Активность — freehire',
-        hidden: 'Скрытые — Активность — freehire',
+        saved: 'Сохранённые — Активность — Chakri.site',
+        history: 'Просмотренные — Активность — Chakri.site',
+        matches: 'Совпадения — Активность — Chakri.site',
+        hidden: 'Скрытые — Активность — Chakri.site',
       },
       saved: {
         loadError: 'Не удалось загрузить сохранённые вакансии.',

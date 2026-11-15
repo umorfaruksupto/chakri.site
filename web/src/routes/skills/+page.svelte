@@ -11,20 +11,20 @@
   const canonical = $derived(`${origin}/skills`);
   const count = (n: number) => n.toLocaleString('en-US');
   const description = $derived(
-    `Plain-language definitions for the ${count(data.total)} ${data.total === 1 ? 'skill' : 'skills'} freehire tags jobs with — what each one is, and who is hiring for it.`,
+    `Plain-language definitions for the ${count(data.total)} ${data.total === 1 ? 'skill' : 'skills'} Chakri.site tags jobs with — what each one is, and who is hiring for it.`,
   );
 
   const jsonLd = $derived(
     jsonLdScript([
       breadcrumbJsonLd([
-        { name: 'freehire', url: `${origin}/` },
+        { name: 'Chakri.site', url: `${origin}/` },
         { name: 'Skills', url: canonical },
       ]),
     ]),
   );
 </script>
 
-<Seo title="IT Skills Glossary · freehire" {description} {canonical} />
+<Seo title="IT Skills Glossary · Chakri.site" {description} {canonical} />
 <svelte:head>
   <!-- eslint-disable-next-line svelte/no-at-html-tags -- non-executable JSON-LD from jsonLdScript, which escapes `<` -->
   {@html jsonLd}

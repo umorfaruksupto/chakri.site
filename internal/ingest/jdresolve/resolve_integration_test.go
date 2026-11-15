@@ -98,7 +98,7 @@ func TestResolve_KnownJobSlugPassesThrough(t *testing.T) {
 		t.Fatalf("seed existing job: %v", err)
 	}
 
-	r := jdresolve.New(q, linkimport.New(pool, q, nil, pageClient{}, nil, nil), nil)
+	r := jdresolve.New(q, linkimport.New(pool, q, pageClient{}, nil, nil), nil)
 	got, err := r.Resolve(ctx, 1, jdresolve.Request{JobSlug: slug})
 	if err != nil {
 		t.Fatalf("Resolve: %v", err)
@@ -121,7 +121,7 @@ func TestResolve_UnknownJobSlugIsNotFound(t *testing.T) {
 	q := db.New(pool)
 	ctx := context.Background()
 
-	r := jdresolve.New(q, linkimport.New(pool, q, nil, pageClient{}, nil, nil), nil)
+	r := jdresolve.New(q, linkimport.New(pool, q, pageClient{}, nil, nil), nil)
 	_, err := r.Resolve(ctx, 1, jdresolve.Request{JobSlug: "does-not-exist"})
 	if !errors.Is(err, jdresolve.ErrJobNotFound) {
 		t.Errorf("err = %v, want ErrJobNotFound", err)
@@ -140,7 +140,7 @@ func TestResolve_PrivateJobSlugIsRefusedForAnotherUser(t *testing.T) {
 	stranger := seedUser(t, pool, "private-stranger@example.test")
 
 	pw := privatejob.NewWriter(q)
-	r := jdresolve.New(q, linkimport.New(pool, q, nil, pageClient{}, nil, nil), pw)
+	r := jdresolve.New(q, linkimport.New(pool, q, pageClient{}, nil, nil), pw)
 
 	slug, err := r.Resolve(ctx, owner, jdresolve.Request{
 		Text:  "We are hiring a backend engineer with Go experience.",
@@ -170,7 +170,7 @@ func TestResolve_RecognizedATSURLBecomesAPublicJob(t *testing.T) {
 	q := db.New(pool)
 	ctx := context.Background()
 
-	im := linkimport.New(pool, q, nil, pageClient{body: plainPage},
+	im := linkimport.New(pool, q, pageClient{body: plainPage},
 		map[string]sources.Source{"recruitee": boardServing("Senior Go Engineer")}, nil)
 	r := jdresolve.New(q, im, nil)
 
@@ -214,7 +214,7 @@ func TestResolve_RecognizedATSURLForAnAlreadyCarriedPostingDedups(t *testing.T) 
 	q := db.New(pool)
 	ctx := context.Background()
 
-	im := linkimport.New(pool, q, nil, pageClient{body: plainPage},
+	im := linkimport.New(pool, q, pageClient{body: plainPage},
 		map[string]sources.Source{"recruitee": boardServing("Senior Go Engineer")}, nil)
 	r := jdresolve.New(q, im, nil)
 	url := "https://acme.recruitee.com/o/senior-go"
@@ -245,7 +245,7 @@ func TestResolve_GenericURLBecomesAPrivateJob(t *testing.T) {
 	q := db.New(pool)
 	ctx := context.Background()
 
-	im := linkimport.New(pool, q, nil, pageClient{body: jobPostingPage}, nil, nil)
+	im := linkimport.New(pool, q, pageClient{body: jobPostingPage}, nil, nil)
 	pw := privatejob.NewWriter(q)
 	r := jdresolve.New(q, im, pw)
 	userID := seedUser(t, pool, "generic-url@example.test")
@@ -288,7 +288,7 @@ func TestResolve_UnreadableURLCreatesNoRow(t *testing.T) {
 	q := db.New(pool)
 	ctx := context.Background()
 
-	im := linkimport.New(pool, q, nil, pageClient{body: plainPage}, nil, nil)
+	im := linkimport.New(pool, q, pageClient{body: plainPage}, nil, nil)
 	r := jdresolve.New(q, im, privatejob.NewWriter(q))
 
 	_, err := r.Resolve(ctx, 1, jdresolve.Request{URL: "https://careers.mindera.test/about-us"})
@@ -310,7 +310,7 @@ func TestResolve_PastedTextBecomesAPrivateJob(t *testing.T) {
 	q := db.New(pool)
 	ctx := context.Background()
 
-	r := jdresolve.New(q, linkimport.New(pool, q, nil, pageClient{}, nil, nil), privatejob.NewWriter(q))
+	r := jdresolve.New(q, linkimport.New(pool, q, pageClient{}, nil, nil), privatejob.NewWriter(q))
 	userID := seedUser(t, pool, "pasted-text@example.test")
 
 	slug, err := r.Resolve(ctx, userID, jdresolve.Request{
@@ -350,7 +350,7 @@ func TestResolve_SameTextFromTwoUsersCreatesTwoRows(t *testing.T) {
 	q := db.New(pool)
 	ctx := context.Background()
 
-	r := jdresolve.New(q, linkimport.New(pool, q, nil, pageClient{}, nil, nil), privatejob.NewWriter(q))
+	r := jdresolve.New(q, linkimport.New(pool, q, pageClient{}, nil, nil), privatejob.NewWriter(q))
 	req := jdresolve.Request{Text: "Identical job description.", Title: "Engineer"}
 	userA := seedUser(t, pool, "submitter-a@example.test")
 	userB := seedUser(t, pool, "submitter-b@example.test")

@@ -12,6 +12,7 @@ import (
 	"github.com/strelov1/freehire/internal/ingest/sources"
 	"github.com/strelov1/freehire/internal/ingest/sourcestats"
 	"github.com/strelov1/freehire/internal/platform/db"
+	"github.com/strelov1/freehire/internal/search/pgsearch"
 	"github.com/strelov1/freehire/internal/search/search"
 )
 
@@ -30,11 +31,11 @@ const sourceFacetTimeout = 15 * time.Second
 // Rides along after the rollups have committed, like the catalogue-scale snapshot beside
 // it: a separate concern with its own failure mode, so it neither joins their transaction
 // nor changes this run's exit code. Every failure here is logged and swallowed.
-func rebuildSourceStats(ctx context.Context, reader, pool *pgxpool.Pool, meiliURL, meiliKey string) {
+func rebuildSourceStats(ctx context.Context, reader, pool *pgxpool.Pool, jobs *pgsearch.Searcher) {
 	// ONE report for every ending. The pass has five ways to fail and deciding what to say
 	// at each `return` is how a worker ends up with one exit path that says nothing — the
 	// lesson backfill-derive's vanishing cursor taught twice in an evening.
-	published, err := publishSourceStats(ctx, reader, pool, meiliURL, meiliKey)
+	published, err := publishSourceStats(ctx, reader, pool, jobs)
 	if err != nil {
 		log.Printf("rollup-stats: source snapshot not published: %v", err)
 		return
@@ -43,7 +44,7 @@ func rebuildSourceStats(ctx context.Context, reader, pool *pgxpool.Pool, meiliUR
 }
 
 // publishSourceStats does the work and returns how many sources it wrote.
-func publishSourceStats(ctx context.Context, reader, pool *pgxpool.Pool, meiliURL, meiliKey string) (int, error) {
+func publishSourceStats(ctx context.Context, reader, pool *pgxpool.Pool, jobs *pgsearch.Searcher) (int, error) {
 	q := db.New(pool)
 
 	agg, err := db.New(reader).AggregateOpenJobsBySource(ctx)
@@ -64,7 +65,7 @@ func publishSourceStats(ctx context.Context, reader, pool *pgxpool.Pool, meiliUR
 	// not hold it. Built once — it assembles every adapter.
 	registry := slices.Collect(maps.Keys(sources.Taxonomy()))
 
-	rows := sourcestats.Rows(registry, agg, previous, fetchBrowsableCounts(ctx, meiliURL, meiliKey), time.Now().UTC())
+	rows := sourcestats.Rows(registry, agg, previous, fetchBrowsableCounts(ctx, jobs), time.Now().UTC())
 
 	// Delete-and-reinsert in one transaction so a reader never sees a partial snapshot.
 	tx, err := pool.Begin(ctx)
@@ -96,16 +97,11 @@ func publishSourceStats(ctx context.Context, reader, pool *pgxpool.Pool, meiliUR
 // run: the Postgres-measured counts are still published, with the de-duplicated one
 // recorded as absent. It must never degrade to zero, which would state on a public page
 // that every source carries nothing.
-func fetchBrowsableCounts(ctx context.Context, meiliURL, meiliKey string) sourcestats.BrowsableCounts {
-	if meiliKey == "" {
-		log.Print("rollup-stats: MEILI_MASTER_KEY not set, publishing the source snapshot without de-duplicated counts")
-		return sourcestats.Unmeasured()
-	}
-
+func fetchBrowsableCounts(ctx context.Context, jobs *pgsearch.Searcher) sourcestats.BrowsableCounts {
 	fctx, cancel := context.WithTimeout(ctx, sourceFacetTimeout)
 	defer cancel()
 
-	res, err := search.NewClient(meiliURL, meiliKey).FacetCounts(fctx, search.FacetParams{
+	res, err := jobs.FacetCounts(fctx, search.FacetParams{
 		Facets: []string{sourceFacetAttr},
 	})
 	if err != nil {

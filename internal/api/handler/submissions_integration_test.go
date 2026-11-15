@@ -740,7 +740,7 @@ func TestSubmissionsPrefillEndToEnd(t *testing.T) {
 	userCookie, _ := iss.Issue(userID, testTokenVersion)
 	queries := db.New(pool)
 
-	importer := linkimport.New(pool, queries, nil, prefillPageClient{}, nil, nil)
+	importer := linkimport.New(pool, queries, prefillPageClient{}, nil, nil)
 	mod := moderation.New(moderation.NewQueriesRepository(queries, pool, enrich.Version))
 	sh := newSubmissionHandlers(queries, pool, mod, importer, sources.PostingURLResolver{})
 	app := fiber.New(fiber.Config{ErrorHandler: RenderError})

@@ -24,7 +24,7 @@ import (
 	"github.com/strelov1/freehire/internal/ingest/catalogstats"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/platform/worker"
-	"github.com/strelov1/freehire/internal/search/search"
+	"github.com/strelov1/freehire/internal/search/pgsearch"
 )
 
 const (
@@ -82,13 +82,13 @@ func run() int {
 	// transaction nor changes this run's exit code: the rollups are the worker's job,
 	// and they are already done.
 	done := worker.Stage("catalogue snapshot")
-	publish(ctx, cfg.RedisURL, cfg.MeiliURL, cfg.MeiliKey, db.New(analytics))
+	publish(ctx, cfg.RedisURL, pgsearch.New(analytics), db.New(analytics))
 	done()
 
 	// So does the per-source snapshot behind the public /sources page, for the same
 	// reason and on the same terms.
 	done = worker.Stage("source stats")
-	rebuildSourceStats(ctx, analytics, pool, cfg.MeiliURL, cfg.MeiliKey)
+	rebuildSourceStats(ctx, analytics, pool, pgsearch.New(analytics))
 	done()
 
 	// And the embedding-coverage snapshot behind /embeddings: a scan over every open
@@ -102,7 +102,7 @@ func run() int {
 
 // publish measures the catalogue and stores the snapshot every public surface reads.
 // Every failure here is logged and swallowed — see the call site.
-func publish(ctx context.Context, redisURL, meiliURL, meiliKey string, q *db.Queries) {
+func publish(ctx context.Context, redisURL string, jobs *pgsearch.Searcher, q *db.Queries) {
 	c, closeCache, err := snapshotCache(redisURL)
 	if err != nil {
 		log.Printf("rollup-stats: catalogue snapshot not published: %v", err)
@@ -127,18 +127,16 @@ func publish(ctx context.Context, redisURL, meiliURL, meiliKey string, q *db.Que
 	// unique jobs," which is a worse-labelled number than a slightly stale real one.
 	previous := catalogstats.Load(ctx, c, q).UniqueOpenJobs
 	unique := previous
-	if meiliKey == "" {
-		log.Print("rollup-stats: MEILI_MASTER_KEY not set, keeping the last published unique-jobs count")
-	} else {
-		// Bounded so a stalled Meilisearch response cannot hold this run open
-		// indefinitely — the SDK's own HTTP client has no overall request timeout.
-		mctx, cancel := context.WithTimeout(ctx, 10*time.Second)
-		fresh, ferr := uniqueOpenJobs(mctx, search.NewClient(meiliURL, meiliKey))
-		cancel()
-		if ferr != nil {
-			log.Printf("rollup-stats: unique-jobs count unavailable, keeping the last published figure: %v", ferr)
-		}
-		unique = resolveUniqueOpenJobs(previous, fresh, ferr)
+	{
+	// Bounded so a stalled Meilisearch response cannot hold this run open
+	// indefinitely — the SDK's own HTTP client has no overall request timeout.
+	mctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	fresh, ferr := uniqueOpenJobs(mctx, jobs)
+	cancel()
+	if ferr != nil {
+		log.Printf("rollup-stats: unique-jobs count unavailable, keeping the last published figure: %v", ferr)
+	}
+	unique = resolveUniqueOpenJobs(previous, fresh, ferr)
 	}
 
 	if err := publishSnapshot(ctx, q, c, channels, unique); err != nil {

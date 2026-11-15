@@ -13,8 +13,8 @@
 </script>
 
 <Seo
-  title="Terms of Service — freehire"
-  description="The terms for using freehire, the open-source IT job aggregator: your account, acceptable use, job listings, AI features, and liability."
+  title="Terms of Service — Chakri.site"
+  description="The terms for using Chakri.site, the open-source IT job aggregator: your account, acceptable use, job listings, AI features, and liability."
   {canonical}
 />
 
@@ -29,7 +29,7 @@
     </header>
 
     <p class="text-base leading-relaxed text-muted-foreground">
-      freehire (<a
+      Chakri.site (<a
         href="https://freehire.me"
         class="font-medium text-foreground underline-offset-4 hover:underline">freehire.me</a
       >), including our mobile app, is a free, open-source IT job aggregator. By using it, you
@@ -37,7 +37,7 @@
     </p>
 
     <p class="text-sm leading-relaxed text-muted-foreground">
-      freehire is operated by ILYA STRELOV TECNOLOGIA DA INFORMACAO LTDA (CNPJ
+      Chakri.site is operated by ILYA STRELOV TECNOLOGIA DA INFORMACAO LTDA (CNPJ
       58.774.293/0001-44), Florianópolis, Brazil.
     </p>
 

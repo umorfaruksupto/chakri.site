@@ -451,3 +451,17 @@ func IsCurrencyCode(s string) bool { return currencyRE.MatchString(s) }
 // model's value — 29 rows. The served facet is the COLUMN, written by two other
 // producers, and it carried 28,864. Measure the field a reader actually sees.
 const MaxExperienceYears = 25
+
+// Sector is the genre of a posting: a government vacancy (a ministry, a public body, a
+// state bank, a public university — read from an official circular) or any other. It is
+// derived from the source the posting was read from, never guessed from its text.
+const (
+	SectorGovernment = "government"
+	SectorPrivate    = "private"
+)
+
+// SectorValues lists the genres in display order.
+var SectorValues = []string{SectorGovernment, SectorPrivate}
+
+// GovernmentSources are the crawl sources whose every posting is a government vacancy.
+var GovernmentSources = []string{"bd_gov_portal", "teletalk_portal", "bdgovtjob"}

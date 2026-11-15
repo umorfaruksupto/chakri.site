@@ -24,8 +24,8 @@
   const heading = $derived(`${what} Jobs in ${where}`);
   const pageTitle = $derived(
     data.pageNumber > 1
-      ? `${heading} — page ${data.pageNumber} · freehire`
-      : `${heading} · freehire`,
+      ? `${heading} — page ${data.pageNumber} · Chakri.site`
+      : `${heading} · Chakri.site`,
   );
 
   /** Facet distribution → the rows a strip renders, biggest first. */
@@ -48,7 +48,7 @@
     jsonLdScript([
       collectionPageJsonLd(heading, data.intro, canonical, jobListItems(data.initial.items, origin)),
       breadcrumbJsonLd([
-        { name: 'freehire', url: `${origin}/` },
+        { name: 'Chakri.site', url: `${origin}/` },
         { name: 'Roles', url: `${origin}/roles` },
         { name: what, url: `${origin}/roles/${data.categorySlug}` },
         { name: heading, url: base },

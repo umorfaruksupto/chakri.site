@@ -87,7 +87,7 @@ func TestJDResolveEndpoint(t *testing.T) {
 	cookie, _ := iss.Issue(userID, testTokenVersion)
 	queries := db.New(pool)
 
-	im := linkimport.New(pool, queries, nil, jdPageClient{body: jdVacancyPage}, nil, nil)
+	im := linkimport.New(pool, queries, jdPageClient{body: jdVacancyPage}, nil, nil)
 	resolver := jdresolve.New(queries, im, privatejob.NewWriter(queries))
 	h := newJDResolveHandlers(resolver)
 
@@ -182,7 +182,7 @@ func TestJDResolveEndpoint(t *testing.T) {
 	})
 
 	t.Run("unreadable URL is a 422", func(t *testing.T) {
-		unreadableIM := linkimport.New(pool, queries, nil, jdPageClient{body: jdAboutPage}, nil, nil)
+		unreadableIM := linkimport.New(pool, queries, jdPageClient{body: jdAboutPage}, nil, nil)
 		unreadableResolver := jdresolve.New(queries, unreadableIM, privatejob.NewWriter(queries))
 		unreadableH := newJDResolveHandlers(unreadableResolver)
 		unreadableApp := fiber.New(fiber.Config{ErrorHandler: RenderError})
@@ -203,7 +203,7 @@ func TestJDResolveEndpoint(t *testing.T) {
 	})
 
 	t.Run("a network failure resolving the URL is a 422, not a 500", func(t *testing.T) {
-		failingIM := linkimport.New(pool, queries, nil, failingPageClient{}, nil, nil)
+		failingIM := linkimport.New(pool, queries, failingPageClient{}, nil, nil)
 		failingResolver := jdresolve.New(queries, failingIM, privatejob.NewWriter(queries))
 		failingH := newJDResolveHandlers(failingResolver)
 		failingApp := fiber.New(fiber.Config{ErrorHandler: RenderError})

@@ -2,42 +2,39 @@ import { describe, it, expect } from 'vitest';
 import { starterSuggestions } from './suggestions';
 import type { FacetCounts } from './types';
 
-// What an empty search box offers. The point is to answer "I don't know what I can
-// type here", so the list has to show the SHAPE of the catalogue rather than its
-// biggest buckets — measured on production those were Management (266,883, a category
-// since retired), Sales (179,993) and Support (127,110), which read as a different
-// website to someone who came for engineering work.
+// What an empty search box offers. This board covers the whole country and every
+// sector, so the list is the busiest categories of the catalogue — not a tech-first
+// curated order — capped per group so one sector cannot fill it.
 
 const counts = (category: Record<string, number>): FacetCounts =>
   ({ total: 0, facets: { category } }) as unknown as FacetCounts;
 
 describe('starterSuggestions', () => {
-  it('leads with engineering, not with the biggest bucket', () => {
+  it('leads with the busiest category, whatever its sector', () => {
     const got = starterSuggestions(
       counts({ healthcare: 266883, sales: 179993, backend: 8000, software_engineering: 89465 }),
     );
-    expect(got[0]?.slug).toBe('software_engineering');
+    expect(got[0]?.slug).toBe('healthcare');
   });
 
-  it('spans the groups instead of spending every row on engineering', () => {
-    // Engineering alone carries 13 categories, so a flat "first N in curated order"
-    // would fill the whole list with it and never reach a designer or a PM.
+  it('reaches non-tech sectors', () => {
     const got = starterSuggestions(
-      counts({
-        backend: 8000, frontend: 7000, fullstack: 6000, devops: 5000, sre: 4000,
-        mobile: 3000, hardware: 2000, embedded: 1000, blockchain: 900,
-        architecture: 800, network_engineering: 700, industrial_engineering: 600,
-        design: 40005, product: 30000,
-      }),
+      counts({ education: 900, finance: 800, healthcare: 700, banking: 1, backend: 10, qa: 5 }),
     );
     const slugs = got.map((s) => s.slug);
-    expect(slugs).toContain('design');
-    expect(slugs).toContain('product');
+    expect(slugs).toContain('education');
+    expect(slugs).toContain('finance');
+    expect(slugs).toContain('healthcare');
   });
 
-  it('takes the busiest category of each group as its representative', () => {
-    const got = starterSuggestions(counts({ backend: 8000, software_engineering: 89465 }));
-    expect(got[0]?.slug).toBe('software_engineering');
+  it('lets one group contribute at most two rows', () => {
+    const got = starterSuggestions(
+      counts({
+        backend: 9000, frontend: 8000, fullstack: 7000, devops: 6000,
+        education: 100, finance: 90,
+      }),
+    );
+    expect(got.map((s) => s.slug)).toEqual(['backend', 'frontend', 'education', 'finance']);
   });
 
   it('offers a category no measurement covers not at all', () => {
@@ -60,49 +57,19 @@ describe('starterSuggestions', () => {
     expect(got[0]?.kind).toBe('category');
   });
 
-  // `other` is a real category and a useless suggestion: it names nothing, so it
-  // cannot answer the question the empty box is asking.
   it('never offers the catch-all category', () => {
     const got = starterSuggestions(counts({ other: 500000, backend: 8000 }));
     expect(got.map((s) => s.slug)).not.toContain('other');
   });
 
-  it('puts the consumer industries last', () => {
-    const got = starterSuggestions(counts({ healthcare: 77787, backend: 8000 }));
-    expect(got.map((s) => s.slug)).toEqual(['backend', 'healthcare']);
-  });
-
-  // The curated group order is a priority, not just a sequence: Engineering, Data &
-  // AI, Quality & Security and Design & Creative come first because that is who this
-  // catalogue is for. Taking one per group flattens that priority — measured against
-  // production it spent half the list on Management, Sales, HR, Operations and
-  // Healthcare. Two per group spends the ten rows on the groups that lead.
-  it('gives each leading group two rows before reaching a later one', () => {
+  it('stops at the limit', () => {
     const got = starterSuggestions(
       counts({
-        software_engineering: 89598, devops: 53313,
-        data_analytics: 77404, data_engineering: 42090,
-        security: 73684, qa: 28985,
-        design: 40023, creative: 9000,
-        product: 57120, project_management: 68851,
-        sales: 180253, hr: 15369, healthcare: 78498,
+        education: 9, finance: 8, healthcare: 7, sales: 6, marketing: 5, hr: 4,
+        design: 3, product: 2, qa: 1, backend: 1, logistics: 1, retail: 1,
       }),
     );
-    const slugs = got.map((s) => s.slug);
-    expect(slugs).toEqual([
-      'software_engineering', 'devops',
-      'data_analytics', 'data_engineering',
-      'security', 'qa',
-      'design', 'creative',
-      'project_management', 'product',
-    ]);
-    expect(slugs).not.toContain('sales');
-    expect(slugs).not.toContain('healthcare');
-  });
-
-  it('moves on when a leading group cannot fill its two rows', () => {
-    const got = starterSuggestions(counts({ backend: 8000, design: 40023, creative: 9000 }));
-    expect(got.map((s) => s.slug)).toEqual(['backend', 'design', 'creative']);
+    expect(got).toHaveLength(10);
   });
 
   it('offers nothing at all when nothing has been measured yet', () => {

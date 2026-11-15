@@ -6,6 +6,7 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/strelov1/freehire/internal/dict/vocab"
 	"github.com/strelov1/freehire/internal/search/search"
 )
 
@@ -23,6 +24,18 @@ const (
 	kBool
 	kNum
 )
+
+// sectorExpr is the genre of a posting, derived from its source. The list is a fixed
+// vocabulary of identifiers, so it is written into the expression rather than bound.
+var sectorExpr = "(CASE WHEN j.source IN (" + quoteList(vocab.GovernmentSources) + ") THEN '" + vocab.SectorGovernment + "' ELSE '" + vocab.SectorPrivate + "' END)"
+
+func quoteList(values []string) string {
+	quoted := make([]string, len(values))
+	for i, v := range values {
+		quoted[i] = "'" + strings.ReplaceAll(v, "'", "''") + "'"
+	}
+	return strings.Join(quoted, ", ")
+}
 
 // arrayCols are the jobs columns that hold text[] values.
 var arrayCols = map[string]bool{
@@ -60,6 +73,8 @@ var enrichmentBools = map[string]bool{"visa_sponsorship": true}
 // attr resolves a document attribute to a SQL expression over the jobs alias j and its kind.
 func attr(name string) (expr string, k kind, ok bool) {
 	switch {
+	case name == "sector":
+		return sectorExpr, kText, true
 	case name == "id":
 		return "j.id", kNum, true
 	case name == "posted_ts":

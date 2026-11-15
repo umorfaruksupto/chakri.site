@@ -24,7 +24,6 @@ import (
 	"github.com/strelov1/freehire/internal/ingest/sources"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/platform/worker"
-	"github.com/strelov1/freehire/internal/search/search"
 )
 
 func main() { worker.Main(run) }
@@ -36,7 +35,7 @@ func run() int {
 		return 1
 	}
 
-	ctx, cfg, pool, cleanup, err := worker.Bootstrap(context.Background())
+	ctx, _, pool, cleanup, err := worker.Bootstrap(context.Background())
 	if err != nil {
 		log.Printf("database: %v", err)
 		return 1
@@ -44,20 +43,10 @@ func run() int {
 	defer cleanup()
 	q := db.New(pool)
 
-	// Push each newly-written job straight to the live search index when the engine is
-	// configured (MEILI_MASTER_KEY set), mirroring cmd/ingest — the company page and
-	// /jobs search read from Meili, so without this a resolved job stays invisible there
-	// until the next full reindex. Best-effort inside the importer; absent the key, nil
-	// skips the push.
-	var idx *search.Client
-	if cfg.MeiliKey != "" {
-		idx = search.NewClient(cfg.MeiliURL, cfg.MeiliKey)
-	}
-
 	// One SSRF-guarded client backs both the single-page resolvers and the ingest registry
 	// board coverage falls back to, so a resolve and a crawl share transport and rate limits.
 	ingestClient := sources.NewClient()
-	im := linkimport.New(pool, q, idx, ingestClient, sources.All(ingestClient), boardresolve.New())
+	im := linkimport.New(pool, q, ingestClient, sources.All(ingestClient), boardresolve.New())
 
 	var saved, skipped, failed int
 	for _, raw := range urls {

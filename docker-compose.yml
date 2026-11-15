@@ -28,19 +28,6 @@ services:
       timeout: 5s
       retries: 5
 
-  # Search backend for GET /api/v1/jobs/search and the reindex command. The
-  # huggingFace embedder downloads and runs its model inside this container, so
-  # the model is cached in the meilisearch_data volume across restarts.
-  meilisearch:
-    image: getmeili/meilisearch:v1.49.0
-    environment:
-      MEILI_MASTER_KEY: "${MEILI_MASTER_KEY:-dev-insecure-meili-key}"
-      MEILI_ENV: development
-    ports:
-      - "${MEILI_HOST_PORT:-7700}:7700"
-    volumes:
-      - meilisearch_data:/meili_data
-
   # Backs the shared rate limiter (internal/ratelimit). A required dependency, not
   # an optional one like Meili — no volume, since rate-limit counters are
   # ephemeral/TTL'd and losing them on restart is a fail-open no-op, not data loss.
@@ -170,10 +157,6 @@ services:
       OAUTH_APPLE_TEAM_ID: "${OAUTH_APPLE_TEAM_ID:-}"
       OAUTH_APPLE_KEY_ID: "${OAUTH_APPLE_KEY_ID:-}"
       OAUTH_APPLE_PRIVATE_KEY: "${OAUTH_APPLE_PRIVATE_KEY:-}"
-      # Search is optional: an empty MEILI_MASTER_KEY disables the search
-      # endpoint without affecting the rest of the API.
-      MEILI_URL: "http://meilisearch:7700"
-      MEILI_MASTER_KEY: "${MEILI_MASTER_KEY:-dev-insecure-meili-key}"
       REDIS_URL: "redis://redis:6379/0"
     ports:
       - "${HIRE_HOST_PORT:-8080}:8080"
@@ -199,4 +182,3 @@ services:
 
 volumes:
   pgdata:
-  meilisearch_data:

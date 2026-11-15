@@ -9,7 +9,7 @@ import (
 
 	"github.com/strelov1/freehire/internal/job/jobview"
 	"github.com/strelov1/freehire/internal/search/search"
-	"github.com/strelov1/freehire/internal/search/suggest"
+	"github.com/strelov1/freehire/internal/search/searchdemand"
 )
 
 type fakeSearcher struct {
@@ -366,8 +366,8 @@ func TestDemandKey_StripsMatchingQuotePairBeforeNormalising(t *testing.T) {
 	if quoted != typed {
 		t.Fatalf("demandKey(quoted) = %q, demandKey(typed) = %q, want equal", quoted, typed)
 	}
-	if quoted != suggest.Title("Founding Engineer") {
-		t.Fatalf("demandKey(quoted) = %q, want %q", quoted, suggest.Title("Founding Engineer"))
+	if quoted != searchdemand.Title("Founding Engineer") {
+		t.Fatalf("demandKey(quoted) = %q, want %q", quoted, searchdemand.Title("Founding Engineer"))
 	}
 }
 
@@ -376,11 +376,11 @@ func TestDemandKey_StripsMatchingQuotePairBeforeNormalising(t *testing.T) {
 // side would rewrite text nobody asked to rewrite.
 func TestDemandKey_LeavesUnmatchedQuoteAlone(t *testing.T) {
 	leading := demandKey(`"Founding Engineer`)
-	if want := suggest.Title(`"Founding Engineer`); leading != want {
+	if want := searchdemand.Title(`"Founding Engineer`); leading != want {
 		t.Fatalf("demandKey(leading-only) = %q, want %q (untouched)", leading, want)
 	}
 	trailing := demandKey(`Founding Engineer"`)
-	if want := suggest.Title(`Founding Engineer"`); trailing != want {
+	if want := searchdemand.Title(`Founding Engineer"`); trailing != want {
 		t.Fatalf("demandKey(trailing-only) = %q, want %q (untouched)", trailing, want)
 	}
 }

@@ -145,11 +145,11 @@
   // The direct-apply shortcut in the action row below. Only `jobview.Job` carries the
   // outbound `url` (and the `source` the apply-intent event reports) — `jobview.Card`
   // (saved / lists / tracking board) does not, so those surfaces render no button
-  // rather than guessing a destination. See freehire#2755: widening Card is a separate,
+  // rather than guessing a destination. See Chakri.site#2755: widening Card is a separate,
   // deliberately deferred change (it touches CardInput, both call sites, and the SPA
   // contracts), so this narrows to the shape that already carries the field.
   // An empty url is a posting with nowhere outside to send the candidate: a vacancy taking
-  // applications on freehire, whose Apply opens its own job page, where the form is. Only
+  // applications on Chakri.site, whose Apply opens its own job page, where the form is. Only
   // `jobview.Job` carries that flag, like `url`.
   // A closed posting takes no applications, so it offers no Apply at all.
   const applyJob = $derived('url' in job && job.url && !job.closed_at ? job : null);
@@ -687,7 +687,7 @@
          as a distinct group instead of crowding Save's own affirmative slot. -->
     {#if applyJob || onHide}
       <div class="ml-auto flex shrink-0 items-center gap-2">
-        <!-- Direct-apply shortcut (freehire#2755): a way out to the posting's own site
+        <!-- Direct-apply shortcut (Chakri.site#2755): a way out to the posting's own site
              without opening the job page first. Outline, never the brand-green primary —
              that loud slot is reserved for auto-apply on the job page itself, and a list
              card outshouting the page it links to states the wrong priority. `bg-transparent`

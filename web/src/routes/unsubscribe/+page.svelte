@@ -94,7 +94,7 @@
 </script>
 
 <svelte:head>
-  <title>Email settings — freehire</title>
+  <title>Email settings — Chakri.site</title>
   <meta name="robots" content="noindex" />
 </svelte:head>
 

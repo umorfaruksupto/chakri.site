@@ -67,8 +67,8 @@ func NewManifest(cfg ManifestConfig) Manifest {
 	m := Manifest{
 		OJCPVersion: Version,
 		Provider: Provider{
-			Name:        "freehire",
-			Description: "An open-source IT job aggregator: postings from many sources, normalised into one schema, deduplicated and enriched.",
+			Name:        "Chakri.site",
+			Description: "A Bangladesh job aggregator: circulars and postings from employer career pages, normalised into one schema and deduplicated.",
 		},
 		Tools:          cfg.Tools,
 		Auth:           &ManifestAuth{Required: false},

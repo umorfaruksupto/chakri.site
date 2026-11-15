@@ -30,7 +30,7 @@ import (
 	"github.com/strelov1/freehire/internal/engage/webhooknotify"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/platform/worker"
-	"github.com/strelov1/freehire/internal/search/search"
+	"github.com/strelov1/freehire/internal/search/pgsearch"
 )
 
 func main() {
@@ -44,13 +44,6 @@ func run() int {
 		return 1
 	}
 	defer cleanup()
-
-	// Matching needs the search index. Treat absence as "feature disabled" (exit 0),
-	// not an error, so an unprovisioned cron stays quiet.
-	if cfg.MeiliKey == "" {
-		log.Printf("notify: search not configured (MEILI_MASTER_KEY); nothing to do")
-		return 0
-	}
 
 	queries := db.New(pool)
 
@@ -83,7 +76,7 @@ func run() int {
 			router[notify.ChannelEmail] = emailnotify.NewNotifier(tracked, cfg.NotifyEmailFrom, cfg.FrontendOrigin, emailprefs.NewLinks(cfg.JWTSecret, cfg.FrontendOrigin))
 		}
 	}
-	searcher := search.NewClient(cfg.MeiliURL, cfg.MeiliKey)
+	searcher := pgsearch.New(pool)
 	runner := notify.New(queries, searcher, router, notify.DefaultConfig())
 
 	stats, err := runner.Run(ctx)

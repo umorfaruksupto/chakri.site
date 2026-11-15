@@ -10,14 +10,14 @@
 
   const canonical = $derived(`${page.url.origin}/privacy`);
 
-  // Static effective date — freehire has no Date.now-driven content, and a hard
+  // Static effective date — Chakri.site has no Date.now-driven content, and a hard
   // date is what a privacy policy needs. Bump this whenever the policy changes.
   const lastUpdated = 'November 5, 2026';
 </script>
 
 <Seo
-  title="Privacy Policy — freehire"
-  description="How freehire, the open-source IT job aggregator, collects, uses, and stores your data: accounts, job tracking, CV analysis, cookies, and third-party services."
+  title="Privacy Policy — Chakri.site"
+  description="How Chakri.site, the open-source IT job aggregator, collects, uses, and stores your data: accounts, job tracking, CV analysis, cookies, and third-party services."
   {canonical}
 />
 
@@ -32,7 +32,7 @@
     </header>
 
     <p class="text-base leading-relaxed text-muted-foreground">
-      freehire (<a
+      Chakri.site (<a
         href="https://freehire.me"
         class="font-medium text-foreground underline-offset-4 hover:underline">freehire.me</a
       >) is a free, open-source IT job aggregator. This policy explains what data we collect, why,
@@ -41,7 +41,7 @@
     </p>
 
     <p class="text-sm leading-relaxed text-muted-foreground">
-      freehire is operated by ILYA STRELOV TECNOLOGIA DA INFORMACAO LTDA (CNPJ
+      Chakri.site is operated by ILYA STRELOV TECNOLOGIA DA INFORMACAO LTDA (CNPJ
       58.774.293/0001-44), Florianópolis, Brazil, which is the controller of your personal data.
     </p>
 
@@ -133,9 +133,9 @@
     </section>
 
     <section class="flex flex-col gap-3">
-      <h2 class="text-xl font-semibold tracking-tight">Applying on freehire</h2>
+      <h2 class="text-xl font-semibold tracking-tight">Applying on Chakri.site</h2>
       <p class="text-sm leading-relaxed text-muted-foreground">
-        Some vacancies are published by their employer directly on freehire and take applications
+        Some vacancies are published by their employer directly on Chakri.site and take applications
         here. When you apply to one, we email that employer the CV you chose, your answers to their
         questions, your note and your email address, so they can reply to you. Nothing reaches an
         employer until you press Send, and only the employer of that vacancy receives it. We keep a
@@ -148,7 +148,7 @@
     <section class="flex flex-col gap-3">
       <h2 class="text-xl font-semibold tracking-tight">Third-party services</h2>
       <p class="text-sm leading-relaxed text-muted-foreground">
-        We rely on a small set of processors to run freehire:
+        We rely on a small set of processors to run Chakri.site:
       </p>
       <ul class="flex flex-col gap-2 text-sm leading-relaxed text-muted-foreground">
         <li>
@@ -176,7 +176,7 @@
           — only if you choose to sign in with them, to verify your identity and email.
         </li>
         <li>
-          <span class="font-medium text-foreground">ChatGPT Actions</span> — if you connect freehire
+          <span class="font-medium text-foreground">ChatGPT Actions</span> — if you connect Chakri.site
           to a custom GPT, ChatGPT sends your search and tracking requests (authenticated with your
           API key) to our API. Your use of ChatGPT is also governed by OpenAI's own privacy policy.
         </li>
@@ -221,7 +221,7 @@
           vocabulary that runs entirely on our own servers. Only when that cannot decide do we send
           the sender, the subject, and the first 4,000 characters of the body to TypeSafe, and, if
           TypeSafe cannot answer, to our language-model provider (see “Third-party services”). No
-          human at freehire reads your mail, except where you explicitly ask us to look at a
+          human at Chakri.site reads your mail, except where you explicitly ask us to look at a
           specific message for support, or where we are legally required to.
         </li>
         <li>
@@ -232,7 +232,7 @@
         </li>
       </ul>
       <p class="text-sm leading-relaxed text-muted-foreground">
-        freehire's use and transfer to any other app of information received from Google APIs will
+        Chakri.site's use and transfer to any other app of information received from Google APIs will
         adhere to the
         <a
           href="https://developers.google.com/terms/api-services-user-data-policy"
@@ -252,7 +252,7 @@
         on, and switching it on for one CV does not affect any other.
       </p>
       <p class="text-sm leading-relaxed text-muted-foreground">
-        When it is on, the links in that CV's PDF point at freehire and forward to the real
+        When it is on, the links in that CV's PDF point at Chakri.site and forward to the real
         destination. Following one records the time, the browser and operating system family, the
         device type, and the host — not the full address — of the page the visitor came from. It
         also records a keyed hash of the visitor's IP address and browser identity, so that repeat

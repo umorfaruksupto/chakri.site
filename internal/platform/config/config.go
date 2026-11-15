@@ -93,10 +93,6 @@ type Settings struct {
 
 	// Meilisearch backs the job search endpoint and the reindex command. Shared
 	// via Load (both cmd/server and cmd/reindex read it). Search is optional:
-	// MeiliKey empty ⇒ search is disabled and the server still starts (see
-	// cmd/server), so the requirement is enforced at the call site, not here.
-	MeiliURL string
-	MeiliKey string
 
 	// RedisURL backs shared application caches. Unlike Meili,
 	// Redis is a required dependency — there is no optional/disabled mode — so
@@ -429,8 +425,6 @@ func Load() Settings {
 		GmailTokenKey:           decodeKey(os.Getenv("GMAIL_TOKEN_KEY")),
 		MailboxDomain:           os.Getenv("MAILBOX_DOMAIN"),
 		TypesafeAPIKey:          os.Getenv("TYPESAFE_API_KEY"),
-		MeiliURL:                env("MEILI_URL", "http://localhost:7700"),
-		MeiliKey:                os.Getenv("MEILI_MASTER_KEY"),
 		RedisURL:                env("REDIS_URL", "redis://localhost:6379/0"),
 
 		AutoApplyOrchestratorSecret: os.Getenv("AUTO_APPLY_ORCHESTRATOR_SECRET"),

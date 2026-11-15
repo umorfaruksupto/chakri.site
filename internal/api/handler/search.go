@@ -23,7 +23,7 @@ import (
 	"github.com/strelov1/freehire/internal/platform/cache"
 	"github.com/strelov1/freehire/internal/platform/db"
 	"github.com/strelov1/freehire/internal/search/search"
-	"github.com/strelov1/freehire/internal/search/suggest"
+	"github.com/strelov1/freehire/internal/search/searchdemand"
 )
 
 // searchHandlers serves the Meilisearch-backed job search surfaces: the keyword
@@ -629,7 +629,7 @@ func (h *searchHandlers) dropPendingRemovals(ctx context.Context, res search.Sea
 // query and the title it names land on one row.
 func (h *searchHandlers) recordQuery(raw string) {
 	q := demandKey(raw)
-	if !suggest.Recordable(q) || h.queries == nil {
+	if !searchdemand.Recordable(q) || h.queries == nil {
 		return
 	}
 	go func() {
@@ -641,7 +641,7 @@ func (h *searchHandlers) recordQuery(raw string) {
 	}()
 }
 
-// demandKey normalises a raw `q` into the same key suggest.Title gives a mined
+// demandKey normalises a raw `q` into the same key searchdemand.Title gives a mined
 // posting title. A title suggestion's click sends its query wrapped in a matching
 // pair of `"` (see the search-suggestions spec) — that wrapper is Meilisearch's own
 // quoting syntax, not part of the phrase, so it is stripped before normalising.
@@ -651,7 +651,7 @@ func demandKey(raw string) string {
 	if len(raw) >= 2 && strings.HasPrefix(raw, `"`) && strings.HasSuffix(raw, `"`) {
 		raw = raw[1 : len(raw)-1]
 	}
-	return suggest.Title(raw)
+	return searchdemand.Title(raw)
 }
 
 // searchSort builds the Meilisearch sort directive from ?sort=<field>&order=<dir>.

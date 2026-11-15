@@ -9,6 +9,7 @@ import (
 	"github.com/strelov1/freehire/internal/ingest/catalogstats"
 	"github.com/strelov1/freehire/internal/ingest/telegram"
 	"github.com/strelov1/freehire/internal/platform/cache"
+	"github.com/strelov1/freehire/internal/search/pgsearch"
 	"github.com/strelov1/freehire/internal/search/search"
 )
 
@@ -62,7 +63,7 @@ func configuredTelegramChannels(ctx context.Context, q telegram.ChannelLister) (
 // takes the count rather than finding it itself: a live index isn't part of the
 // catalogue Compute measures from Postgres, and reaching for Meilisearch there would
 // put an unrelated dependency (and a second failure mode) behind it.
-func uniqueOpenJobs(ctx context.Context, client *search.Client) (int64, error) {
+func uniqueOpenJobs(ctx context.Context, client *pgsearch.Searcher) (int64, error) {
 	res, err := client.Search(ctx, search.SearchParams{Limit: 1})
 	if err != nil {
 		return 0, err

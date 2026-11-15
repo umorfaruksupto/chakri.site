@@ -25,6 +25,24 @@
   // the publisher, so the entity is stated on the page a searcher actually lands on
   // without the feed claiming to BE the site.
   const jsonLd = $derived(jsonLdScript([siteOrganizationJsonLd(origin)]));
+
+  // The genre tabs: government vacancies are read from official circulars and are a
+  // different kind of search from private-sector jobs, so they get their own view of
+  // the same feed. Each tab keeps the other filters and swaps only `sector`.
+  const genres = [
+    { value: null, label: 'সব চাকরি' },
+    { value: 'government', label: 'সরকারি চাকরি' },
+    { value: 'private', label: 'বেসরকারি চাকরি' },
+  ] as const;
+  const activeGenre = $derived(new URLSearchParams(data.filterParams).get('sector'));
+  function genreHref(value: string | null): string {
+    const params = new URLSearchParams(data.filterParams);
+    params.delete('page');
+    if (value) params.set('sector', value);
+    else params.delete('sector');
+    const qs = params.toString();
+    return qs ? `/jobs?${qs}` : '/jobs';
+  }
 </script>
 
 <Seo
@@ -44,6 +62,20 @@
        the on-screen title was redundant. sr-only takes no layout space. -->
   <h1 class="sr-only">Jobs in Bangladesh</h1>
   <h2 class="sr-only">Job listings</h2>
+  <nav class="mb-4 flex flex-wrap gap-2" aria-label="চাকরির ধরন">
+    {#each genres as genre (genre.label)}
+      <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- same-page filter link built from the current query -->
+      <a
+        href={genreHref(genre.value)}
+        aria-current={activeGenre === genre.value ? 'page' : undefined}
+        class="rounded-full border border-border px-4 py-1.5 text-sm transition-colors hover:text-foreground {activeGenre === genre.value
+          ? 'bg-foreground text-background'
+          : 'text-muted-foreground'}"
+      >
+        {genre.label}
+      </a>
+    {/each}
+  </nav>
   <JobsView
     initial={data.initial}
     initialParams={data.filterParams}

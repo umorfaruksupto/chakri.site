@@ -1,35 +1,51 @@
-// Company logos are served from our own logo.freehire.me proxy. It fronts a free
-// favicon service (faviconapi.com) that resolves the real brand mark for most
-// company names; on a miss the proxy returns a clean 404 so each consumer falls
-// back to its own placeholder (the SVG monogram in the SPA, a monogram tile in the
-// OG card). No third-party token or attribution ships in the browser — the proxy
-// owns everything server-side. Resolves by company name, since that is all most
-// call sites carry (job rows, search, referrals).
-const COMPANY_LOGO_BASE = 'https://logo.freehire.me';
+import companyDomains from '#lib/data/companyDomains.json';
 
-/** The proxy logo URL for a company name, or null when there is no name. */
-export function companyLogoUrl(name: string): string | null {
-  if (!name) return null;
-  return `${COMPANY_LOGO_BASE}/${encodeURIComponent(name)}`;
+// Company logos come from the employer's OWN domain through a free favicon service
+// (no key, no account, no proxy of ours). The domain is looked up from the company name
+// in `data/companyDomains.json`, built from the Bangladesh employer seed
+// (cmd/seed-career-pages/bd-companies.txt). A name with no known domain returns null, so
+// every consumer shows its monogram instead of a guessed — and possibly wrong — brand.
+const FAVICON_BASE = 'https://www.google.com/s2/favicons';
+
+// Employers whose seed name differs from how their postings spell them.
+const EXTRA_DOMAINS: Record<string, string> = {
+  walton: 'waltonbd.com',
+  pran: 'pranfoods.net',
+  squaregroup: 'squaregroup.com',
+  square: 'squaregroup.com',
+  aci: 'aci-bd.com',
+};
+
+const LEGAL_WORDS = /(the|limited|ltd|plc|pvt|private|company|co|inc|corporation|bangladesh|bd)/g;
+
+/** The same fold the seed map was built with: lower-case, corporate words and
+ *  punctuation removed. */
+function nameKey(name: string): string {
+  return name.toLowerCase().replace(LEGAL_WORDS, '').replace(/[^a-z0-9]/g, '');
 }
 
-/** The proxy logo URL for a SOURCE, resolved from its DISPLAY NAME — "Greenhouse",
- *  "BambooHR", "Telegram" — exactly as `companyLogoUrl` resolves a company.
- *
- *  Not from a host, which is what the first version of this did. The proxy resolves a
- *  brand from a name; a host is either a 404 (a per-tenant subdomain such as
- *  `jobs.smartrecruiters.com` or `2020companies.wd1.myworkdayjobs.com`) or, worse, the
- *  right image for the WRONG company, because an ATS posting's URL is often on the
- *  employer's own domain — production served Bankrate's mark for Greenhouse and ZEREN
- *  GROUP's for SuccessFactors. Measured against the live proxy on 2026-09-16: 14 of 15
- *  source names resolve; hosts were about half 404 and half wrong brand.
- *
- *  A miss still 404s, so every caller needs its own fallback — the proxy cannot tell the
- *  difference between "no such brand" and "not today". */
-export function sourceLogoUrl(displayName: string, domain?: string): string | null {
-  if (!displayName) return null;
-  const url = `${COMPANY_LOGO_BASE}/${encodeURIComponent(displayName)}`;
-  return domain ? `${url}?domain=${encodeURIComponent(domain)}` : url;
+/** The employer's domain, or null when none is known. */
+export function companyDomain(name: string): string | null {
+  const key = nameKey(name);
+  if (!key) return null;
+  return (companyDomains as Record<string, string>)[key] ?? EXTRA_DOMAINS[key] ?? null;
+}
+
+function faviconUrl(domain: string): string {
+  return `${FAVICON_BASE}?domain=${encodeURIComponent(domain)}&sz=128`;
+}
+
+/** The logo URL for a company name, or null when there is no known domain. */
+export function companyLogoUrl(name: string): string | null {
+  if (!name) return null;
+  const domain = companyDomain(name);
+  return domain ? faviconUrl(domain) : null;
+}
+
+/** The logo URL for a SOURCE, from its own domain. Null without one, so the caller
+ *  draws its monogram. */
+export function sourceLogoUrl(_displayName: string, domain?: string): string | null {
+  return domain ? faviconUrl(domain) : null;
 }
 
 /** A source's own domain, for the sources whose logo the proxy cannot find — or could find
@@ -49,6 +65,11 @@ export function sourceLogoUrl(displayName: string, domain?: string): string | nu
  *  Add an entry when a source's card shows the wrong mark or none; verify it resolves before
  *  committing, the same way these were. */
 export const SOURCE_LOGO_DOMAINS: Record<string, string> = {
+  smartrecruiters: 'smartrecruiters.com',
+  greenhouse: 'greenhouse.io',
+  lever: 'lever.co',
+  ashby: 'ashbyhq.com',
+  workable: 'workable.com',
   successfactors: 'successfactors.com',
   zohorecruit: 'zoho.com',
   jazzhr: 'jazzhr.com',

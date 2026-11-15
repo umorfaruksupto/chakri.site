@@ -55,7 +55,7 @@ func agentNotesFor(j jobview.Job) string {
 	}
 
 	note := fmt.Sprintf(
-		"Posting-reality signal (freehire): this posting is %s — %d of %d checks fired",
+		"Posting-reality signal (Chakri.site): this posting is %s — %d of %d checks fired",
 		verdict, len(g.Criteria), g.CriteriaTotal,
 	)
 	if reasons := criterionSentences(g.Criteria); len(reasons) > 0 {

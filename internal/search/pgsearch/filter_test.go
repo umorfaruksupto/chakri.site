@@ -67,3 +67,18 @@ func TestTextClause(t *testing.T) {
 		t.Fatalf("empty query = %q", got)
 	}
 }
+
+func TestSectorFilterReadsTheSource(t *testing.T) {
+	sql, args, err := translate(search.Filter([]string{search.Eq("sector", "government")}), 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"j.source IN (", "'bdgovtjob'", "'teletalk_portal'", "$1"} {
+		if !strings.Contains(sql, want) {
+			t.Errorf("sql lacks %q:\n%s", want, sql)
+		}
+	}
+	if len(args) != 1 || args[0] != "government" {
+		t.Errorf("args = %v, want [government]", args)
+	}
+}

@@ -12,8 +12,8 @@
 </script>
 
 <Seo
-  title="Support — freehire"
-  description="Help with freehire on the web and in the mobile app: how the profile match works, managing your subscription, deleting your account, and how to reach us."
+  title="Support — Chakri.site"
+  description="Help with Chakri.site on the web and in the mobile app: how the profile match works, managing your subscription, deleting your account, and how to reach us."
   {canonical}
 />
 
@@ -79,7 +79,7 @@
       <div class="flex flex-col gap-3 text-sm leading-relaxed text-muted-foreground">
         <p>
           <span class="text-foreground">What does "Open 75d" mean on a card?</span> How long the
-          posting has actually been open, when that is longer than its date suggests. freehire also
+          posting has actually been open, when that is longer than its date suggests. Chakri.site also
           marks a posting that has been reposted, or that has several live copies — the signals that
           usually mean a role is not really being filled.
         </p>
@@ -90,7 +90,7 @@
         </p>
         <p>
           <span class="text-foreground">The apply button opens someone else's site.</span> That is
-          the employer's own application form. freehire aggregates postings; it does not receive
+          the employer's own application form. Chakri.site aggregates postings; it does not receive
           applications, and never applies on your behalf.
         </p>
       </div>
@@ -133,7 +133,7 @@
       <div class="flex flex-col gap-3 text-sm leading-relaxed text-muted-foreground">
         <p>
           <span class="text-foreground">Notifications are not arriving.</span> Check that
-          notifications are allowed for freehire in your device settings, and that the device is
+          notifications are allowed for Chakri.site in your device settings, and that the device is
           listed on your account. Signing out removes that device's registration.
         </p>
         <p>

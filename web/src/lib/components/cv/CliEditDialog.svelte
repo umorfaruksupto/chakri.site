@@ -15,7 +15,7 @@
     if (!open) onClose();
   });
 
-  const prompt = $derived(`Tailor my freehire CV (id ${cvId}) to this vacancy using the freehire CLI.`);
+  const prompt = $derived(`Tailor my Chakri.site CV (id ${cvId}) to this vacancy using the Chakri.site CLI.`);
 
   let copied = $state(false);
   let copyTimer: ReturnType<typeof setTimeout> | undefined;
@@ -35,7 +35,7 @@
 
 <Dialog bind:open title="Edit this CV from the CLI" class="sm:max-w-lg">
   <p class="text-sm leading-relaxed text-muted-foreground">
-    Give this to your own coding agent — with the freehire CLI installed and signed in, it reads
+    Give this to your own coding agent — with the Chakri.site CLI installed and signed in, it reads
     and writes this exact CV the same way the in-app assistant does.
   </p>
   <div class="mt-3 flex items-start gap-2 rounded-md border border-border bg-background/60 p-3 font-mono text-sm leading-relaxed">

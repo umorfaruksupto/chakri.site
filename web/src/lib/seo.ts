@@ -8,7 +8,7 @@ import { COUNTRY_REGION_MAP } from './generated/contracts';
 import { companyLogoUrl } from './logo';
 import type { Company, Enrichment, Job, JobCard } from './types';
 
-const SITE = 'freehire';
+const SITE = 'Chakri.site';
 // Site-level facts reused across the homepage WebSite/Organization schema.
 const SITE_DESCRIPTION =
   'Chakri.site brings together jobs from local Bangladesh employers, banks, universities, NGOs and government recruitment portals. Search in Bangla or English.';
@@ -82,28 +82,28 @@ export function companyMetaDescription(company: Company, max = 200): string {
 
   let text: string;
   if (lead && factClause) {
-    text = `${lead} — ${factClause}. Open roles on freehire.`;
+    text = `${lead} — ${factClause}. Open roles on Chakri.site.`;
   } else if (lead) {
-    text = `${lead}. Open roles at ${company.name} on freehire.`;
+    text = `${lead}. Open roles at ${company.name} on Chakri.site.`;
   } else if (factClause) {
-    text = `${company.name}: ${factClause}. Open roles on freehire.`;
+    text = `${company.name}: ${factClause}. Open roles on Chakri.site.`;
   } else {
-    text = `Open jobs at ${company.name}, aggregated by freehire.`;
+    text = `Open jobs at ${company.name}, aggregated by Chakri.site.`;
   }
 
   if (text.length <= max) return text;
   return `${text.slice(0, max - 1).trimEnd()}…`;
 }
 
-/** "<title> — <company> · freehire" for the document title. */
+/** "<title> — <company> · Chakri.site" for the document title. */
 export function jobPageTitle(job: Job): string {
   const lead = job.company ? `${job.title} — ${job.company}` : job.title;
   return `${lead} · ${SITE}`;
 }
 
-/** "<name> — <n> open jobs · freehire" for a company page's document title.
+/** "<name> — <n> open jobs · Chakri.site" for a company page's document title.
  *
- *  The bare "<name> · freehire" it replaces ran as short as 18 characters, which
+ *  The bare "<name> · Chakri.site" it replaces ran as short as 18 characters, which
  *  left most of the SERP title width unused and read identically whether the
  *  company had one opening or six thousand. The count is the fact a searcher is
  *  actually weighing, and it is the same live total the page's own heading shows.
@@ -119,9 +119,9 @@ export function companyPageTitle(name: string, total: number | undefined): strin
   return `${name} — ${roles} · ${SITE}`;
 }
 
-/** "<n> companies hiring in tech · freehire" for the /companies directory title.
+/** "<n> companies hiring in tech · Chakri.site" for the /companies directory title.
  *
- *  The bare "Companies · freehire" it replaces was 20 characters that named no
+ *  The bare "Companies · Chakri.site" it replaces was 20 characters that named no
  *  subject: nothing in it could match a query, and most of the SERP title width went
  *  to the brand. The count is the fact a searcher weighs, and it is the same total
  *  the page's own heading and its ItemList describe.
@@ -566,7 +566,7 @@ export function websiteJsonLd(origin: string): Record<string, unknown> {
   };
 }
 
-/** schema.org Organization for freehire itself (the publisher) — names the entity
+/** schema.org Organization for Chakri.site itself (the publisher) — names the entity
  *  for search/AI engines. Distinct from `organizationJsonLd`, which describes a
  *  hiring company on its own page. */
 export function siteOrganizationJsonLd(origin: string): Record<string, unknown> {
@@ -642,7 +642,7 @@ export function companyListItems(
 
 /** schema.org Dataset descriptor for a page that presents aggregate figures
  *  (insights salary bands and demand rankings; the live /open snapshot) — tells
- *  search/AI engines the data is free to access and published by freehire.
+ *  search/AI engines the data is free to access and published by Chakri.site.
  *
  *  `distributions` advertises the machine-readable endpoints the page's figures are
  *  read from, and is omitted when there are none: the insights pages are
@@ -710,7 +710,7 @@ export function definedTermJsonLd(
     inDefinedTermSet: {
       '@type': 'DefinedTermSet',
       '@id': `${origin}/skills`,
-      name: 'freehire IT skills glossary',
+      name: 'Chakri.site IT skills glossary',
     },
   };
 }
@@ -722,9 +722,9 @@ export function webApiJsonLd(origin: string): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebAPI',
-    name: 'freehire API',
+    name: 'Chakri.site API',
     description:
-      'A read-first, open HTTP API over the freehire job catalogue: query jobs by seniority, skills, region and salary, read companies, and track applications with an API key.',
+      'A read-first, open HTTP API over the Chakri.site job catalogue: query jobs by seniority, skills, region and salary, read companies, and track applications with an API key.',
     url: `${origin}/docs/api`,
     documentation: `${origin}/docs/api`,
     termsOfService: `${origin}/privacy`,
@@ -744,9 +744,9 @@ export function cliApplicationJsonLd(origin: string): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'freehire CLI',
+    name: 'Chakri.site CLI',
     description:
-      'A small Go CLI and an MCP server over the freehire job API, so an AI agent or a script can search, open and track jobs without a browser. The hosted MCP connection offers public search and OAuth account access.',
+      'A small Go CLI and an MCP server over the Chakri.site job API, so an AI agent or a script can search, open and track jobs without a browser. The hosted MCP connection offers public search and OAuth account access.',
     url: `${origin}/cli`,
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'macOS, Linux',

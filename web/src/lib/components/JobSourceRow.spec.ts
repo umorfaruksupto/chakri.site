@@ -46,11 +46,11 @@ describe('JobSourceRow', () => {
     expect(screen.queryByText('smartrecruiters')).toBeNull();
   });
 
-  it('resolves the logo from the display name, not from the source key', () => {
+  it('resolves the logo from the source own domain', () => {
     // A host or a bare key gets the wrong brand or a 404 — see sourceLogoUrl.
     const { container } = render(JobSourceRow, props);
 
-    expect(container.querySelector('img')?.getAttribute('src')).toContain('SmartRecruiters');
+    expect(container.querySelector('img')?.getAttribute('src')).toContain('smartrecruiters.com');
   });
 
   it('writes the avoid to the profile with the raw source key, and re-syncs the alert', async () => {

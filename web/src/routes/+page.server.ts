@@ -8,6 +8,9 @@ import type { PageServerLoad } from './$types';
 //
 // The page renders without counts if the aggregate endpoint is cold or down; the
 // search box remains available. This stays a cheap SSR on the site's busiest URL.
+/** How many jobs the homepage lists before "browse more". */
+const HOME_JOB_COUNT = 48;
+
 export const load: PageServerLoad = async ({ url, fetch }) => {
   // 301, query string carried through verbatim, so /?q=go&work_mode=remote still lands
   // on the same filtered feed.
@@ -20,5 +23,13 @@ export const load: PageServerLoad = async ({ url, fetch }) => {
     .facetCounts(new URLSearchParams('countries=bd'), { facets: ['category', 'countries'] })
     .catch(() => null);
 
-  return { counts };
+  // The first screen of the feed, rendered on the server so it is there before any
+  // script runs: most visitors want to see jobs, not to type into a box. A failed call
+  // leaves the page without the list rather than failing it.
+  const jobs = await api
+    .searchJobs(new URLSearchParams(), HOME_JOB_COUNT, 0)
+    .then((slice) => slice.items)
+    .catch(() => []);
+
+  return { counts, jobs };
 };

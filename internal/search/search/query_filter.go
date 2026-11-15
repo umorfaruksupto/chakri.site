@@ -22,6 +22,9 @@ import (
 // (?seniority=a&seniority=b) are ORed.
 var StringFacets = map[string]string{
 	"source": "source",
+	// sector is the genre — government or private — derived from the source (see
+	// vocab.GovernmentSources); `sector=government` is the government-jobs view.
+	"sector": "sector",
 	// Written on the document at index time from sources.ProviderKind (see
 	// JobDocument.SourceType); `source_type_exclude=aggregator` is the "originals only" ask.
 	"source_type":     "source_type",

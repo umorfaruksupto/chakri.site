@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>freehire</title>
+<title>Chakri.site</title>
 <style>
   /* The host's own variables win (MCP Apps hostContext.styles); ours are the fallback,
      copied from design-system/dist/tokens-{light,dark}.css. */
@@ -73,7 +73,7 @@
 <main id="root"></main>
 <script>
 "use strict";
-// Draws a freehire search_jobs or get_job result inside an MCP Apps host (ChatGPT, Claude).
+// Draws a Chakri.site search_jobs or get_job result inside an MCP Apps host (ChatGPT, Claude).
 //
 // Rules this page keeps, each enforced by a Go test beside it:
 // - Wire data lives only in variables named `result`, `job` and `req`, so the field guard
@@ -177,7 +177,7 @@
   // Field names are McpUiInitializeRequest's (ext-apps src/spec.types.ts); a test holds them.
   request("ui/initialize", {
     protocolVersion: "2026-01-26",
-    appInfo: { name: "freehire-jobs", version: "1" },
+    appInfo: { name: "chakri-jobs", version: "1" },
     appCapabilities: {},
   }).then(function (init) {
     hostCapabilities = (init && init.hostCapabilities) || {};
@@ -235,7 +235,7 @@
     if (toolResult.isError) {
       root.replaceChildren();
       const first = (toolResult.content || [])[0];
-      root.append(el("p", "empty", first && first.text ? first.text : "freehire could not answer this request."));
+      root.append(el("p", "empty", first && first.text ? first.text : "Chakri.site could not answer this request."));
       return;
     }
     const result = toolResult.structuredContent;
@@ -332,7 +332,7 @@
 
     const actions = el("div", "actions");
     const page = safeURL(job.url);
-    if (page) actions.append(link("Open on freehire", page, true));
+    if (page) actions.append(link("Open on Chakri.site", page, true));
     const employer = safeURL(job.official_job_url);
     if (employer) actions.append(link("Employer's posting", employer, false));
     if (job.source) actions.append(el("span", "source", "via " + job.source));
@@ -381,7 +381,7 @@
     const confirmationLabel = el("label");
     const confirmation = el("input");
     confirmation.type = "checkbox";
-    confirmationLabel.append(confirmation, document.createTextNode(" I checked my freehire board; this change was not applied."));
+    confirmationLabel.append(confirmation, document.createTextNode(" I checked my Chakri.site board; this change was not applied."));
     const allowRetry = el("button", "btn", "I checked, allow retry");
     allowRetry.type = "button";
     recovery.append(confirmationLabel, allowRetry);
@@ -410,28 +410,28 @@
     function unknown() {
       state.phase = "unknown";
       state.checkedNoChange = false;
-      state.message = "We could not confirm this change. Check your freehire board before trying again.";
+      state.message = "We could not confirm this change. Check your Chakri.site board before trying again.";
       refresh();
     }
 
     function run(name, args) {
       if (state.phase === "saving" || state.phase === "updating" || state.phase === "unknown") return;
       state.phase = name === "save_job" ? "saving" : "updating";
-      state.message = name === "save_job" ? "Saving to your freehire board..." : "Updating your application stage...";
+      state.message = name === "save_job" ? "Saving to your Chakri.site board..." : "Updating your application stage...";
       refresh();
       request("tools/call", { name: name, arguments: args }, 30000).then(function (reply) {
         if (!reply || typeof reply !== "object" || !Array.isArray(reply.content)) { unknown(); return; }
         const challenges = reply._meta && reply._meta["mcp/www_authenticate"];
         if (Array.isArray(challenges) && challenges.some(function (value) { return typeof value === "string" && value.startsWith("Bearer "); })) {
           state.phase = "auth";
-          state.message = "Sign in to freehire using your assistant's connection settings, then try again.";
+          state.message = "Sign in to Chakri.site using your assistant's connection settings, then try again.";
           refresh();
           return;
         }
         if (reply.isError) {
           const text = (reply.content || []).find(function (item) { return item && item.type === "text" && typeof item.text === "string"; });
           state.phase = "failed";
-          state.message = text ? text.text.slice(0, 280) : "freehire could not make this change. Try again when the problem is resolved.";
+          state.message = text ? text.text.slice(0, 280) : "Chakri.site could not make this change. Try again when the problem is resolved.";
           refresh();
           return;
         }
@@ -444,7 +444,7 @@
         if (name === "save_job") {
           if (typeof account.saved_at !== "string" || !Number.isFinite(Date.parse(account.saved_at))) { unknown(); return; }
           state.saved = true;
-          state.message = "Saved to your freehire board.";
+          state.message = "Saved to your Chakri.site board.";
         } else {
           if (account.stage !== args.stage) { unknown(); return; }
           state.message = "Stage updated to " + label(account.stage) + ".";

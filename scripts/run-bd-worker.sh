@@ -36,14 +36,6 @@ while :; do
     run /app/recount-companies || failed=1
     run /app/crawl-health || failed=1
   fi
-  # Crawling needs only PostgreSQL. Drain search only when an index is configured.
-  if [ -z "${MEILI_MASTER_KEY:-}" ]; then
-    echo "$WORKER_ROLE: Meilisearch is not configured; skipping search drain"
-  elif [ "$WORKER_ROLE" = employer ]; then
-    run /app/search-drain --sync-keywords || failed=1
-  else
-    run /app/search-drain || failed=1
-  fi
   if [ "$failed" -eq 0 ]; then
     date -u > /tmp/worker-healthy
   else

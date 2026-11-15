@@ -307,3 +307,30 @@ func numberVariants(name string) []string {
 	}
 	return variants
 }
+
+// companyFacets maps each /companies facet query param to its index attribute, in a
+// fixed order so the built filter is deterministic. The array facets filter by
+// membership (Meili's `attr = "v"` matches an array containing v) and the scalar
+// facets (maturity/subindustry) by equality; both use the same Eq fragment. Note
+// the singular params company_type/company_size and plural subindustries map to the
+// plural columns and the scalar `subindustry` respectively, mirroring the Postgres
+// handler's param names.
+var companyFacets = []struct{ param, attr string }{
+	{"collections", "collections"},
+	{"regions", "regions"},
+	{"countries", "countries"},
+	{"domains", "domains"},
+	// Not a finer level beneath domains but the same question of a second source:
+	// this attribute holds what an importer said, `domains` what the company's own
+	// postings imply. CompanyFilterFromValues reads both for this one param.
+	{"industries", "industries"},
+	{"company_type", "company_types"},
+	{"company_size", "company_sizes"},
+	{"remote_regions", "remote_regions"},
+	{"yc_batch", "yc_batch"},
+	{"yc_status", "yc_status"},
+	{"yc_stage", "yc_stage"},
+	{"yc_flags", "yc_flags"},
+	{"maturity", "maturity"},
+	{"subindustries", "subindustry"},
+}

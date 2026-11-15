@@ -8,7 +8,7 @@
   import { Button, Dialog } from '#lib/ui/index.js';
   import CompanyPicker from './CompanyPicker.svelte';
 
-  // A company's place among its relatives, and the way to correct it (freehire#3895).
+  // A company's place among its relatives, and the way to correct it (Chakri.site#3895).
   //
   // A parent and its subsidiaries are separate employers with their own jobs and pages —
   // Novartis Slovenija is not Novartis — so they are linked, never merged. Two slugs that are

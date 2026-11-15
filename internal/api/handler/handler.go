@@ -82,7 +82,6 @@ import (
 	"github.com/strelov1/freehire/internal/search/embedprogress"
 	"github.com/strelov1/freehire/internal/search/pgsearch"
 	"github.com/strelov1/freehire/internal/search/search"
-	"github.com/strelov1/freehire/internal/search/suggest"
 )
 
 const (
@@ -377,15 +376,9 @@ type Config struct {
 	RecentAuthTTL           time.Duration
 	AppleNative             *appleauth.Client
 	AppleGrantKeys          *appleauth.KeyRing
-	Search                  *search.Client
-	// PGSearch answers the job search and its facet counts from Postgres when no
-	// Meilisearch is configured. Nil leaves those endpoints unconfigured (503).
-	PGSearch *pgsearch.Searcher
-	// Suggest answers the search box's completions from the dictionary index
-	// (cmd/build-suggestions writes it). Nil disables /suggest with a 503, the same
-	// shape as an unconfigured search — the rest of the site is unaffected, and the
-	// box falls back to offering nothing rather than to erroring.
-	Suggest *suggest.Service
+	// Search answers the job search, its facet counts and the sitemaps from Postgres.
+	// Nil leaves those endpoints unconfigured (503).
+	Search *pgsearch.Searcher
 	// Blob backs résumé storage (internal/platform/blobstore). Nil disables storage: résumé
 	// upload only extracts skills in-request (no regression).
 	Blob blobstore.Store
@@ -467,9 +460,6 @@ type Config struct {
 	// OJCPSigner signs the OJCP manifest. Nil = the manifest is unsigned and no key set is
 	// published.
 	OJCPSigner *ojcp.Signer
-	// QueryEmbedder embeds an agent's query for its opt-in semantic search. Nil = no
-	// embedding backend: such requests are answered keyword-only and say so.
-	QueryEmbedder *search.QueryEmbedder
 	// SemanticScoreThreshold is the ranking-score floor of an agent's hybrid query.
 	SemanticScoreThreshold float64
 	// MailboxDomain enables the hosted-mailbox option: the receiving domain user
@@ -647,7 +637,7 @@ func Register(app *fiber.App, cfg Config) {
 	// Imports fetch a user-supplied page, so they dial through ingestClient (built above,
 	// where the comment on it is). cfg.Search may be nil (no engine configured), which only
 	// skips the index push.
-	importer := linkimport.New(cfg.Pool, queries, cfg.Search, ingestClient, sources.All(ingestClient), boardresolve.New())
+	importer := linkimport.New(cfg.Pool, queries, ingestClient, sources.All(ingestClient), boardresolve.New())
 	contributionsH := newContributionHandlers(contributionSvc, queries, importer, postingURLs)
 	// Prefill reuses the SAME importer (its Resolve half, which never writes) rather than
 	// a second parsing registry — see submissionHandlers.PrefillSubmission.
@@ -738,7 +728,6 @@ func Register(app *fiber.App, cfg Config) {
 	// interface would be a non-nil interface and defeat the nil check.
 	var jobSearch searcher
 	var facets facetCounter
-	var companySearch companySearcher
 	// Both sitemaps page an index, so they are wired here rather than beside the
 	// Postgres-backed handlers above.
 	var sitemapJobs, sitemapCompanies sitemapLister
@@ -746,13 +735,9 @@ func Register(app *fiber.App, cfg Config) {
 	if cfg.Search != nil {
 		jobSearch = cfg.Search
 		facets = cfg.Search
-		companySearch = cfg.Search
 		sitemapJobs = cfg.Search
 		sitemapCompanies = companySitemapIndex{c: cfg.Search}
 		sitemapFreshJobs = cfg.Search
-	} else if cfg.PGSearch != nil {
-		jobSearch = cfg.PGSearch
-		facets = cfg.PGSearch
 	}
 	sitemapH := newSitemapHandlers(sitemapJobs, sitemapCompanies, sitemapFreshJobs)
 	// One opt-in semantic search for both agent surfaces, so OJCP and /agent/jobs/search
@@ -760,9 +745,6 @@ func Register(app *fiber.App, cfg Config) {
 	// only when set: a nil *search.QueryEmbedder in the interface field would be a non-nil
 	// interface, and the "no backend" check would never fire.
 	semantic := semanticSearch{threshold: cfg.SemanticScoreThreshold}
-	if cfg.QueryEmbedder != nil {
-		semantic.embedder = cfg.QueryEmbedder
-	}
 	searchH := newSearchHandlers(jobSearch, facets, queries, cfg.Cache, profileSvc)
 	searchH.semantic = semantic
 	searchH.agentViews = cfg.AgentViews
@@ -779,7 +761,7 @@ func Register(app *fiber.App, cfg Config) {
 	// share everything below the projection, so they cannot disagree about the catalogue.
 	mcpappH := newMCPAppHandlers(
 		jobSearch,
-		companySearch,
+		nil,
 		queries,
 		cfg.FrontendOrigin,
 	)
@@ -787,18 +769,10 @@ func Register(app *fiber.App, cfg Config) {
 	mcpappH.cache = cfg.Cache
 	mcpappH.semantic = semantic
 	mcpappH.agentViews = cfg.AgentViews
-	// The completion dictionary. Left nil when search is unconfigured — same reason as
-	// jobSearch above: a nil *suggest.Service wrapped in the interface would be a
-	// non-nil interface, and the handler's "not configured" check would pass straight
-	// into a nil dereference.
-	suggestH := &suggestHandlers{}
-	if cfg.Suggest != nil {
-		suggestH.suggest = cfg.Suggest
-	}
 	// The AI filter reads the same saved profile the assistant does, so a profile-seeded
 	// search and a profile-aware conversation cannot disagree about what it says.
 	intentH := newIntentHandlers(llmBinding{client: cmp.Or(cfg.SearchIntentLLM, cfg.LLM), keys: llmKeys})
-	companiesH := newCompaniesHandlers(queries, companySearch)
+	companiesH := newCompaniesHandlers(queries, nil)
 	geoH := newGeoHandlers()
 	// One reminder service, handed to tracking as its Reminders port and kept by the tracking
 	// handlers for the notification-settings endpoints. Save/unsave/apply schedule and cancel
@@ -1080,7 +1054,6 @@ func Register(app *fiber.App, cfg Config) {
 	// Job search surfaces first: their literal /jobs/* routes must precede the
 	// /jobs/:slug param route so they are not read as slugs (see searchHandlers).
 	searchH.register(api, mw)
-	suggestH.register(api, mw)
 	dictionaryH.register(api, mw)
 	// Beside the search it builds a filter for, though it shares none of its
 	// dependencies: interpretation needs a model and the caller's profile, not the

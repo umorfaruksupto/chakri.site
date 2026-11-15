@@ -15,61 +15,80 @@ export type CollectionSectionDef = {
   description: string;
 };
 
-// In display order.
+// In display order. The hub reads in three lenses, tech first:
+//   1. the tech stack — layers, languages, frameworks, tooling, AI, roles, levels;
+//   2. subjects — the department or profession a job belongs to, tech or not;
+//   3. place and terms — Bangladesh's divisions, cities, remote, job types, employers.
+// Slugs are URLs (and sitemap entries), so a section is retitled freely but its slug
+// is not renamed once published.
 export const COLLECTION_SECTIONS: CollectionSectionDef[] = [
   {
-    key: 'remote',
-    slug: 'remote',
-    title: 'Remote',
-    description: 'Fully remote roles, by the region or country they are open to.',
-  },
-  {
-    key: 'city',
-    slug: 'cities',
-    title: 'Cities',
-    description: 'Open tech roles in the cities with the most of them.',
+    key: 'field',
+    slug: 'fields',
+    title: 'Tech Layers',
+    description:
+      'Open tech roles by layer of the stack — frontend, backend, mobile, data, cloud, security, QA and more.',
   },
   {
     key: 'language',
     slug: 'languages',
-    title: 'Languages',
+    title: 'Programming Languages',
     description: 'Open roles by the programming language they are written in.',
   },
   {
     key: 'framework',
     slug: 'frameworks',
-    title: 'Frameworks',
-    description: 'Open roles by the framework or runtime they build on.',
+    title: 'Frameworks & Libraries',
+    description: 'Open roles by the framework, library or runtime they build on.',
   },
   {
     key: 'infra',
     slug: 'cloud-infrastructure',
-    title: 'Cloud & Infrastructure',
+    title: 'Cloud, Data & DevOps Tools',
     description: 'Open roles by the cloud, database and tooling they run on.',
-  },
-  {
-    key: 'field',
-    slug: 'fields',
-    title: 'Fields',
-    description: 'Open roles by field — backend, DevOps, data, product, security and more.',
   },
   {
     key: 'ai',
     slug: 'ai-careers',
-    title: 'AI careers',
+    title: 'AI & ML Careers',
     description: 'Open AI roles by the kind of AI work they actually are.',
-  },
-  {
-    key: 'seniority',
-    slug: 'seniority',
-    title: 'Seniority',
-    description: 'Open roles by level, from internships to principal engineers.',
   },
   {
     key: 'role',
     slug: 'roles',
-    title: 'Roles',
-    description: 'Open roles by job title, a field and a level together.',
+    title: 'Tech Job Titles',
+    description: 'Open tech roles by job title — a layer of the stack and a level together.',
+  },
+  {
+    key: 'seniority',
+    slug: 'seniority',
+    title: 'Experience Level',
+    description: 'Open roles by level, from internships to principal engineers.',
+  },
+  {
+    key: 'department',
+    slug: 'departments',
+    title: 'Departments & Professions',
+    description:
+      'Beyond tech — jobs by department or profession: engineering, doctors and healthcare, teaching, banking, government, law and more.',
+  },
+  {
+    key: 'division',
+    slug: 'divisions',
+    title: 'Bangladesh Divisions',
+    description: 'Open roles by division — Dhaka, Chattogram, Rajshahi, Khulna, Barishal, Sylhet, Rangpur and Mymensingh.',
+  },
+  {
+    key: 'city',
+    slug: 'cities',
+    title: 'Top Cities',
+    description: 'Open tech roles in the cities with the most of them.',
+  },
+  {
+    key: 'remote',
+    slug: 'remote',
+    title: 'Remote Work',
+    description: 'Fully remote roles, by the region or country they are open to.',
   },
   {
     key: 'industry',
@@ -80,19 +99,19 @@ export const COLLECTION_SECTIONS: CollectionSectionDef[] = [
   {
     key: 'job-type',
     slug: 'job-types',
-    title: 'Job types',
+    title: 'Job Types',
     description: 'Contract, part-time and relocation roles.',
   },
   {
     key: 'company-type',
     slug: 'company-types',
-    title: 'Company types',
+    title: 'Company Types',
     description: 'Open tech roles by the kind of company hiring — startups, product companies, agencies and more.',
   },
   {
     key: 'editorial',
     slug: 'company-lists',
-    title: 'Company lists',
+    title: 'Company Lists',
     description: 'Open roles at hand-picked groups of companies — Big Tech, unicorns, AI labs and more.',
   },
   {
@@ -104,7 +123,7 @@ export const COLLECTION_SECTIONS: CollectionSectionDef[] = [
   {
     key: 'credential',
     slug: 'visa-sponsors',
-    title: 'Visa sponsors',
+    title: 'Visa Sponsors',
     description: 'Open roles at employers on a public register of visa sponsors.',
   },
 ];

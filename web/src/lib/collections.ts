@@ -36,13 +36,29 @@ export type FilterCollectionGroup =
   | 'city'
   | 'job-type'
   | 'company-type'
-  | 'ai';
+  | 'ai'
+  | 'department'
+  | 'division';
 
 export const FILTER_COLLECTIONS: FilterCollection[] = [
-  { slug: 'bangladesh-government', group: 'industry', title: 'সরকারি চাকরি', description: 'বাংলাদেশের সরকারি প্রতিষ্ঠানের নিয়োগ বিজ্ঞপ্তি।', params: { countries: 'bd', source: ['teletalk_portal', 'bd_gov_portal', 'bpsc'] } },
-  { slug: 'bangladesh-banking', group: 'role', title: 'ব্যাংক ও অর্থনীতি', description: 'Banking and finance jobs in Bangladesh.', params: { countries: 'bd', category: 'finance' } },
-  { slug: 'bangladesh-education', group: 'role', title: 'শিক্ষা ও শিক্ষকতা', description: 'Teaching and education jobs in Bangladesh.', params: { countries: 'bd', category: 'education' } },
-  { slug: 'bangladesh-healthcare', group: 'role', title: 'স্বাস্থ্যসেবা', description: 'Healthcare jobs in Bangladesh.', params: { countries: 'bd', category: 'healthcare' } },
+  // Departments & professions — the subject a job belongs to, tech or not. Each maps to
+  // the `category` facet (a list is an OR across categories), pinned to Bangladesh like
+  // the rest of this feed. The Bengali name rides in the description so the card still
+  // reads for a visitor who searches in Bangla.
+  { slug: 'bangladesh-government', group: 'department', title: 'Government Jobs', description: 'সরকারি চাকরি — recruitment circulars from Bangladesh government bodies, BPSC and Teletalk.', params: { countries: 'bd', source: ['teletalk_portal', 'bd_gov_portal', 'bpsc'] } },
+  { slug: 'bangladesh-healthcare', group: 'department', title: 'Doctors & Healthcare', description: 'স্বাস্থ্যসেবা — doctors, nurses, pharmacists and hospital staff in Bangladesh.', params: { countries: 'bd', category: 'healthcare' } },
+  { slug: 'bangladesh-engineering', group: 'department', title: 'Engineering (Civil, Mechanical, Electrical)', description: 'প্রকৌশল — civil, mechanical, electrical, plant and industrial engineering jobs in Bangladesh.', params: { countries: 'bd', category: ['engineering_design', 'industrial_engineering'] } },
+  { slug: 'bangladesh-education', group: 'department', title: 'Teaching & Education', description: 'শিক্ষা ও শিক্ষকতা — teachers, lecturers and education staff in Bangladesh.', params: { countries: 'bd', category: 'education' } },
+  { slug: 'bangladesh-banking', group: 'department', title: 'Banking & Finance', description: 'ব্যাংক ও অর্থনীতি — banking, accounting and finance jobs in Bangladesh.', params: { countries: 'bd', category: 'finance' } },
+  { slug: 'bangladesh-legal', group: 'department', title: 'Law & Legal', description: 'আইন — lawyers, legal officers and compliance roles in Bangladesh.', params: { countries: 'bd', category: 'legal' } },
+  { slug: 'bangladesh-science', group: 'department', title: 'Science & Research', description: 'বিজ্ঞান ও গবেষণা — laboratory, research and scientist roles in Bangladesh.', params: { countries: 'bd', category: 'science' } },
+  { slug: 'bangladesh-manufacturing', group: 'department', title: 'Manufacturing & Production', description: 'উৎপাদন — factory, garments and production-floor jobs in Bangladesh.', params: { countries: 'bd', category: ['manufacturing', 'skilled_trades'] } },
+  { slug: 'bangladesh-logistics', group: 'department', title: 'Logistics & Supply Chain', description: 'লজিস্টিকস — warehouse, delivery, shipping and supply-chain jobs in Bangladesh.', params: { countries: 'bd', category: 'logistics' } },
+  { slug: 'bangladesh-marketing-sales', group: 'department', title: 'Marketing & Sales', description: 'মার্কেটিং ও বিক্রয় — marketing, sales and business-development jobs in Bangladesh.', params: { countries: 'bd', category: ['marketing', 'sales'] } },
+  { slug: 'bangladesh-hr-admin', group: 'department', title: 'HR & Administration', description: 'মানবসম্পদ ও প্রশাসন — HR, recruiting, office and administration jobs in Bangladesh.', params: { countries: 'bd', category: ['hr', 'recruiting', 'administration'] } },
+  { slug: 'bangladesh-design-creative', group: 'department', title: 'Design & Creative', description: 'ডিজাইন — graphic, UI/UX, video, audio and media production jobs in Bangladesh.', params: { countries: 'bd', category: ['design', 'creative'] } },
+  { slug: 'bangladesh-ngo', group: 'department', title: 'NGO & Social Services', description: 'এনজিও ও সমাজসেবা — development, community and social-service jobs in Bangladesh.', params: { countries: 'bd', category: 'social_services' } },
+  { slug: 'bangladesh-hospitality-retail', group: 'department', title: 'Hospitality & Retail', description: 'আতিথেয়তা ও খুচরা — hotel, restaurant and retail jobs in Bangladesh.', params: { countries: 'bd', category: ['hospitality', 'retail'] } },
 
   {
     slug: 'remote-bangladesh',
@@ -782,6 +798,74 @@ export const FILTER_COLLECTIONS: FilterCollection[] = [
     params: { cities: 'Gazipur' },
     flag: 'bd',
   },
+  // Bangladesh's eight administrative divisions. A division is a list of its principal
+  // cities and districts — `cities` is OR across a list — because jobs carry a city, not
+  // a division. Both common spellings are listed where the district has two (Cumilla /
+  // Comilla, Jashore / Jessore, Barishal / Barisal); a name no job carries matches nothing.
+  {
+    slug: 'dhaka-division',
+    group: 'division',
+    title: 'Dhaka Division',
+    description: 'Open roles across Dhaka division — Dhaka, Gazipur, Narayanganj, Savar, Tangail and nearby.',
+    params: { countries: 'bd', cities: ['Dhaka', 'Gazipur', 'Narayanganj', 'Savar', 'Tangail', 'Narsingdi', 'Faridpur', 'Manikganj', 'Munshiganj', 'Kishoreganj'] },
+    flag: 'bd',
+  },
+  {
+    slug: 'chattogram-division',
+    group: 'division',
+    title: 'Chattogram Division',
+    description: "Open roles across Chattogram division — Chattogram, Cox's Bazar, Cumilla, Feni, Noakhali and nearby.",
+    params: { countries: 'bd', cities: ['Chattogram', "Cox's Bazar", 'Cumilla', 'Comilla', 'Feni', 'Noakhali', 'Brahmanbaria', 'Rangamati', 'Bandarban', 'Khagrachari', 'Chandpur', 'Lakshmipur'] },
+    flag: 'bd',
+  },
+  {
+    slug: 'rajshahi-division',
+    group: 'division',
+    title: 'Rajshahi Division',
+    description: 'Open roles across Rajshahi division — Rajshahi, Bogura, Pabna, Natore and nearby.',
+    params: { countries: 'bd', cities: ['Rajshahi', 'Bogura', 'Pabna', 'Natore', 'Naogaon', 'Sirajganj', 'Joypurhat', 'Chapainawabganj'] },
+    flag: 'bd',
+  },
+  {
+    slug: 'khulna-division',
+    group: 'division',
+    title: 'Khulna Division',
+    description: 'Open roles across Khulna division — Khulna, Jashore, Kushtia, Satkhira and nearby.',
+    params: { countries: 'bd', cities: ['Khulna', 'Jashore', 'Jessore', 'Kushtia', 'Satkhira', 'Bagerhat', 'Narail', 'Magura', 'Jhenaidah', 'Chuadanga', 'Meherpur'] },
+    flag: 'bd',
+  },
+  {
+    slug: 'barishal-division',
+    group: 'division',
+    title: 'Barishal Division',
+    description: 'Open roles across Barishal division — Barishal, Bhola, Patuakhali, Pirojpur and nearby.',
+    params: { countries: 'bd', cities: ['Barishal', 'Barisal', 'Bhola', 'Patuakhali', 'Pirojpur', 'Jhalokathi', 'Barguna'] },
+    flag: 'bd',
+  },
+  {
+    slug: 'sylhet-division',
+    group: 'division',
+    title: 'Sylhet Division',
+    description: 'Open roles across Sylhet division — Sylhet, Moulvibazar, Habiganj and Sunamganj.',
+    params: { countries: 'bd', cities: ['Sylhet', 'Moulvibazar', 'Habiganj', 'Sunamganj'] },
+    flag: 'bd',
+  },
+  {
+    slug: 'rangpur-division',
+    group: 'division',
+    title: 'Rangpur Division',
+    description: 'Open roles across Rangpur division — Rangpur, Dinajpur, Thakurgaon, Nilphamari and nearby.',
+    params: { countries: 'bd', cities: ['Rangpur', 'Dinajpur', 'Thakurgaon', 'Panchagarh', 'Nilphamari', 'Lalmonirhat', 'Kurigram', 'Gaibandha'] },
+    flag: 'bd',
+  },
+  {
+    slug: 'mymensingh-division',
+    group: 'division',
+    title: 'Mymensingh Division',
+    description: 'Open roles across Mymensingh division — Mymensingh, Jamalpur, Netrokona and Sherpur.',
+    params: { countries: 'bd', cities: ['Mymensingh', 'Jamalpur', 'Netrokona', 'Sherpur'] },
+    flag: 'bd',
+  },
   // Job-type landings — how the role is held rather than what it does. Internships live
   // under seniority, which already owns the `internship` slug.
   {
@@ -929,13 +1013,12 @@ export const COLLECTIONS = COMPANY_COLLECTIONS;
 export type { Collection, CollectionKind } from './generated/contracts';
 
 // A resolved collection: the display copy plus the fixed job-search facet params
-// that scope its feed. `params` is single-valued (the shape JobsView's `scope`
-// pins) — every current collection maps to single values; a multi-value filter
-// collection would need `scope` widened first (see design's array seam).
+// that scope its feed. `params` is the shape JobsView's `scope` pins: a value is one
+// string, or a list that expands into repeated query keys (OR within the facet).
 export type ResolvedCollection = {
   title: string;
   description: string;
-  params: Record<string, string>;
+  params: Record<string, string | string[]>;
 };
 
 // One card in a "see also" style block (JobSeeAlso), mirroring the /collections
@@ -961,22 +1044,6 @@ export type SeeAlsoCard = {
   mark: SeeAlsoMark;
 };
 
-// Flatten a filter collection's params to the single-valued scope shape. A
-// single-element list collapses to its element; a genuine multi-value param is
-// unsupported by `scope` today and takes its first value (no such data exists).
-function scopeParams(params: Record<string, string | string[]>): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const [key, value] of Object.entries(params)) {
-    if (Array.isArray(value)) {
-      const [first] = value;
-      if (first !== undefined) out[key] = first;
-    } else {
-      out[key] = value;
-    }
-  }
-  return out;
-}
-
 // Resolve a slug to its collection, checking filter collections first, then
 // company-membership collections (which map to the `collections` facet). Returns
 // undefined for an unknown slug. The single source used by the /collections/:slug
@@ -984,7 +1051,7 @@ function scopeParams(params: Record<string, string | string[]>): Record<string, 
 export function collectionBySlug(slug: string): ResolvedCollection | undefined {
   const filter = FILTER_COLLECTIONS.find((c) => c.slug === slug);
   if (filter) {
-    return { title: filter.title, description: filter.description, params: scopeParams(filter.params) };
+    return { title: filter.title, description: filter.description, params: filter.params };
   }
   const company = COMPANY_COLLECTIONS.find((c) => c.slug === slug);
   if (company) {
@@ -1040,12 +1107,9 @@ export function collectionForSkill(skill: string): { slug: string; title: string
 // The inverse of collectionForSkill: the one skill a collection is about, or undefined
 // when it is about anything else. The glossary link a collection landing page carries.
 //
-// It reads FILTER_COLLECTIONS rather than a ResolvedCollection's `params`, and that is
-// the whole reason it exists instead of the landing page testing `collection.params`
-// itself: `scopeParams` has already flattened a list-valued pin down to its FIRST value
-// by then, so a `{ skills: ['go', 'rust'] }` feed would arrive there looking exactly like
-// a `{ skills: 'go' }` one and earn a link to the Go glossary entry it is not about. The
-// raw registry is the only place that distinction survives.
+// It tests the registry's raw value rather than a ResolvedCollection's `params`: a
+// `{ skills: ['go', 'rust'] }` feed is about two skills and must not earn a link to the
+// Go glossary entry, and only a plain string says the feed IS one skill.
 export function skillForCollection(slug: string): string | undefined {
   const c = FILTER_COLLECTIONS.find((x) => x.slug === slug);
   if (!c || Object.keys(c.params).length !== 1) return undefined;

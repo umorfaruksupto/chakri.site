@@ -6,6 +6,7 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 
+	"github.com/strelov1/freehire/internal/search/pgsearch"
 	"github.com/strelov1/freehire/internal/search/search"
 )
 
@@ -32,7 +33,7 @@ type freshSitemapLister interface {
 }
 
 // companySitemapIndex adapts the client's companies-index methods to sitemapLister.
-type companySitemapIndex struct{ c *search.Client }
+type companySitemapIndex struct{ c *pgsearch.Searcher }
 
 func (a companySitemapIndex) ListSitemapPage(ctx context.Context, offset, limit int) ([]search.SitemapDocument, int64, error) {
 	return a.c.ListCompanySitemapPage(ctx, offset, limit)

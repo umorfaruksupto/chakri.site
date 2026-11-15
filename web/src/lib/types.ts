@@ -640,8 +640,8 @@ export interface SubmissionInput {
   salary_period?: string;
 }
 
-/** What freehire could parse from a pasted job URL, for the submit form to prefill —
- *  never persisted. A field freehire's own dictionaries derive better than any source
+/** What Chakri.site could parse from a pasted job URL, for the submit form to prefill —
+ *  never persisted. A field Chakri.site's own dictionaries derive better than any source
  *  page states it (skills, cities) is not included. */
 export interface PrefillResult {
   title?: string;
@@ -658,7 +658,7 @@ export interface PrefillResult {
 }
 
 /** A related company on a company page: the parent that owns it, or a subsidiary it owns.
- *  A separate employer with its own page and jobs (freehire#3895). */
+ *  A separate employer with its own page and jobs (Chakri.site#3895). */
 export interface CompanyRef {
   slug: string;
   name: string;
@@ -735,11 +735,11 @@ export interface EmployerCompanyProfileInput {
   subindustry?: string;
 }
 
-/** How a candidate applies to an employer's vacancy: through its own link, or on freehire.
+/** How a candidate applies to an employer's vacancy: through its own link, or on Chakri.site.
  *  Chosen when the vacancy is created and fixed after. */
 export type EmployerApplyMode = 'external' | 'freehire';
 
-/** One question an employer asks with a vacancy that takes applications on freehire. */
+/** One question an employer asks with a vacancy that takes applications on Chakri.site. */
 export interface EmployerQuestion {
   label: string;
   type: 'text' | 'boolean' | 'select';
@@ -748,7 +748,7 @@ export interface EmployerQuestion {
   options?: string[];
 }
 
-/** The application form of a vacancy that takes applications on freehire
+/** The application form of a vacancy that takes applications on Chakri.site
  *  (GET /jobs/:slug/direct-apply). `prefill` and `applied` are the signed-in caller's own. */
 export interface DirectApplyForm {
   company_name: string;
@@ -775,9 +775,9 @@ export type DirectApplication = ({ resume: true } | { cv_id: string }) & {
 export interface EmployerVacancyInput {
   /** Absent means `external`. */
   apply_mode?: EmployerApplyMode;
-  /** Only for `freehire`. */
+  /** Only for `Chakri.site`. */
   questions?: EmployerQuestion[];
-  /** Required for `external`, refused for `freehire`. */
+  /** Required for `external`, refused for `Chakri.site`. */
   url?: string;
   title: string;
   location?: string;
@@ -799,7 +799,7 @@ export interface EmployerVacancyInput {
 /** PATCH /employer/jobs/:slug body: a nil/absent field is left unchanged. The URL and
  *  company identity are not present — neither is editable after creation. */
 export interface EmployerVacancyPatch {
-  /** Replaces the questions of a vacancy that takes applications on freehire. */
+  /** Replaces the questions of a vacancy that takes applications on Chakri.site. */
   questions?: EmployerQuestion[];
   title?: string;
   location?: string;

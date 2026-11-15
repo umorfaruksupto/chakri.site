@@ -1,4 +1,4 @@
-.PHONY: help run reindex build tidy sqlc mail-preview gen-contracts gen-cities gen-metros gen-skill-descriptions cv-previews up down logs migrate psql cover cover-html cover-integration
+.PHONY: help run build tidy sqlc mail-preview gen-contracts gen-cities gen-metros gen-skill-descriptions cv-previews up down logs migrate psql cover cover-html cover-integration
 
 # Prefer Docker; fall back to Podman when `docker` is missing. Override with
 # `make DOCKER=podman up` (or COMPOSE=…) when both are installed.
@@ -22,9 +22,6 @@ help: ## Show available commands
 
 run: ## Run the server locally (requires a running Postgres)
 	go run ./cmd/server
-
-reindex: ## Reindex jobs into Meilisearch (requires running Postgres + Meilisearch)
-	go run ./cmd/reindex
 
 build: ## Build the binary
 	go build -o bin/hire ./cmd/server

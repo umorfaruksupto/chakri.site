@@ -37,7 +37,7 @@
     // purpose (rare, one-off; done directly via the API) — this tab is approve/reject only.
     { value: 'employer', label: 'Employer claims', icon: Briefcase },
     { value: 'conversations', label: 'Conversation reports', icon: UsersRound },
-    // Company merges and parent links people proposed from a company page (freehire#3895).
+    // Company merges and parent links people proposed from a company page (Chakri.site#3895).
     { value: 'companies', label: 'Company corrections', icon: Building2 },
     // Source health, crawl errors and the enable/disable/crawl-now switches (internal/ingest/crawladmin).
     { value: 'crawl', label: 'Crawl sources', icon: Activity },

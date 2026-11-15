@@ -5,7 +5,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /out/ \
     ./cmd/ingest ./cmd/enrich ./cmd/seed-career-pages ./cmd/add-board ./cmd/migrate \
-    ./cmd/search-drain ./cmd/crawl-health ./cmd/discover-bd-boards ./cmd/recount-companies
+    ./cmd/crawl-health ./cmd/discover-bd-boards ./cmd/recount-companies
 
 FROM debian:stable-slim
 WORKDIR /app

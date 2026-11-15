@@ -21,7 +21,7 @@
   // `heading` is the page's <h1>, NOT its <title>. The distinction is the whole
   // reason for the name: this prop was called `title`, every caller handed it the
   // string it was already giving <Seo>, and the brand suffix that belongs in a tab
-  // label ("… · freehire") rendered inside the heading on every insights page.
+  // label ("… · Chakri.site") rendered inside the heading on every insights page.
   let {
     category,
     label,
