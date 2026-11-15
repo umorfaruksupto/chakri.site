@@ -1,6 +1,8 @@
 # Render blueprint for the chakri.site backend (Go API). The SvelteKit frontend in web/
 # is deployed separately (Vercel or a Render static/web service).
 # Secrets use `sync: false`: Render asks for them in the dashboard; nothing secret lives here.
+# No LLM, Meilisearch or other paid keys: jobs are read straight from Supabase Postgres
+# (internal/search/pgsearch) and the crawler runs on the operator's laptop every 3 hours.
 services:
   - type: web
     name: chakri-api
@@ -26,16 +28,6 @@ services:
       - key: TRACER_LINK_SALT
         sync: false
       - key: OAUTH_GOOGLE_CLIENT_ID
-        sync: false
+        sync: false # free; keeps Google sign-in
       - key: OAUTH_GOOGLE_CLIENT_SECRET
-        sync: false
-      - key: LLM_BASE_URL
-        sync: false
-      - key: LLM_API_KEY
-        sync: false
-      - key: LLM_MODEL
-        sync: false
-      - key: MEILI_URL
-        sync: false # hosted Meilisearch, not localhost
-      - key: MEILI_MASTER_KEY
         sync: false

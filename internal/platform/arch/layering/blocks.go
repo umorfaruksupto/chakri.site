@@ -89,7 +89,7 @@ var blocks = map[string][]string{
 		"skillvec", "skillvec/gen", "vocab", "wordmatch",
 	},
 	"ai": {
-		"enrich", "llmkey",
+		"aiarchetype", "assistant", "embed", "enrich", "llmkey",
 		// plan holds the plan a user is on and the per-day allowance each metered feature
 		// draws from. It reads users.pro_until, which argues for identity — but identity
 		// sits on this same layer, so a package there could not be called from assistant
