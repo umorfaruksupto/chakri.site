@@ -66,32 +66,28 @@ const VALUES_NOTE: Record<string, string> = {
     ' — employee or own business, in each market\'s own term (UK IR35, US W-2/1099/C2C, Polish B2B and umowy, Brazilian CLT/PJ, Russian ТК/ГПХ/самозанятость/ИП, German, Dutch, French, Spanish and Argentine freelance statuses), as the title, the description or a source\'s own contract-type field states it; a posting offering several carries each, one that does not say carries none. Separate from employment_type',
 };
 
-/** Every string facet: the SPA-derived rows plus the API-only ones. */
+// The facets the reference documents. The API accepts more (regions, countries, relocation,
+// clearance, perks…); they are left out because they say nothing useful about a Bangladesh
+// board. Add a param here to document it again.
+const DOCUMENTED = new Set([
+  'category', 'cities', 'work_mode', 'seniority', 'employment_type', 'domains', 'company_slug',
+  'company_type', 'skills', 'posting_language', 'salary_currency', 'collections',
+]);
+const DOCUMENTED_API_ONLY = new Set(['company_size', 'education_level', 'salary_period']);
+
+/** Every documented string facet: the SPA-derived rows plus the API-only ones. */
 export const FILTER_FACETS: FilterRow[] = [
-  ...FACETS.map((f) => ({
+  ...FACETS.filter((f) => DOCUMENTED.has(f.param)).map((f) => ({
     param: f.param,
     label: f.label,
     values: (VALUES_OVERRIDE[f.param] ?? valuesOf(f.options)) + (VALUES_NOTE[f.param] ?? ''),
   })),
-  ...API_ONLY_FACETS,
+  ...API_ONLY_FACETS.filter((f) => DOCUMENTED_API_ONLY.has(f.param)),
 ];
 
-/** Non-facet filters: numeric ranges and the boolean visa flag. These live in
+/** Non-facet filters: numeric ranges and posting age. These live in
  *  query_filter.go outside StringFacets, so they are documented by hand. */
 export const FILTER_EXTRAS: FilterRow[] = [
-  { param: 'visa_sponsorship', label: 'Visa sponsorship', values: 'true, false' },
-  { param: 'requires_clearance', label: 'Security clearance required', values: 'true, false' },
-  {
-    param: 'via_recruiter',
-    label: 'Posting says a recruiter publishes it for a client',
-    values: 'true — the description says so; false — every posting not marked, including recruiter posts that never say so',
-  },
-  {
-    param: 'former_employers',
-    label: 'Hiring again: companies you have worked at and left',
-    values:
-      'true — signed in only, read from your experience bank; a name that does not resolve to exactly one company is left out. Anonymous, it is reported in meta.ignored_params. `/jobs/facets` never applies this filter, so its counts ignore it even for signed-in callers',
-  },
   {
     param: 'salary_min',
     label: 'Minimum salary',
@@ -111,25 +107,7 @@ export const FILTER_EXTRAS: FilterRow[] = [
     param: 'experience_years_max',
     label: 'Maximum experience',
     values:
-      'integer — jobs requiring at most this many years, the same figure experience_years_min bounds from below. Use 0 for jobs stating no prior experience is required. Either bound excludes jobs that state no requirement at all, unless experience_include_unspecified is set',
-  },
-  {
-    param: 'experience_include_unspecified',
-    label: 'Include unstated experience',
-    values:
-      'true — with either experience bound, also keep the jobs that state no experience requirement (most of the catalogue). Has no effect without a bound',
-  },
-  {
-    param: 'experience_only_seniority_unspecified',
-    label: 'Experience only without a level',
-    values:
-      'true — apply either experience bound only to the jobs that carry no seniority level; a job with a level passes the bound whatever it states. With seniority and seniority_include_unspecified this reads "one of these levels, or no level and within the bound". Has no effect without a bound',
-  },
-  {
-    param: 'seniority_include_unspecified',
-    label: 'Include unstated seniority',
-    values:
-      'true — with seniority, also keep the jobs that carry no seniority level (most of the catalogue). Has no effect without an included seniority',
+      'integer — jobs requiring at most this many years, the same figure experience_years_min bounds from below. Use 0 for jobs stating no prior experience is required. Jobs that state no requirement are excluded when a bound is set',
   },
   {
     param: 'posted_within_days',
@@ -142,11 +120,6 @@ export const FILTER_EXTRAS: FilterRow[] = [
     label: 'Open within',
     values:
       'integer — jobs first recorded by Chakri.site in the last N days, i.e. how long the posting has been in the catalogue regardless of the date its source states. Independent of posted_within_days; both may be set and they narrow together',
-  },  {
-    param: 'apply_questions_max',
-    label: 'Application questions',
-    values:
-      'integer ≥ 0 — jobs whose application form requires at most N questions beyond name, contact details and CV (3 = the "short form" filter). Jobs with no form Chakri.site could read are excluded: unknown is not short',
   },
 ];
 
@@ -155,10 +128,8 @@ export const FILTER_MODIFIERS = [
   'Pass multiple values as a comma-separated list to OR them: `skills=go,rust` matches either. Repeating the param (`skills=go&skills=rust`) also works.',
   'Add `<param>_mode=and` to require all selected values: `skills=go,rust&skills_mode=and` matches both.',
   'Add `<param>_exclude=<value>` to exclude matches: `company_type_exclude=outstaff` drops outstaff jobs.',
-  'Different facets are ANDed together; numeric and boolean filters are ANDed too. The geography facets are the one exception — see below.',
-  'Geography is a single OR group: `regions`, `countries`, `metros` and `cities` widen each other instead of narrowing. `regions=eu&countries=IT` means "in Europe **or** in Italy", so it returns everything `regions=eu` alone would. To search one country, drop the region: `countries=IT`. The four name a single concept — *where* — so picking two places reads as "either", which is what makes `regions=eu&countries=BR` ("Europe or Brazil") useful. There is no AND to switch on: `_mode=and` does not apply to geography.',
-  'Use `regions=none` to match jobs with no resolved geography (an empty region set); it ORs with real region values and supports `_exclude` like any region.',
-  'A param no filter reads is ignored rather than refused — so old links and saved searches keep working — and comes back in `meta.ignored_params`, with `did_you_mean` when it is only the singular of a real facet. Check it: a dropped filter otherwise looks like a genuinely broad result. At most 10 are listed per response. The same report rides on `/jobs/facets`, `/market/coverage` and `/companies`, which answer `{"data": ...}` and grow a `meta` block only when there is something to warn about. `/companies` filters on its own vocabulary, so a jobs facet sent there is reported as ignored.',
+  'Different facets are ANDed together; numeric filters are ANDed too.',
+  'A param no filter reads is ignored rather than refused, so old links keep working, and comes back in `meta.ignored_params`. Check it: a dropped filter otherwise looks like a genuinely broad result.',
 ];
 
 /** Worked filter recipes shown as ready-to-run examples. */
@@ -168,13 +139,11 @@ export interface Recipe {
 }
 
 export const RECIPES: Recipe[] = [
-  { title: 'Senior Go, remote, in the CIS region', query: 'q=go&seniority=senior&work_mode=remote&regions=cis' },
-  { title: 'Backend roles, freshest first, in Germany', query: 'category=backend&countries=DE&sort=posted_at&order=desc' },
-  { title: 'One country only — no region param, or it widens back out', query: 'countries=IT&employment_type=contract' },
-  { title: 'Must use both Go and Rust', query: 'skills=go,rust&skills_mode=and' },
-  { title: 'Exclude outstaff companies', query: 'company_type_exclude=outstaff' },
-  { title: 'At least $100k, with visa sponsorship', query: 'salary_currency=USD&salary_min=100000&visa_sponsorship=true' },
-  { title: 'Excluding jobs that need a security clearance', query: 'clearance_levels=none' },
-  { title: 'Jobs stating Secret or Top Secret clearance', query: 'clearance_levels=secret,top_secret' },
-  { title: 'Only jobs that need a security clearance', query: 'requires_clearance=true' },
+  { title: 'Banking and finance jobs in Dhaka', query: 'category=finance&cities=dhaka' },
+  { title: 'Software jobs, newest first', query: 'category=software_engineering&sort=posted_at&order=desc' },
+  { title: 'Remote jobs', query: 'work_mode=remote' },
+  { title: 'Jobs posted in Bangla', query: 'posting_language=bn' },
+  { title: 'Entry level: at most one year of experience', query: 'experience_years_max=1' },
+  { title: 'Posted in the last 7 days', query: 'posted_within_days=7' },
+  { title: 'Search a company by name', query: 'q=Grameenphone' },
 ];

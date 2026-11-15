@@ -117,7 +117,7 @@ async function main() {
   // `GET /jobs` (auth: none) and `POST /jobs` (auth: moderator, "Moderator jobs"
   // group) share one path but land in opposite documents.
   const ext = renderOpenApi(partitionForAudience(spec, 'external'), filters);
-  const int = renderOpenApi(partitionForAudience(spec, 'internal'), filters, { title: 'freehire API — internal reference' });
+  const int = renderOpenApi(partitionForAudience(spec, 'internal'), filters, { title: 'Chakri.site API — internal reference' });
 
   assert('external spec documents GET /jobs', Boolean(ext.paths['/jobs']?.get));
   assert('external spec omits the moderator-only POST /jobs', !ext.paths['/jobs']?.post);
@@ -127,11 +127,11 @@ async function main() {
   assert('internal spec omits GET /jobs', !int.paths['/jobs']?.get);
   assert('internal spec has a Moderator jobs tag', int.tags.some((t) => t.name === 'Moderator jobs'));
 
-  assert('default title is unchanged', ext.info.title === 'freehire API');
-  assert('title override reaches info.title', int.info.title === 'freehire API — internal reference');
+  assert('default title is unchanged', ext.info.title === 'Chakri.site API');
+  assert('title override reaches info.title', int.info.title === 'Chakri.site API — internal reference');
 
-  assert('external description cross-links to the internal reference', ext.info.description.includes('freehire.me/docs/api/internal'));
-  assert('internal description cross-links back to the external reference', int.info.description.includes('freehire.me/docs/api'));
+  assert('external description cross-links to the internal reference', ext.info.description.includes('www.chakri.site/docs/api/internal'));
+  assert('internal description cross-links back to the external reference', int.info.description.includes('www.chakri.site/docs/api'));
 
   let failed = 0;
   for (const c of checks) {

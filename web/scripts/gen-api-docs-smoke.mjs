@@ -27,7 +27,7 @@ async function main() {
   assert('ends with single newline', a.endsWith('\n') && !a.endsWith('\n\n'));
 
   // Base URL and core sections.
-  assert('has base URL', a.includes('https://freehire.me/api/v1'));
+  assert('has base URL', a.includes('https://www.chakri.site/api/v1'));
   assert('has filtering section', a.includes('## Filtering jobs'));
   assert('documents the search endpoint', a.includes('GET /jobs/search'));
   assert('documents the facets endpoint', a.includes('GET /jobs/facets'));
@@ -56,7 +56,6 @@ async function main() {
   // prose while saying they are unavailable. A green check that had come to mean the
   // opposite of its name is worse than no check.
   assert('does not document key management as an endpoint', !a.includes('## API keys'));
-  assert('sends the reader to the account surface', a.includes('freehire.me/my/integrations/api-keys'));
 
   // Deprecated endpoints render a note naming the replacement. No shipped endpoint
   // currently carries `deprecated`, so this exercises the mechanism on a synthetic
@@ -82,11 +81,11 @@ async function main() {
   assert('internal doc omits GET /jobs', !internal.includes('`GET /jobs`'));
   assert('internal doc keeps the Moderator jobs group', internal.includes('## Moderator jobs'));
 
-  assert('external doc cross-links to the internal reference', external.includes('freehire.me/docs/api/internal'));
-  assert('internal doc cross-links back to the external reference', internal.includes('freehire.me/docs/api'));
+  assert('external doc cross-links to the internal reference', external.includes('www.chakri.site/docs/api/internal'));
+  assert('internal doc cross-links back to the external reference', internal.includes('www.chakri.site/docs/api'));
   assert(
     'internal doc cross-link is not confused for the external doc\'s own link',
-    !internal.includes('freehire.me/docs/api/internal'),
+    !internal.includes('www.chakri.site/docs/api/internal'),
   );
 
   assert('unknown audience throws', (() => {

@@ -1,11 +1,11 @@
-// The freehire public API, described as data. This single module is the source
+// The Chakri.site public API, described as data. This single module is the source
 // of truth for BOTH the rendered /docs/api page and the generated docs/API.md
 // (web/scripts/gen-api-docs.mjs), so the two can never drift. The job-search
 // filter vocabulary is NOT duplicated here — it lives in ./filters, derived from
 // the generated contracts so it stays in lock-step with the Go StringFacets.
 
 /** Production base URL for every path below. */
-export const BASE_URL = 'https://freehire.me/api/v1';
+export const BASE_URL = 'https://www.chakri.site/api/v1';
 
 /** Authentication requirement for an endpoint, rendered as a badge. */
 export type Auth = 'none' | 'cookie-or-key' | 'cookie' | 'moderator';
@@ -69,110 +69,72 @@ export interface Overview {
 
 export const OVERVIEW: Overview[] = [
   {
-    title: 'Base URL',
+    title: 'Introduction',
     paragraphs: [
-      `All endpoints are served under \`${BASE_URL}\`. The API is read-first and ` +
-        'open: the job, search, facet, and company endpoints need no authentication ' +
-        'and may be called cross-origin.',
-      'Authenticated endpoints accept either the browser session cookie (set by ' +
-        'sign-in, same-origin) or a personal API key sent as a Bearer token — see the ' +
-        'authentication model below. Keys are created in your account, at ' +
-        '[freehire.me/my/integrations/api-keys](https://freehire.me/my/integrations/api-keys), not through this API.',
+      'The Chakri.site API gives read access to Bangladesh job circulars collected from ' +
+        'employer career pages and job boards: search and filter jobs by category, city, ' +
+        'work mode, salary and experience, and read employers. Postings are in Bangla or ' +
+        'English (`posting_language`).',
+      `All endpoints are served under \`${BASE_URL}\`. The job, search, facet and company ` +
+        'endpoints need no key and may be called cross-origin.',
     ],
   },
   {
     title: 'Response envelope',
     paragraphs: [
-      'Single items are wrapped as `{ "data": ... }`. Collections add pagination ' +
+      'Single items are wrapped as `{ "data": ... }`. Lists add pagination ' +
         'metadata: `{ "data": [...], "meta": { "total", "limit", "offset" } }`. ' +
         'Errors are `{ "error": "message" }` with a matching HTTP status.',
     ],
     code: `{ "data": { "...": "single item" } }
 
-{ "data": [ ... ], "meta": { "total": 4213, "limit": 20, "offset": 0 } }
+{ "data": [ ... ], "meta": { "total": 690, "limit": 20, "offset": 0 } }
 
 { "error": "job not found" }`,
   },
   {
     title: 'Pagination',
     paragraphs: [
-      'List and search endpoints page with `limit` (default 20, max 100) and ' +
-        '`offset` (default 0). `meta.total` reports the total matching the current ' +
-        'filters, so you can compute the number of pages.',
-      'Pagination is bounded on **every** list endpoint: `offset + limit` may not ' +
-        'exceed 10000 (`pagination too deep` → 400). This is deep-paging protection, ' +
-        'not a cap on the reported total — use filters to narrow rather than paging ' +
-        'that far.',
-      'The bound is a refusal rather than a clamp, deliberately: a clamped page would ' +
-        'answer 200 carrying rows you did not ask for, and a client walking pages would ' +
-        'loop over the same page forever without being able to tell. A 400 means ' +
-        '"there is no such page", which is the truth.',
+      'Lists page with `limit` (default 20, max 100) and `offset` (default 0). ' +
+        '`meta.total` is the number of matches. `offset + limit` may not exceed 10000 ' +
+        '(400 `pagination too deep`): narrow with filters instead of paging that far.',
     ],
   },
   {
     title: 'Errors',
     paragraphs: [
-      'Errors use standard HTTP status codes: 400 (bad request / invalid value), ' +
-        '401 (missing or invalid credentials), 403 (authenticated but not allowed, ' +
-        'e.g. a non-moderator), 404 (no such job, company, or owned resource), and ' +
-        '503 (search temporarily unavailable). The body is always `{ "error": ... }`.',
-    ],
-  },
-  {
-    title: 'API plans',
-    paragraphs: [
-      'The public read endpoints answer without a key for personal and non-commercial use. ' +
-        'Showing the postings in a product you offer to others needs an ' +
-        '[API plan](https://freehire.me/jobs-api), under the ' +
-        '[data licence](https://freehire.me/terms#data-licence).',
-      'Send a full-access key as `Authorization: Bearer <token>`, or use the OAuth access ' +
-        'token of a signed-in MCP or CLI connection.',
+      'Standard HTTP status codes: 400 (bad request), 401 (missing or invalid ' +
+        'credentials), 404 (no such job, company or owned resource), 503 (search ' +
+        'temporarily unavailable). The body is always `{ "error": ... }`.',
     ],
   },
   {
     title: 'Authentication model',
     paragraphs: [
-      'Browser clients authenticate with an `HttpOnly` session cookie set on ' +
-        'sign-in (same-origin; the SPA cannot read it). Non-browser clients use a ' +
-        'personal API key as `Authorization: Bearer <token>`.',
-      'Endpoints marked “Session or API key” accept either; endpoints marked ' +
-        '“Session only” (saved searches, subscriptions) accept ' +
-        'only the cookie, so a leaked key cannot manage credentials. “Moderator” ' +
-        'endpoints additionally require the moderator role.',
-    ],
-  },
-  {
-    title: 'What is not here',
-    paragraphs: [
-      'This reference covers every endpoint you can call. A handful are ' +
-        'deliberately left out because calling them directly is meaningless: the ' +
-        'Gmail and calendar consent redirects (`/me/gmail/connect`, ' +
-        '`/me/calendar/connect`, and their callbacks), which only a browser can ' +
-        'complete; the Telegram bot webhook; the ' +
-        'sitemap-cursor helpers behind ' +
-        '`/sitemap.xml`; and the `/og/*.png` social-preview cards, which render an ' +
-        'image rather than answer with JSON.',
-      // This entry replaces what used to be a full "API keys" endpoint group, curl
-      // examples and all. Those recipes could not work: key management is cookie-only AND
-      // gated on a short-lived proof of recent credential control, so a scripted call
-      // answers 428 no matter what the reader does. Readers took the documented command at
-      // face value and got stuck, which is a worse outcome than not documenting it.
-      'Managing API keys (`POST`, `GET` and `DELETE` on `/me/api-keys`) is not ' +
-        'documented here, because no API client can call it. Those endpoints accept only ' +
-        'the browser session cookie, and additionally require a freshly proven identity — ' +
-        'a password re-entry or a sign-in-provider check — that a script has no way to ' +
-        'supply. Create and revoke keys in your account instead, at ' +
-        '[freehire.me/my/integrations/api-keys](https://freehire.me/my/integrations/api-keys); the plaintext token is ' +
-        'shown exactly once, at creation, so store it then.',
-      'The `/jobs/{slug}/fit` endpoints are pre-rename aliases of ' +
-        '`/jobs/{slug}/match-analysis` and hit the same handlers. They still work, ' +
-        'so existing clients do not break — use the match-analysis paths in new code.',
-      'Most of this API is also a CLI. If you are writing an agent rather than an ' +
-        'integration, `freehire` covers the same surface with less ceremony — ' +
-        'search, tracking, the inbox and CV tailoring — over one API key.',
+      'Reads are public. Account endpoints (saved jobs, tracking, job alerts) use the ' +
+        '`HttpOnly` session cookie set on sign-in; those marked “Session only” accept the ' +
+        'cookie alone.',
     ],
   },
 ];
+
+/** What the reference documents. Everything else the API serves still works; it is just
+ *  not advertised here, so the reference stays about finding jobs in Bangladesh. A group
+ *  missing from this map is hidden whole; 'all' keeps every endpoint of a kept group, a
+ *  list keeps only those `METHOD /path` entries. To document more, add it here. */
+export const OFFERED: Record<string, 'all' | string[]> = {
+  Jobs: ['GET /jobs', 'GET /jobs/search', 'GET /jobs/facets', 'GET /jobs/{slug}', 'GET /jobs/{slug}/similar'],
+  Companies: ['GET /companies', 'GET /companies/{slug}'],
+  Geography: 'all',
+  Authentication: ['POST /auth/register', 'POST /auth/login', 'POST /auth/logout', 'GET /auth/me'],
+  'Job interactions': ['POST /jobs/{slug}/save', 'DELETE /jobs/{slug}/save', 'POST /jobs/{slug}/apply', 'GET /me/tracking'],
+  'Market insights & stats': ['GET /stats/catalog'],
+  'Saved searches & subscriptions': [
+    'GET /me/searches', 'POST /me/searches', 'PATCH /me/searches/{id}', 'DELETE /me/searches/{id}',
+    'GET /me/subscriptions', 'POST /me/subscriptions', 'PATCH /me/subscriptions/{id}', 'DELETE /me/subscriptions/{id}',
+    'GET /me/telegram', 'POST /me/telegram/link', 'DELETE /me/telegram',
+  ],
+};
 
 export const GROUPS: Group[] = [
   {
@@ -418,7 +380,7 @@ export const GROUPS: Group[] = [
         method: 'GET',
         path: '/jobs/{slug}/direct-apply',
         auth: 'none',
-        summary: 'The application form of a vacancy that takes applications on freehire.',
+        summary: 'The application form of a vacancy that takes applications on Chakri.site.',
         description:
           'Only for a posting whose `direct_apply` is true — its employer published it here ' +
           'and receives applications by email. Any other posting is a `404`. Signed in with the ' +
@@ -446,7 +408,7 @@ export const GROUPS: Group[] = [
         method: 'POST',
         path: '/jobs/{slug}/direct-apply',
         auth: 'cookie',
-        summary: 'Apply on freehire: the employer receives your CV and answers by email.',
+        summary: 'Apply on Chakri.site: the employer receives your CV and answers by email.',
         description:
           'Needs a verified email. The employer gets the chosen CV as a PDF, the answers, the ' +
           'note and your address as Reply-To. One application per vacancy: `409` once it was ' +
@@ -1716,7 +1678,7 @@ data: {"type":"result","stop_reason":"completed"}
           'directly) to negotiate the WebRTC call. `501` when voice mode is not configured.',
         pathParams: [{ name: 'id', type: 'string (UUID)', required: true, description: 'The session id.' }],
         curl: `curl -X POST "${BASE_URL}/assistant/sessions/<id>/voice-token" -H "Authorization: Bearer $FREEHIRE_API_KEY"`,
-        responseExample: `{ "data": { "value": "ek_...", "model": "gpt-realtime", "calls_url": "https://freehire.me/api/v1/realtime/calls" } }`,
+        responseExample: `{ "data": { "value": "ek_...", "model": "gpt-realtime", "calls_url": "https://www.chakri.site/api/v1/realtime/calls" } }`,
       },
       {
         method: 'POST',
@@ -2447,7 +2409,7 @@ data: {"type":"result","stop_reason":"completed"}
         auth: 'cookie',
         summary: 'Subscribe a saved search to a digest channel.',
         description:
-          'Channels: `telegram`, `email`, `push`, `webhook`. `push` needs a device the freehire mobile app has ' +
+          'Channels: `telegram`, `email`, `push`, `webhook`. `push` needs a device the Chakri.site mobile app has ' +
           'registered (`GET /me/push-tokens`) — without one the request is refused with 409.',
         body: [
           { name: 'saved_search_id', type: 'integer', required: true, description: 'The saved search to subscribe.', example: '2' },
@@ -2538,7 +2500,7 @@ data: {"type":"result","stop_reason":"completed"}
         description:
           'There is exactly one destination per account. Deliveries are plain, unsigned HTTP POSTs — subscribe a ' +
           'saved search to the `webhook` channel (see `POST /me/subscriptions`) to receive its matches here. ' +
-          'Before the URL is stored it receives a test delivery (`saved_search_name` "freehire webhook test", an ' +
+          'Before the URL is stored it receives a test delivery (`saved_search_name` "Chakri.site webhook test", an ' +
           'empty `jobs` list); a URL that does not answer it with a 2xx is refused with 422, naming what it answered.',
         body: [
           { name: 'url', type: 'string', required: true, description: 'Destination URL — must be http or https.', example: 'https://example.com/hook' },
@@ -3862,7 +3824,7 @@ data: {"eligible":1903114,"covered":1897020,"snapshot_covered":1889512,"queued":
     {
       "source_path": "header.links[0]",
       "destination_url": "https://github.com/you",
-      "traced_url": "https://freehire.me/cv/acme-x7abc",
+      "traced_url": "https://www.chakri.site/cv/acme-x7abc",
       "clicks": 12,
       "bot_clicks": 3,
       "distinct_visitors": 9,
@@ -4472,7 +4434,7 @@ data: {"eligible":1903114,"covered":1897020,"snapshot_covered":1889512,"queued":
         summary: 'Your hosted freehire address, and whether the feature is configured.',
         description: '`address` is null until you claim one; `available` is false when the instance runs without a mailbox domain.',
         curl: `curl "${BASE_URL}/me/mailbox" -H "Authorization: Bearer fhk_…"`,
-        responseExample: `{ "data": { "available": true, "address": "you@mail.freehire.me" } }`,
+        responseExample: `{ "data": { "available": true, "address": "you@mail.www.chakri.site" } }`,
       },
       {
         method: 'POST',
@@ -4480,7 +4442,7 @@ data: {"eligible":1903114,"covered":1897020,"snapshot_covered":1889512,"queued":
         auth: 'cookie-or-key',
         summary: 'Claim your hosted address.',
         curl: `curl -X POST "${BASE_URL}/me/mailbox" -H "Authorization: Bearer fhk_…"`,
-        responseExample: `{ "data": { "available": true, "address": "you@mail.freehire.me" } }`,
+        responseExample: `{ "data": { "available": true, "address": "you@mail.www.chakri.site" } }`,
       },
       {
         method: 'DELETE',

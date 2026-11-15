@@ -29,8 +29,8 @@
 </script>
 
 <Seo
-  title="Chakri.site API reference — query jobs by filters"
-  description="The Chakri.site HTTP API: a read-first, open endpoint set over the job catalogue. Search and filter jobs by seniority, skills, region, salary and more, read companies, and track applications with an API key."
+  title="Chakri.site API reference — Bangladesh jobs"
+  description="The Chakri.site HTTP API: search and filter Bangladesh jobs by category, city, work mode, salary and experience, read employers, and save jobs from your account."
   {canonical}
 />
 

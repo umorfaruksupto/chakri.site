@@ -112,7 +112,7 @@ function renderEndpoint(ep, auths) {
 
 // The internal document's title, shared by both generators' `main()` (and by
 // gen-openapi.mjs's import of it) so the two never drift apart.
-export const INTERNAL_TITLE = 'freehire API — internal reference';
+export const INTERNAL_TITLE = 'Chakri.site API — account endpoints';
 
 // Which `Endpoint.auth` levels a caller outside the browser can reach. 'none' and
 // 'cookie-or-key' both accept a personal API key (or need no auth at all), so an agent
@@ -136,7 +136,7 @@ const AUDIENCE_INTRO = {
         'Endpoints that require the browser’s own session cookie — saved ' +
         'searches, notifications and moderator tools — are ' +
         'not reachable with a key alone and are documented separately at ' +
-        '[freehire.me/docs/api/internal](https://freehire.me/docs/api/internal).',
+        '[www.chakri.site/docs/api/internal](https://www.chakri.site/docs/api/internal).',
     ],
   },
   internal: {
@@ -146,7 +146,7 @@ const AUDIENCE_INTRO = {
         'cookie — including moderator-only endpoints. ' +
         'None of them accept a personal API key, so an external client or agent ' +
         'cannot call them. For the endpoints a key (or no auth at all) can reach, ' +
-        'see [freehire.me/docs/api](https://freehire.me/docs/api).',
+        'see [www.chakri.site/docs/api](https://www.chakri.site/docs/api).',
     ],
   },
 };
@@ -176,9 +176,15 @@ export function partitionForAudience(spec, audience) {
   if (!allow) throw new Error(`Unknown audience "${audience}" — add it to AUDIENCE_AUTH in gen-api-docs.mjs`);
   assertAudienceAuthIsExhaustive(spec.AUTH_LABELS);
 
+  // spec.OFFERED narrows what is documented (see api-spec.ts); a spec without it documents all.
+  const offered = (g, ep) => {
+    if (!spec.OFFERED) return true;
+    const rule = spec.OFFERED[g.title];
+    return rule === 'all' || (Array.isArray(rule) && rule.includes(`${ep.method} ${ep.path}`));
+  };
   const GROUPS = spec.GROUPS.map((g) => ({
     ...g,
-    endpoints: g.endpoints.filter((ep) => allow.has(ep.auth)),
+    endpoints: g.endpoints.filter((ep) => allow.has(ep.auth) && offered(g, ep)),
   })).filter((g) => g.endpoints.length > 0);
 
   const authIndex = spec.OVERVIEW.findIndex((o) => o.title === 'Authentication model');
@@ -190,7 +196,7 @@ export function partitionForAudience(spec, audience) {
 }
 
 // Pure: (spec, filters, opts?) -> Markdown string. Deterministic, no IO.
-export function renderMarkdown(spec, filters, { title = 'freehire API' } = {}) {
+export function renderMarkdown(spec, filters, { title = 'Chakri.site API' } = {}) {
   const { BASE_URL, OVERVIEW, GROUPS, AUTH_LABELS } = spec;
   const out = [];
   out.push(GENERATED_HEADER);

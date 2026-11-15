@@ -16,20 +16,19 @@ import { categoryLabel } from './labels';
 // company modal rail. Both ride the same shell as the job sections below.
 export type RailSection = 'SAVED' | 'ROLE' | 'PAY & BENEFITS' | 'REQUIREMENTS & ELIGIBILITY' | 'FILTERS';
 
-/** Display order of the specialization section headings. */
+/** Display order of the specialization section headings. Shaped for the Bangladesh job
+ *  market (administration, education, engineering, banking, NGO, sales, IT), not for a
+ *  software-only board. 'Other' is the holding group for categories this site does not
+ *  offer in the picker — they still exist in the data and in the URL, just not as chips. */
 const CATEGORY_GROUP_ORDER = [
-  'Engineering',
-  'Data & AI',
-  'Quality & Security',
-  'Design & Creative',
-  'Product & Management',
-  'Go-to-market & Support',
-  'People',
-  'Business & Legal',
-  // The consumer industries a broad multi-industry crawl carries in. None of the
-  // groups above fits a nurse or a line cook, and a category with no group is
-  // generated into the contracts but unreachable in the picker.
-  'Consumer & Services',
+  'IT & Software',
+  'Engineering & Technical',
+  'Business & Finance',
+  'Sales & Marketing',
+  'Administration & HR',
+  'Education & Health',
+  'Design & Media',
+  'Services & Retail',
   'Other',
 ] as const;
 
@@ -38,69 +37,59 @@ type CategoryGroup = (typeof CATEGORY_GROUP_ORDER)[number];
 /** Each category → its section. Keyed by the full Category union: a missing key
  *  fails the type-check, keeping the grouping exhaustive as the vocabulary grows. */
 const CATEGORY_GROUP: Record<Category, CategoryGroup> = {
-  software_engineering: 'Engineering',
-  backend: 'Engineering',
-  frontend: 'Engineering',
-  fullstack: 'Engineering',
-  mobile: 'Engineering',
-  devops: 'Engineering',
-  sre: 'Engineering',
-  network_engineering: 'Engineering',
-  // The help desk runs the IT estate beside devops and the network, so it sits with
-  // them rather than with customer `support` in the go-to-market group.
-  it_support: 'Engineering',
-  hardware: 'Engineering',
-  embedded: 'Engineering',
-  blockchain: 'Engineering',
-  architecture: 'Engineering',
-  data_engineering: 'Data & AI',
-  data_science: 'Data & AI',
-  data_analytics: 'Data & AI',
-  ml_ai: 'Data & AI',
-  ai_engineering: 'Data & AI',
-  qa: 'Quality & Security',
-  security: 'Quality & Security',
-  design: 'Design & Creative',
-  creative: 'Design & Creative',
-  engineering_design: 'Design & Creative',
-  // Not a craft in the design sense — it sits with the engineering disciplines, since
-  // that is where a plant or process engineer looks first.
-  industrial_engineering: 'Engineering',
-  // Not with the engineering disciplines, though it shares their employers. The group
-  // already holds `qa` and `security`, and the profession bundles itself with quality in
-  // its own acronyms — QHSE, HSEQ, SHEQ — so this is where it says it belongs. Grouping
-  // it under Engineering would repeat the fold this category exists to undo: an HSE
-  // Officer audits the plant, they do not run it.
-  occupational_safety: 'Quality & Security',
-  healthcare: 'Consumer & Services',
-  skilled_trades: 'Consumer & Services',
-  retail: 'Consumer & Services',
-  hospitality: 'Consumer & Services',
-  logistics: 'Consumer & Services',
-  education: 'Consumer & Services',
-  personal_services: 'Consumer & Services',
-  administration: 'Consumer & Services',
-  social_services: 'Consumer & Services',
-  manufacturing: 'Consumer & Services',
-  public_safety: 'Consumer & Services',
-  // The laboratory sits with the engineering disciplines, as industrial_engineering
-  // does: a chemist or a lab technician looks there before the consumer trades.
-  science: 'Engineering',
-  product: 'Product & Management',
-  project_management: 'Product & Management',
-  business_analysis: 'Product & Management',
-  technical_writing: 'Product & Management',
-  marketing: 'Go-to-market & Support',
-  sales: 'Go-to-market & Support',
-  support: 'Go-to-market & Support',
-  solutions_engineering: 'Go-to-market & Support',
-  developer_relations: 'Go-to-market & Support',
-  recruiting: 'People',
-  hr: 'People',
-  finance: 'Business & Legal',
-  legal: 'Business & Legal',
-  operations: 'Business & Legal',
-  customer_success: 'Business & Legal',
+  software_engineering: 'IT & Software',
+  backend: 'IT & Software',
+  frontend: 'IT & Software',
+  fullstack: 'IT & Software',
+  mobile: 'IT & Software',
+  devops: 'IT & Software',
+  it_support: 'IT & Software',
+  network_engineering: 'IT & Software',
+  data_analytics: 'IT & Software',
+  qa: 'IT & Software',
+  engineering_design: 'Engineering & Technical',
+  industrial_engineering: 'Engineering & Technical',
+  architecture: 'Engineering & Technical',
+  science: 'Engineering & Technical',
+  manufacturing: 'Engineering & Technical',
+  skilled_trades: 'Engineering & Technical',
+  occupational_safety: 'Engineering & Technical',
+  finance: 'Business & Finance',
+  operations: 'Business & Finance',
+  project_management: 'Business & Finance',
+  business_analysis: 'Business & Finance',
+  legal: 'Business & Finance',
+  marketing: 'Sales & Marketing',
+  sales: 'Sales & Marketing',
+  support: 'Sales & Marketing',
+  customer_success: 'Sales & Marketing',
+  administration: 'Administration & HR',
+  hr: 'Administration & HR',
+  recruiting: 'Administration & HR',
+  education: 'Education & Health',
+  healthcare: 'Education & Health',
+  social_services: 'Education & Health',
+  public_safety: 'Education & Health',
+  design: 'Design & Media',
+  creative: 'Design & Media',
+  logistics: 'Services & Retail',
+  hospitality: 'Services & Retail',
+  retail: 'Services & Retail',
+  personal_services: 'Services & Retail',
+  // Not offered in the picker (see CATEGORY_GROUP_ORDER). Move one up to bring it back.
+  security: 'Other',
+  sre: 'Other',
+  hardware: 'Other',
+  embedded: 'Other',
+  blockchain: 'Other',
+  data_engineering: 'Other',
+  data_science: 'Other',
+  ml_ai: 'Other',
+  ai_engineering: 'Other',
+  product: 'Other',
+  technical_writing: 'Other',
+  solutions_engineering: 'Other',
+  developer_relations: 'Other',
   other: 'Other',
 };
 
@@ -115,14 +104,14 @@ export interface CategorySection {
 }
 
 /** The category options grouped into ordered, non-empty sections — the source the
- *  Specialization pane renders. Order within a section follows CATEGORY_VALUES. */
+ *  Specialization pane renders. The 'Other' holding group is left out. Order within a section follows CATEGORY_VALUES. */
 export const CATEGORY_GROUPS: CategorySection[] = CATEGORY_GROUP_ORDER.map((name) => ({
   name,
   options: CATEGORY_VALUES.filter((v) => CATEGORY_GROUP[v] === name).map((value) => ({
     value,
     label: categoryLabel(value),
   })),
-})).filter((s) => s.options.length > 0);
+})).filter((s) => s.name !== 'Other' && s.options.length > 0);
 
 /** CATEGORY_GROUPS narrowed to the specializations a search matches — by label with
  *  typo tolerance, or by any curated alias ("react developer", "фронтенд"), the same
@@ -146,7 +135,7 @@ export function searchCategoryGroups(query: string, available?: readonly string[
 // the currency facet + the min-salary special (so there's no standalone Currency
 // entry — that is the salary/currency merge). `kind` selects which pane renders.
 
-export const RAIL_SECTIONS: RailSection[] = ['ROLE', 'PAY & BENEFITS', 'REQUIREMENTS & ELIGIBILITY'];
+export const RAIL_SECTIONS: RailSection[] = ['ROLE', 'PAY & BENEFITS'];
 
 type RailKind =
   | 'facet'
@@ -210,6 +199,9 @@ export const COMPANY_RAIL_GROUPS: RailGroup[] = [
   { key: 'company', label: 'Company', params: ['company_type', 'company_size', 'maturity'] },
 ];
 
+// The rail is deliberately short: what a Bangladeshi job seeker filters by. Entries marked
+// DISABLED are kept as comments so they can come back; their facets are recorded in
+// filterSections.test.ts (NOT_OFFERED).
 export const RAIL: RailEntry[] = [
   // One pane holds the whole "what job" concept: the specialization chips and
   // the AI Specialization facet. It once also held a `role` picker, whose values were
@@ -234,12 +226,12 @@ export const RAIL: RailEntry[] = [
   { key: 'posted', label: 'Posted', section: 'ROLE', kind: 'posted' },
   { key: 'location', label: 'Location', section: 'ROLE', kind: 'location' },
   { key: 'work', label: 'Work & employment', section: 'ROLE', kind: 'work' },
-  { key: 'skills', label: 'Skills', section: 'ROLE', kind: 'facet', facetParam: 'skills' },
+  // DISABLED (kept small for Bangladesh): { key: 'skills', label: 'Skills', section: 'ROLE', kind: 'facet', facetParam: 'skills' },
   { key: 'industry', label: 'Industry & collection', section: 'ROLE', kind: 'industry' },
   { key: 'company_slug', label: 'Company', section: 'ROLE', kind: 'facet', facetParam: 'company_slug' },
-  { key: 'source', label: 'Source', section: 'ROLE', kind: 'facet', facetParam: 'source' },
+  // DISABLED (kept small for Bangladesh): { key: 'source', label: 'Source', section: 'ROLE', kind: 'facet', facetParam: 'source' },
   { key: 'salary', label: 'Salary', section: 'PAY & BENEFITS', kind: 'salary' },
-  { key: 'perks', label: 'Benefits & Perks', section: 'PAY & BENEFITS', kind: 'facet', facetParam: 'perks' },
-  { key: 'language', label: 'Language', section: 'REQUIREMENTS & ELIGIBILITY', kind: 'language' },
-  { key: 'relocation', label: 'Relocation', section: 'REQUIREMENTS & ELIGIBILITY', kind: 'relocation' },
+  // DISABLED (kept small for Bangladesh): { key: 'perks', label: 'Benefits & Perks', section: 'PAY & BENEFITS', kind: 'facet', facetParam: 'perks' },
+  // DISABLED (kept small for Bangladesh): { key: 'language', label: 'Language', section: 'REQUIREMENTS & ELIGIBILITY', kind: 'language' },
+  // DISABLED (kept small for Bangladesh): { key: 'relocation', label: 'Relocation', section: 'REQUIREMENTS & ELIGIBILITY', kind: 'relocation' },
 ];

@@ -9,18 +9,17 @@
   import { api } from '#lib/api.js';
   import { browseQuery, planForSuggestion } from '#lib/browseTarget.js';
   import type { ApplyPlan } from '#lib/apiSuggestions.js';
-  import { countryLabel } from '#lib/facets.js';
+  import { companyLogoUrl } from '#lib/logo.js';
   import { filtersFromParams, filtersToParams } from '#lib/facetModel.js';
   import type { StagedFilters } from '#lib/stagedFilters.svelte.js';
   import { starterSuggestions } from '#lib/suggestions.js';
-  import { Button, ProviderIcon, SectionLabel } from '#lib/ui/index.js';
+  import { Button, EntityLogo, SectionLabel } from '#lib/ui/index.js';
   import McpSetup from './McpSetup.svelte';
   import ChatExample from './ChatExample.svelte';
   import type { FacetCounts, Job } from '#lib/types.js';
 
-  // The homepage. One search box on an otherwise empty screen, and under it — for the
-  // visitor who came to look rather than to search — how big the catalogue is and the
-  // two places Chakri.site runs that are not this page.
+  // The homepage. One search box, three suggestions, a moving strip of known employers,
+  // then the newest jobs.
   //
   // The box is the header's own search component at hero size. On a page with no list
   // registered, that component already drives a target that turns every pick into a
@@ -38,18 +37,15 @@
     /** The newest postings, loaded on the server. Shown right under the search box. */
     jobs?: Job[];
     /** The Bangladesh-scoped category and country distributions, or null when the call
-     *  failed. Feeds both rows of chips below and — handed to the box — the empty
+     *  failed. Feeds the suggestions below and — handed to the box — the empty
      *  dropdown's starting points, so the two cannot disagree about what the catalogue
      *  holds. */
     counts: FacetCounts | null;
   } = $props();
 
-  /** How many shortcuts each row draws. The dropdown offers ten crafts; six and three
-   *  are what fit on ONE line each at 1280px, measured rather than guessed — every chip
-   *  carries a six-digit count, so eight of them wrapped to three lines and pushed the
-   *  catalogue's own figures off the first screen. Those figures are the argument this
-   *  page makes; the shortcuts are a convenience, so the shortcuts give way. */
-  const CHIP_LIMIT = 6;
+  /** How many search suggestions sit under the box. Three: enough to show what the catalogue
+   *  holds, few enough to stay out of the way of the box and the jobs below it. */
+  const CHIP_LIMIT = 3;
 
   type Chip = { href: string; label: string; count?: number };
 
@@ -67,10 +63,6 @@
     return `${resolve('/jobs')}?${params}`;
   }
 
-  function feedHref(param: string, value: string): string {
-    return planHref({ facets: [[param, value]] });
-  }
-
   /** What, rather than where: the starting points in the curated group order the filter
    *  modal uses — Engineering first, the consumer industries last. Built by the same
    *  function the dropdown's empty state uses, from the same distribution, and turned
@@ -84,29 +76,13 @@
     })),
   );
 
-  /** Where, rather than what. Remote leads; Bangladesh is the only country option. */
-  const places = $derived<Chip[]>([
-    { href: feedHref('work_mode', 'remote'), label: 'Remote' },
-    { href: feedHref('countries', 'bd'), label: countryLabel('bd'), count: counts?.facets?.countries?.bd },
-  ]);
-
-  type Figure = { value: string; label: string };
-
-  /** One Bangladesh catalogue figure, or nothing at all. A zero is an absent
-   *  measurement here; a homepage that says "0 companies" is worse than no figure. */
-  function figure(value: number | undefined, label: string): Figure | null {
-    if (!value) return null;
-    return { value: value.toLocaleString('en-US'), label };
-  }
-
-  const figures = $derived(
-    [
-      // The de-duplicated count, the one /jobs shows — `open_jobs` counts a posting
-      // once per board carrying it, so it overstates the catalogue a click below opens.
-      figure(counts?.total, 'jobs in Bangladesh'),
-      figure(counts?.companies_total, 'hiring companies'),
-    ].filter((f) => f !== null),
-  );
+  /** Employers shown in the moving strip. Each links to a search for its name; the logo
+   *  comes from the same name→domain map as everywhere else, so a name without a known
+   *  domain simply shows its initials. */
+  const COMPANIES = [
+    'BRAC', 'bKash', 'Grameenphone', 'Walton', 'PRAN', 'Square', 'ACI', 'Brain Station 23',
+    'Prime Bank', 'BRAC Bank', 'Pathao', 'Daraz', 'Nagad', 'Unilever',
+  ];
 
   /** The All-filters modal, hosted here rather than by a list — there is no list.
    *
@@ -149,14 +125,13 @@
   }
 </script>
 
-<!-- One row of shortcuts into the catalogue. Two rows use it — the crafts and the
-     places — and they differ only in what they list, so they are one shape. -->
+<!-- One row of search suggestions: each is a real link into the catalogue. -->
 {#snippet chipRow(label: string, chips: Chip[])}
   <div class="flex flex-col items-center gap-2">
   <p class="text-xs uppercase tracking-wide text-muted-foreground/80" aria-hidden="true">{label}</p>
   <nav aria-label={label} class="flex flex-wrap justify-center gap-2">
     {#each chips as chip (chip.href)}
-      <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- feedHref resolves /jobs and appends the serialized filter -->
+      <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- planHref resolves /jobs and appends the serialized filter -->
       <a href={chip.href}
         class="rounded-full border border-border px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-brand-strong hover:text-foreground"
       >
@@ -172,34 +147,11 @@
   </div>
 {/snippet}
 
-<!-- The one link shape this page uses twice: an onward link with an arrow that leans
-     when you point at it. Written once so the two cannot drift into being two
-     different-looking ways of saying "there is more of this over there". -->
-{#snippet onward(href: string, text: string)}
-  <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- every caller passes a resolve() result; the rule cannot see through a snippet parameter -->
-  <a {href}
-    class="group inline-flex items-center gap-1.5 text-sm font-medium text-brand-strong transition-colors hover:text-foreground"
-  >
-    {text}
-    <ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" />
-  </a>
-{/snippet}
-
-<!-- Hero. Deliberately shorter than the viewport: `-19rem` is the 3.5rem header plus
-     the room the figures below need, so how big the catalogue is lands on the FIRST
-     screen rather than under it. The number is the argument — a stranger deciding
-     whether to type anything into the box is answering "does this place even have my
-     job", and making them scroll to find out asks them to trust it first.
-
-     `svh` rather than `vh`: on mobile Safari `100vh` counts browser chrome that is not
-     there, so the box it centres would sit noticeably below the middle of the screen.
-
-     `dot-grid` is the shared backdrop from app.css that every landing hero here wears.
-     `dot-grid-centred` (also in app.css) is its one variant: the same grid, the same
-     fade from the top, moved to the horizontal centre because this hero is not a left
-     column beside a visual. -->
+<!-- Hero: the search box and three suggestions. `svh` rather than `vh`: on mobile Safari
+     `100vh` counts browser chrome that is not there. `dot-grid` / `dot-grid-centred` are the
+     shared backdrop from app.css. -->
 <section
-  class="dot-grid dot-grid-centred -mx-4 flex min-h-[calc(100svh-19rem)] flex-col items-center justify-center px-4 pb-10 pt-10"
+  class="dot-grid dot-grid-centred -mx-4 flex min-h-[calc(100svh-24rem)] flex-col items-center justify-center px-4 pb-10 pt-10"
 >
   <div class="flex w-full max-w-2xl flex-col items-center gap-6">
     <!-- No mark or wordmark here: the header carries both, three centimetres above and
@@ -218,7 +170,7 @@
     <!-- The box's root is `min-w-0 flex-1`, so this wrapper is what sets its width.
          `relative z-30` makes it the layer every panel the box opens (suggestions, the
          Location popover, the link panel — each `z-50` inside it) is drawn in: above
-         the chips and figures that follow it in the page, and below the sticky header
+         the suggestions that follow it in the page, and below the sticky header
          (`z-40`), so a panel left open while the page scrolls slides under the header
          instead of over it. -->
     <div class="relative z-30 flex w-full">
@@ -243,56 +195,38 @@
     </div>
 
     {#if crafts.length > 0}
-      {@render chipRow('Biggest specializations', crafts)}
+      {@render chipRow('Popular searches', crafts)}
     {/if}
-    {#if places.length > 1}
-      <!-- Only with real countries behind it: Remote alone is a row that looks like a
-           measurement and is a constant. -->
-      {@render chipRow('Locations', places)}
-    {/if}
-
-    {@render onward(resolve('/jobs'), 'সব চাকরি দেখুন · Browse Bangladesh jobs')}
   </div>
 </section>
 
-<section class="border-t border-border py-10">
-  <h2 class="text-xl font-semibold" lang="bn">পরিচিত বাংলাদেশি প্রতিষ্ঠানে খুঁজুন</h2>
-  <p class="mt-2 text-sm text-muted-foreground">Search the collected jobs by employer. New circulars appear as sources are crawled.</p>
-  <div class="mt-5 flex flex-wrap gap-3">
-    {#each ['BRAC', 'bKash', 'Square', 'Walton', 'PRAN', 'ACI', 'Brain Station 23', 'Prime Bank'] as company (company)}
-      <a href={`${resolve('/jobs')}?countries=bd&q=${encodeURIComponent(company)}`}
-        class="rounded-full border border-border px-4 py-2 text-sm transition-colors hover:bg-secondary">
-        {company}
-      </a>
-    {/each}
-  </div>
-</section>
-
-{#if figures.length > 0}
-  <!-- Bangladesh catalogue size, from the same country-scoped facet response that
-       drives the category and location shortcuts. `tabular-nums` keeps the row from
-       twitching as counts move. -->
-  <section class="border-t border-border py-10">
-    <SectionLabel as="h2" text="the catalogue, today" />
-    <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
-      {#each figures as f (f.label)}
-        <!-- `flex-col-reverse` so the number reads first and the label sits under it,
-             while the DOM keeps the term before its description. The label is written
-             once and is its own <dt>: an sr-only copy plus an aria-label plus a visible
-             span was three spellings of one word, and each could go stale alone. -->
-        <div class="flex flex-col-reverse gap-1">
-          <dt class="text-sm text-muted-foreground">{f.label}</dt>
-          <dd class="text-3xl font-semibold tabular-nums tracking-tight sm:text-4xl">
-            {f.value}
-          </dd>
-        </div>
+<section class="border-t border-border py-8" aria-label="Employers">
+  <p class="mb-4 text-center text-xs uppercase tracking-wide text-muted-foreground/80" lang="bn">
+    পরিচিত প্রতিষ্ঠান · Known employers
+  </p>
+  <!-- Two identical runs side by side, the strip slides by exactly one run, so the loop has
+       no seam. The second run is decorative duplication and is hidden from assistive tech. -->
+  <div class="marquee-mask overflow-hidden">
+    <div class="marquee-track flex w-max gap-3">
+      {#each [0, 1] as run (run)}
+        <ul class="flex shrink-0 gap-3" aria-hidden={run === 1 ? 'true' : undefined}>
+          {#each COMPANIES as company (company)}
+            <li>
+              <a
+                href={`${resolve('/jobs')}?q=${encodeURIComponent(company)}`}
+                tabindex={run === 1 ? -1 : undefined}
+                class="flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm transition-colors hover:bg-secondary"
+              >
+                <EntityLogo name={company} src={companyLogoUrl(company) ?? undefined} shape="square" size="sm" />
+                {company}
+              </a>
+            </li>
+          {/each}
+        </ul>
       {/each}
-    </dl>
-    <div class="mt-6">
-      {@render onward(resolve('/open'), 'Every number, live, with the endpoint behind it')}
     </div>
-  </section>
-{/if}
+  </div>
+</section>
 
 {#if jobs.length > 0}
   <!-- The feed itself, on the first screens: a visitor who does not want to type sees
@@ -360,3 +294,29 @@
   applyLabel="চাকরি খুঁজুন · Search jobs"
   onApply={searchWithFilters}
 />
+
+<style>
+  .marquee-track {
+    animation: marquee 40s linear infinite;
+  }
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  /* No motion: show a static, scrollable row instead of a sliding one. */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+    }
+    .marquee-mask {
+      overflow-x: auto;
+    }
+  }
+</style>

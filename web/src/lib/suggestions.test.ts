@@ -48,8 +48,8 @@ describe('starterSuggestions', () => {
   });
 
   it('names each row the way the filter modal names it', () => {
-    const got = starterSuggestions(counts({ ml_ai: 1000 }));
-    expect(got[0]?.label).toBe('ML / AI');
+    const got = starterSuggestions(counts({ education: 1000 }));
+    expect(got[0]?.label).toBe('Education');
   });
 
   it('applies the category facet, not the role facet', () => {

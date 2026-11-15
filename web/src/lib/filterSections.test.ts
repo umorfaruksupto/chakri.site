@@ -15,31 +15,27 @@ const HOSTED_ELSEWHERE: Record<string, string> = {
   ai_archetype: 'category pane (AI specialization)',
   seniority: 'experience pane',
   role_type: 'experience pane',
-  regions: 'location pane (the region → country tree)',
-  countries: 'location pane',
-  cities: 'location pane',
-  metros: 'location pane',
+  cities: 'location pane (Bangladesh cities)',
   work_mode: 'work pane',
   employment_type: 'work pane',
   engagement: 'work pane',
   domains: 'industry pane',
   company_type: 'industry pane',
-  collections: 'industry pane, and the employer-credential subset in relocation',
-  english_level: 'language pane',
-  posting_language: 'language pane',
-  relocation: 'relocation pane',
+  collections: 'industry pane',
   salary_currency: 'salary pane, beside the minimum',
   equity: 'salary pane, beneath the range',
   reality: 'posted pane, beneath the age bound',
-  source_type: 'source pane, above the source picker',
-  clearance_levels: 'relocation pane (Security clearance)',
 };
 
-// Nothing is withheld today — every declared job facet is reachable, either by its own
-// rail row or via HOSTED_ELSEWHERE. Kept as a named, empty set (rather than dropping the
-// checks below) so a future refusal has a place to be recorded deliberately, the way
-// `source` once was here before it got its own Company-adjacent rail row.
-const NOT_OFFERED = new Set<string>();
+// Facets this Bangladesh-only board withholds from the modal on purpose. They still parse
+// from the URL and reach the API (old links keep working); nothing in the modal selects
+// them. Bring one back by restoring its rail row in filterSections.ts and deleting it here.
+const NOT_OFFERED = new Set<string>([
+  'regions', 'countries', 'metros', // one country: only cities are offered
+  'skills', 'source', 'source_type', 'perks',
+  'english_level', 'posting_language',
+  'relocation', 'clearance_levels',
+]);
 
 describe('the job filter rail', () => {
   it('reaches every job facet — by its own entry, a hosting pane, or a recorded refusal', () => {

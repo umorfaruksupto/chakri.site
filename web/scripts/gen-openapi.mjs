@@ -249,7 +249,7 @@ function buildDescription(overview, filters) {
 }
 
 // Pure: (spec, filters, opts?) -> OpenAPI document object. Deterministic, no IO.
-export function renderOpenApi(spec, filters, { title = 'freehire API' } = {}) {
+export function renderOpenApi(spec, filters, { title = 'Chakri.site API' } = {}) {
   const { BASE_URL, OVERVIEW, GROUPS } = spec;
 
   const paths = {};
