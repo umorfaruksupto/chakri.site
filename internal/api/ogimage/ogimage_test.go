@@ -34,7 +34,7 @@ func TestRenderCatalogCard_ExactStats(t *testing.T) {
 // render without needing to know that in advance, and must not show the zero.
 func TestRenderCatalogCard_DegradedStats(t *testing.T) {
 	data, err := RenderCatalogCard(
-		"freehire's numbers, live",
+		"Chakri.site's numbers, live",
 		"Every figure comes straight from the public API.",
 		Stats{OpenJobs: 3_150_000, Sources: 227, Exact: false},
 	)

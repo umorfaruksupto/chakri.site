@@ -35,7 +35,7 @@ func (h *ogHandlers) register(api fiber.Router) {
 
 // Open serves the OG card for the /open transparency page.
 func (h *ogHandlers) Open(c *fiber.Ctx) error {
-	return h.render(c, "freehire's numbers, live", "Every figure comes straight from the public API.")
+	return h.render(c, "Chakri.site's numbers, live", "Every figure comes straight from the public API.")
 }
 
 // About serves the OG card for the /about page.

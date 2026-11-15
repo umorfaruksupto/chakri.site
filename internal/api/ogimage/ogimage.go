@@ -1,6 +1,6 @@
 // Package ogimage renders the fixed-layout Open Graph preview card used by pages
 // that carry no page-specific card of their own (currently /open and /about):
-// the freehire wordmark, a heading and tagline, and a strip of catalogue-scale
+// the Chakri.site wordmark, a heading and tagline, and a strip of catalogue-scale
 // figures. 1200x630, matching the size the site's other cards (rendered
 // separately in web/src/lib/server/og, for jobs/companies/blog posts) already
 // use.
@@ -74,7 +74,7 @@ type Stats struct {
 	Exact            bool
 }
 
-// RenderCatalogCard renders the 1200x630 catalogue-scale OG card: the freehire
+// RenderCatalogCard renders the 1200x630 catalogue-scale OG card: the Chakri.site
 // wordmark, heading and tagline, and a strip of catalogue-scale figures drawn
 // from stats.
 //
@@ -134,7 +134,7 @@ func RenderCatalogCard(heading, tagline string, stats Stats) ([]byte, error) {
 
 	// The domain sits on the wordmark's line, not beside the strip: a four-figure
 	// strip runs to the right margin and the two collided.
-	domain := "freehire.me"
+	domain := "chakri.site"
 	drawText(img, labelFace, colorMuted, width-marginX-textWidth(labelFace, domain), 96, domain)
 
 	var buf bytes.Buffer

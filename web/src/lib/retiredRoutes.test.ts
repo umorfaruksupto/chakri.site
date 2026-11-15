@@ -9,6 +9,12 @@ describe('retiredRedirect', () => {
     expect(retiredRedirect('/my/plan')).toBe('/my');
   });
 
+  it('sends hiring pages to chakri.ai/hiriing', () => {
+    expect(retiredRedirect('/for-companies')).toBe('https://chakri.ai/hiriing');
+    expect(retiredRedirect('/submit')).toBe('https://chakri.ai/hiriing');
+    expect(retiredRedirect('/my/employer/vacancies')).toBe('https://chakri.ai/hiriing');
+  });
+
   it('leaves live pages and look-alike prefixes alone', () => {
     expect(retiredRedirect('/jobs')).toBeNull();
     expect(retiredRedirect('/my')).toBeNull();

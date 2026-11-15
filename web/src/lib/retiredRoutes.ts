@@ -3,7 +3,13 @@
 //
 // To bring a feature back: delete its prefix here and from DISABLED_NAV_HREFS in accountNav.ts.
 
+// Hiring (posting vacancies, employer accounts) lives on our other platform.
+const HIRING = "https://chakri.ai/hiriing";
+
 const RETIRED: readonly { prefix: string; to: string }[] = [
+  { prefix: "/for-companies", to: HIRING },
+  { prefix: "/submit", to: HIRING },
+  { prefix: "/my/employer", to: HIRING },
   // PRO: CV tailoring (costs an LLM run per job)
   { prefix: '/tailor', to: '/jobs' },
   { prefix: '/features/tailor', to: '/jobs' },
@@ -25,7 +31,6 @@ const RETIRED: readonly { prefix: string; to: string }[] = [
   { prefix: '/my/market-pulse', to: '/my' },
   { prefix: '/my/activity', to: '/my' },
   { prefix: '/my/integrations', to: '/my' },
-  { prefix: '/my/employer', to: '/my' },
   // Switched off: the site serves general (non-IT) Bangladesh jobs, not a tech audience
   { prefix: '/skills', to: '/jobs' },
   { prefix: '/roles', to: '/jobs' },
